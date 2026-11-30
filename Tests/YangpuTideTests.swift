@@ -39,6 +39,19 @@ final class YangpuTideTests: XCTestCase {
         XCTAssertNil(snapshot.line(at: time(26, 16, 6)))
     }
 
+    func testDisplayUsesNextExtremumWhenWaterLevelIsSteady() {
+        let now = time(26, 17, 41)
+        var snapshot = YangpuTideSnapshot(forecasts: fullForecast)
+        for previousLevel in [3.24, 3.23] {
+            snapshot.updateObservations([
+                .init(date: time(26, 17, 15), level: previousLevel),
+                .init(date: time(26, 17, 30), level: 3.24),
+            ], now: now)
+            XCTAssertEqual(snapshot.line(at: now),
+                           "杨浦滨江 · 持平 · 3.24 / 0.70 m 21:20")
+        }
+    }
+
     func testFutureOnlyForecastWorksOnFirstLaunchAndCrossesMidnight() {
         let observationTime = time(26, 16)
         let observations = [

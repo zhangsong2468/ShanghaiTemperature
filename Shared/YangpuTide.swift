@@ -30,19 +30,19 @@ struct YangpuTideSnapshot: Codable, Sendable {
         forecasts = forecasts.filter { $0.date >= retention && $0.date < overlap } + readings
     }
 
-    private enum Direction: String {
+    private enum Trend: String {
         case rising = "涨潮"
         case falling = "退潮"
+        case steady = "持平"
     }
 
     enum DisplayFailure: String, Error {
         case observationMissingOrExpired = "observation_missing_or_expired"
         case needSecondObservation = "need_second_observation"
-        case trendTooSmall = "trend_too_small"
         case noMatchingFutureTide = "no_matching_future_tide"
     }
 
-    private func extremum(at index: Int) -> Direction? {
+    private func extremum(at index: Int) -> Trend? {
         let point = forecasts[index]
         // The feed lists successive highs and lows. At either edge of the
         // response we can classify a point using its one available neighbour.
@@ -72,11 +72,16 @@ struct YangpuTideSnapshot: Codable, Sendable {
         }) else { return .failure(.needSecondObservation) }
 
         let change = latest.level - previous.level
-        guard abs(change) >= 0.02 else { return .failure(.trendTooSmall) }
-        let direction: Direction = change > 0 ? .rising : .falling
+        let trend: Trend
+        if abs(change) < 0.02 {
+            trend = .steady
+        } else {
+            trend = change > 0 ? .rising : .falling
+        }
 
         guard let nextIndex = forecasts.indices.first(where: {
-            forecasts[$0].date > now && extremum(at: $0) == direction
+            guard forecasts[$0].date > now, let nextTrend = extremum(at: $0) else { return false }
+            return trend == .steady || nextTrend == trend
         }) else { return .failure(.noMatchingFutureTide) }
         let next = forecasts[nextIndex]
 
@@ -87,7 +92,7 @@ struct YangpuTideSnapshot: Codable, Sendable {
         let time = formatter.string(from: next.date)
         return .success(String(format: "杨浦滨江 · %@ · %.2f / %.2f m %@",
                                locale: Locale(identifier: "en_US_POSIX"),
-                               direction.rawValue, latest.level, next.level, time))
+                               trend.rawValue, latest.level, next.level, time))
     }
 }
 
