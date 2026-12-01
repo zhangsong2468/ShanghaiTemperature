@@ -150,7 +150,7 @@ enum TraditionalTime {
         let hour = ShanghaiTime.calendar.component(.hour, from: date)
         let index = ((hour + 1) / 2) % branches.count
         let division = hour.isMultiple(of: 2) ? "正" : "初"
-        return "\(branches[index])\(division) · \(aliases[index])。"
+        return "\(branches[index])\(division) · \(aliases[index])"
     }
 }
 

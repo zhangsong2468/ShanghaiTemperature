@@ -247,6 +247,8 @@ struct ThermalMapView: View {
         return "地图图像生成失败"
     }
 
+    private var projectionVerticalInset: CGFloat { appPresentation ? 9 : 6 }
+
     var body: some View {
         VStack(alignment:.leading,spacing:5) {
             if !appPresentation {
@@ -271,8 +273,8 @@ struct ThermalMapView: View {
                 Canvas { context, size in
                     let projection = geometry.map {
                         MapProjection(bounds:$0.bounds,rect:CGRect(
-                            x:size.width*0.18,y:9,width:size.width*0.64,
-                            height:max(1,size.height-18)))
+                            x:size.width*0.18,y:projectionVerticalInset,width:size.width*0.64,
+                            height:max(1,size.height-2*projectionVerticalInset)))
                     }
                     _ = drawAircraft(context:&context,size:size,projection:projection,
                         reserved:[],renderAircraft:true)
@@ -298,7 +300,9 @@ struct ThermalMapView: View {
                     Text(seasonal).font(.system(size:9)).foregroundStyle(.secondary)
                 }
             }
-        }.padding(13)
+        }
+        .padding(.horizontal,13)
+        .padding(.vertical,appPresentation ? 13 : 6)
     }
 
     // Returns the same aircraft layout that is used for drawing.
@@ -319,7 +323,8 @@ struct ThermalMapView: View {
                       snapshot: ThermalBandSnapshot,raster: ThermalMapRasterResult,
                       renderAircraft: Bool = true) -> AircraftMapDrawResult? {
         let projection=MapProjection(bounds:geometry.bounds,
-            rect:CGRect(x:size.width*0.18,y:9,width:size.width*0.64,height:max(1,size.height-18)))
+            rect:CGRect(x:size.width*0.18,y:projectionVerticalInset,width:size.width*0.64,
+                height:max(1,size.height-2*projectionVerticalInset)))
         let outline=projection.path(geometry.regions)
         var clipped=context
         clipped.clip(to:outline,style:FillStyle(eoFill:true))

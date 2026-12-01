@@ -69,4 +69,11 @@ class ThermalMapTests(unittest.TestCase):
             lon=w+x*(e-w);lat=math.degrees(2*math.atan(math.exp(merc(n)-y*(merc(n)-merc(s))))-math.pi/2)
             self.assertAlmostEqual(lon,l['longitude']);self.assertAlmostEqual(lat,l['latitude'])
 
+    def test_compact_widget_vertical_layout_contract(self):
+        view=(ROOT/'Shared/ThermalMapView.swift').read_text()
+        provider=(ROOT/'Widgets/RegionalThermalMapWidget.swift').read_text()
+        self.assertIn('.padding(.vertical,appPresentation ? 13 : 6)',view)
+        self.assertIn('projectionVerticalInset: CGFloat { appPresentation ? 9 : 6 }',view)
+        self.assertIn('widgetSize.height-78',provider)
+
 if __name__=='__main__':unittest.main()

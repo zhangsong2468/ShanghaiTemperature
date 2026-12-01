@@ -87,9 +87,10 @@ struct RegionalThermalMapProvider: TimelineProvider {
     }
 
     static func canvasSize(widgetSize: CGSize) -> CGSize {
-        // Reserve space for padding, title, footer and seasonal text.
+        // Keep title, footer and optional seasonal text while giving the map
+        // the vertical room left by the compact widget-only padding.
         CGSize(width:max(1,widgetSize.width-26),
-               height:max(1,widgetSize.height-100))
+               height:max(1,widgetSize.height-78))
     }
 
     @MainActor
