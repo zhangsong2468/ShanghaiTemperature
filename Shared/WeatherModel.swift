@@ -136,6 +136,24 @@ enum ShanghaiTime {
     }
 }
 
+enum TraditionalTime {
+    private static let branches = [
+        "子", "丑", "寅", "卯", "辰", "巳",
+        "午", "未", "申", "酉", "戌", "亥",
+    ]
+    private static let aliases = [
+        "夜半", "鸡鸣", "平旦", "日出", "食时", "隅中",
+        "日中", "日昳", "晡时", "日入", "黄昏", "人定",
+    ]
+
+    static func label(at date: Date) -> String {
+        let hour = ShanghaiTime.calendar.component(.hour, from: date)
+        let index = ((hour + 1) / 2) % branches.count
+        let division = hour.isMultiple(of: 2) ? "正" : "初"
+        return "\(branches[index])\(division) · \(aliases[index])。"
+    }
+}
+
 enum SampleWeather {
     // Frozen sample captured during API validation on 2026-11-16.
     // These values are used only in explicitly marked development/gallery previews.

@@ -241,6 +241,8 @@ struct ContentView: View {
                             .lineLimit(1)
                             .accessibilityHint("黄浦公园站潮位参考")
                     }
+                    Text(TraditionalTime.label(at: context.date))
+                        .accessibilityLabel("传统时辰，\(TraditionalTime.label(at: context.date))")
                     HStack(spacing: 5) {
                         Text("数据来源")
                         Link("Open-Meteo", destination: URL(string: "https://open-meteo.com/")!)
