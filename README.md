@@ -48,6 +48,8 @@ WidgetKit 最终决定实际刷新时机，3 小时是请求策略，不保证�
 - 延伸期接口：https://seasonal-api.open-meteo.com/v1/seasonal
 - 参数：`temperature_unit=celsius`、`timezone=Asia/Shanghai`，延伸期使用 `models=ecmwf_ec46`。
 - 来源：https://open-meteo.com/ ，数据许可 CC BY 4.0。
+
+主 App 展开区域使用上海15分钟级 `shortwave_radiation` 与 `is_day`，在传统时辰下方显示太阳光强度描述和0–29级应用内等级；每15分钟请求一次，该等级不是官方气象或紫外线等级。
 - 个人非商业用途适用 Open-Meteo 免费接口要求；商业发布前需重新核对服务授权。EC46 未做当地偏差订正，不应理解成与短期预报同等精度。
 
 接口已在 2026-11-16 返回上海完整 15 天和 30 天数据，温度单位、日期与 51 成员数据完整性已核对。接口可用性不代表应用已经完成编译和桌面验收。

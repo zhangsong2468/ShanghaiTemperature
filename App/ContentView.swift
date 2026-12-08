@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var systemSleeping = false
     @StateObject private var mapWindow = AircraftMapWindowReference()
     @State private var tideSnapshot: YangpuTideSnapshot?
+    @State private var sunlight: SunlightRecord?
     @State private var thermalDisplay: ThermalMapDisplay?
     @State private var thermalFetchedAt: Date?
     @State private var thermalRenderID = UUID()
@@ -121,6 +122,15 @@ struct ContentView: View {
                 let update = await YangpuTideStore.shared.refresh()
                 guard !Task.isCancelled else { break }
                 tideSnapshot = update.snapshot
+                guard await waitForRefresh(until: update.refreshAfter) else { break }
+            }
+        }
+        .task(id: "\(systemSleeping)-sunlight") {
+            guard !systemSleeping else { return }
+            while !Task.isCancelled {
+                let update = await SunlightStore.shared.refresh()
+                guard !Task.isCancelled else { break }
+                sunlight = update.record
                 guard await waitForRefresh(until: update.refreshAfter) else { break }
             }
         }
@@ -243,6 +253,11 @@ struct ContentView: View {
                     }
                     Text(TraditionalTime.label(at: context.date))
                         .accessibilityLabel("传统时辰，\(TraditionalTime.label(at: context.date))")
+                    if let level = sunlight?.level(at: context.date) {
+                        Text(level.display)
+                            .accessibilityLabel("阳光强度，\(level.display)")
+                            .help("应用自定义阳光等级，非气象标准")
+                    }
                     HStack(spacing: 5) {
                         Text("数据来源")
                         Link("Open-Meteo", destination: URL(string: "https://open-meteo.com/")!)
