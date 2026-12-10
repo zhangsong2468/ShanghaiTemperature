@@ -397,13 +397,13 @@ private struct DailySkyIcons: View {
                         let (symbol, label, tint) = style(weather)
                         Image(systemName: symbol)
                             .symbolRenderingMode(.monochrome)
-                            .font(.system(size: 24, weight: .light))
+                            .font(.system(size: 10, weight: .light))
                             .foregroundStyle(tint)
                             .accessibilityLabel("今天整体天气：" + label)
                             .help(label)
                     } else { Color.clear.accessibilityHidden(true) }
                 }
-                .frame(width: 28, height: 28)
+                .frame(width: 12, height: 12)
                 Group {
                     if let phase {
                         DailyMoonGlyph(phase: phase)
@@ -411,7 +411,7 @@ private struct DailySkyIcons: View {
                             .help(String(format: "今晚月相 · 月面照亮约 %.1f%%", 50 * (1 - cos(2 * .pi * phase))))
                     } else { Color.clear.accessibilityHidden(true) }
                 }
-                .frame(width: 28, height: 28)
+                .frame(width: 12, height: 12)
             }
             .frame(maxWidth: .infinity, alignment: .center)
         }
