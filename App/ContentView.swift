@@ -399,8 +399,8 @@ private struct DailySkyIcons: View {
                             .symbolRenderingMode(.monochrome)
                             .font(.system(size: 24, weight: .light))
                             .foregroundStyle(tint)
-                            .accessibilityLabel("今天白天：" + label)
-                            .help("今天 08:00–18:00：" + label)
+                            .accessibilityLabel("今天整体天气：" + label)
+                            .help(label)
                     } else { Color.clear.accessibilityHidden(true) }
                 }
                 .frame(width: 28, height: 28)
@@ -408,7 +408,7 @@ private struct DailySkyIcons: View {
                     if let phase {
                         DailyMoonGlyph(phase: phase)
                             .accessibilityLabel("今晚月相")
-                            .help(String(format: "今晚 21:00 · 月面照亮约 %.1f%%", 50 * (1 - cos(2 * .pi * phase))))
+                            .help(String(format: "今晚月相 · 月面照亮约 %.1f%%", 50 * (1 - cos(2 * .pi * phase))))
                     } else { Color.clear.accessibilityHidden(true) }
                 }
                 .frame(width: 28, height: 28)

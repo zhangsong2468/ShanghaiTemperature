@@ -122,7 +122,7 @@ extension CommuteRainRecord {
     private func todaySamples(at now: Date) -> [CommuteRainHour]? {
         guard isUsable(at: now),
               ShanghaiTime.calendar.isDate(fetchedAt, inSameDayAs: now) else { return nil }
-        let samples = Array(hours[8...18])
+        let samples = Array(hours[8...22])
         guard samples.allSatisfy({ $0.weatherCode != nil }),
               samples.dropFirst().allSatisfy({ $0.rain != nil && $0.showers != nil && $0.snowfall != nil })
         else { return nil }
@@ -132,7 +132,7 @@ extension CommuteRainRecord {
     private func daytimeWinds(_ values: [Double?]?, precedingHour: Bool = false,
                               requireComplete: Bool = true) -> [Double]? {
         guard let values, values.count == 72 else { return nil }
-        let range = (precedingHour ? 9 : 8)...18
+        let range = (precedingHour ? 9 : 8)...22
         let selected = values[range].compactMap { $0 }.filter { $0.isFinite && $0 >= 0 }
         guard !requireComplete || selected.count == range.count else { return nil }
         return selected
@@ -161,9 +161,9 @@ extension CommuteRainRecord {
         if CommuteRainIntensity(millimetres: peakRain) != .none { return .rain }
         // Clouds and fog are instantaneous, unlike precipitation codes.
         let daytime = samples.dropLast().compactMap(\.weatherCode)
-        if daytime.filter({ [45, 48].contains($0) }).count >= 5 { return .fog }
-        if daytime.filter({ $0 == 0 || $0 == 1 }).count >= 6 { return .clear }
-        if daytime.filter({ $0 == 3 }).count >= 6 { return .cloudy }
+        if daytime.filter({ [45, 48].contains($0) }).count >= 7 { return .fog }
+        if daytime.filter({ $0 == 0 || $0 == 1 }).count >= 8 { return .clear }
+        if daytime.filter({ $0 == 3 }).count >= 8 { return .cloudy }
         return .partlyCloudy
     }
 

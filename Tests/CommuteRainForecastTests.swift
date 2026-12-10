@@ -74,6 +74,57 @@ final class CommuteRainForecastTests: XCTestCase {
         XCTAssertEqual(windy.daytimeWeather(at: fixed), .windy)
     }
 
+
+    func testDailySkyActivityWindowUntil22() {
+        XCTAssertEqual(
+            record(at: fixed, amounts: [8: 8])
+                .daytimeWeather(at: fixed), .clear)
+
+        XCTAssertEqual(
+            record(at: fixed, amounts: [21: 1])
+                .daytimeWeather(at: fixed), .rain)
+
+        XCTAssertEqual(
+            record(at: fixed, amounts: [22: 8])
+                .daytimeWeather(at: fixed), .heavyRain)
+
+        XCTAssertEqual(
+            record(at: fixed, amounts: [23: 8])
+                .daytimeWeather(at: fixed), .clear)
+
+        XCTAssertEqual(
+            record(at: fixed, codes: [20: 95])
+                .daytimeWeather(at: fixed), .thunder)
+
+        XCTAssertEqual(
+            record(at: fixed, codes: [21: 99])
+                .daytimeWeather(at: fixed), .hail)
+
+        XCTAssertEqual(
+            record(at: fixed, snow: [21: 0.1])
+                .daytimeWeather(at: fixed), .snow)
+
+        var windy = record(at: fixed)
+        var gusts = Array<Double?>(repeating: 0, count: 72)
+
+        gusts[22] = 118
+        windy.sky = DailySkyData(
+            windSpeeds: Array(repeating: 0, count: 72),
+            windGusts: gusts,
+            moonPhases: nil
+        )
+
+        XCTAssertEqual(
+            windy.daytimeWeather(at: fixed), .extremeWind)
+
+        gusts[22] = 0
+        gusts[23] = 118
+        windy.sky?.windGusts = gusts
+
+        XCTAssertEqual(
+            windy.daytimeWeather(at: fixed), .clear)
+    }
+
     func testDailySkyPhaseAndOptionalDecode() throws {
         XCTAssertEqual(CommuteRainRecord.eveningPhase(today: 0.034, tomorrow: 0.064)!, 0.06025, accuracy: 0.000001)
         XCTAssertEqual(CommuteRainRecord.eveningPhase(today: 0.98, tomorrow: 0.02)!, 0.015, accuracy: 0.000001)
