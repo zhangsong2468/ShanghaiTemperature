@@ -87,13 +87,44 @@ assert earth_path in resource_paths(app)
 assert earth_path not in resource_paths(widget)
 earth_data = json.loads((root/earth_path).read_text())
 assert earth_data.get('type') == 'FeatureCollection'
-assert len(earth_data.get('features', [])) > 100
+features = earth_data.get('features', [])
+assert isinstance(features, list) and features, 'Empty Earth geometry'
+
+polygon_count = 0
+for feature in features:
+    geometry = feature['geometry']
+    geometry_type = geometry['type']
+
+    assert geometry_type in ('Polygon', 'MultiPolygon')
+
+    polygons = (
+        [geometry['coordinates']]
+        if geometry_type == 'Polygon'
+        else geometry['coordinates']
+    )
+
+    for polygon in polygons:
+        assert polygon, 'Empty land polygon'
+
+        for ring in polygon:
+            assert len(ring) >= 4
+            assert ring[0] == ring[-1], 'Unclosed land polygon'
+
+            for point in ring:
+                assert len(point) >= 2
+                assert -180 <= point[0] <= 180
+                assert -90 <= point[1] <= 90
+
+        polygon_count += 1
+
+assert polygon_count > 0
+print(f'PASS: Earth geometry contains {polygon_count} valid land polygons.')
 print('PASS: Natural Earth geometry is bundled in the app only.')
 
 # Both targets use the requested release version.
 for target in targets.values():
     config_list = objects[target['buildConfigurationList']]
     for config_id in config_list['buildConfigurations']:
-        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '0.9.8'
-print('PASS: app and widget marketing version is 0.9.8.')
+        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '1.0.0'
+print('PASS: app and widget marketing version is 1.0.0.')
 
