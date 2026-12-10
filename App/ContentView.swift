@@ -836,7 +836,7 @@ private struct EarthSolarPosition {
             ? (value >= 0 ? "N" : "S")
             : (value >= 0 ? "E" : "W")
 
-        return String(format: "%.2f", abs(value))
+        return String(format: "%.5f", abs(value))
             + "°" + suffix
     }
 }
