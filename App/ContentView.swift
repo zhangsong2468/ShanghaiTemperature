@@ -268,9 +268,15 @@ struct ContentView: View {
                             .accessibilityLabel("阳光强度，\(level.display)")
                             .help("应用自定义阳光等级，非气象标准")
                     }
-                    if let dailySky {
-                        DailySkyIcons(weather: dailySky.daytimeWeather(at: context.date),
-                            phase: dailySky.eveningMoonPhase(at: context.date))
+                    HStack(alignment: .center, spacing: 6) {
+                        if let dailySky {
+                            DailySkyIcons(weather: dailySky.daytimeWeather(at: context.date),
+                                phase: dailySky.eveningMoonPhase(at: context.date))
+                        } else {
+                            Spacer(minLength: 0)
+                        }
+                        Spacer(minLength: 0)
+                        EarthSunGlyph(date: context.date)
                     }
                     HStack(spacing: 5) {
                         Text("数据来源")
@@ -361,6 +367,421 @@ struct ContentView: View {
         }
     }
 
+}
+
+
+
+
+// MARK: - Earth / subsolar point / Yangpu heritage site
+
+private struct EarthSunGlyph: View {
+    let date: Date
+
+    private let yangpuLatitude = 31.27116
+    private let yangpuLongitude = 121.55588
+
+    var body: some View {
+        let solar = EarthSolarPosition(at: date)
+
+        Canvas { context, size in
+            let center = CGPoint(
+                x: size.width / 2,
+                y: size.height / 2
+            )
+            let radius = min(size.width, size.height) * 0.455
+
+            let rect = CGRect(
+                x: center.x - radius,
+                y: center.y - radius,
+                width: radius * 2,
+                height: radius * 2
+            )
+
+            let globe = Path(ellipseIn: rect)
+
+            context.fill(globe, with: .color(
+                Color(red: 0.92, green: 0.93, blue: 0.94)
+            ))
+
+            var clipped = context
+            clipped.clip(to: globe)
+
+            EarthLandGeometry.draw(
+                in: &clipped,
+                center: center,
+                radius: radius,
+                rotation: solar.rotation
+            )
+
+            let sun = EarthLandGeometry.project(
+                latitude: solar.latitude,
+                longitude: solar.longitude,
+                rotation: solar.rotation,
+                center: center,
+                radius: radius
+            )
+
+            let yangpu = EarthLandGeometry.project(
+                latitude: yangpuLatitude,
+                longitude: yangpuLongitude,
+                rotation: solar.rotation,
+                center: center,
+                radius: radius
+            )
+
+            let darkGray = Color(
+                red: 0.28, green: 0.30, blue: 0.33
+            )
+
+            let yellow = Color(
+                red: 0.89, green: 0.67, blue: 0.25
+            )
+
+            let sunColor = sun.depth >= 0 ? yellow : darkGray
+
+            drawDot(
+                in: &clipped,
+                point: yangpu.point,
+                radius: 1.15,
+                color: darkGray.opacity(
+                    yangpu.depth >= 0 ? 1.0 : 0.40
+                )
+            )
+
+            drawDot(
+                in: &clipped,
+                point: sun.point,
+                radius: 1.65,
+                color: sunColor
+            )
+
+            var rays = Path()
+
+            for index in 0..<4 {
+                let angle = Double(index) * Double.pi / 2
+                let dx = CGFloat(cos(angle))
+                let dy = CGFloat(sin(angle))
+
+                rays.move(to: CGPoint(
+                    x: sun.point.x + dx * 2.1,
+                    y: sun.point.y + dy * 2.1
+                ))
+
+                rays.addLine(to: CGPoint(
+                    x: sun.point.x + dx * 2.85,
+                    y: sun.point.y + dy * 2.85
+                ))
+            }
+
+            clipped.stroke(
+                rays,
+                with: .color(sunColor),
+                lineWidth: 0.65
+            )
+
+            context.stroke(
+                globe,
+                with: .color(
+                    Color(red: 0.66, green: 0.69, blue: 0.72)
+                ),
+                lineWidth: 0.65
+            )
+        }
+        .frame(width: 36, height: 36)
+        .help(solar.tooltip)
+        .accessibilityLabel(solar.tooltip)
+    }
+
+    private func drawDot(
+        in context: inout GraphicsContext,
+        point: CGPoint,
+        radius: CGFloat,
+        color: Color
+    ) {
+        let rect = CGRect(
+            x: point.x - radius,
+            y: point.y - radius,
+            width: radius * 2,
+            height: radius * 2
+        )
+
+        let disk = Path(ellipseIn: rect)
+
+        context.fill(disk, with: .color(color))
+        context.stroke(
+            disk,
+            with: .color(Color.white.opacity(0.7)),
+            lineWidth: 0.35
+        )
+    }
+}
+
+private enum EarthLandGeometry {
+    struct Projection {
+        let point: CGPoint
+        let depth: Double
+    }
+
+    private struct Vector {
+        let x: Double
+        let y: Double
+        let z: Double
+    }
+
+    private static let cameraOffset = 105.0
+
+    private static let rings: [[[Double]]] = loadRings()
+
+    static func project(
+        latitude: Double,
+        longitude: Double,
+        rotation: Double,
+        center: CGPoint,
+        radius: CGFloat
+    ) -> Projection {
+        let v = vector(
+            latitude: latitude,
+            longitude: longitude,
+            rotation: rotation
+        )
+
+        return Projection(
+            point: screen(v, center, radius),
+            depth: v.z
+        )
+    }
+
+    private static func vector(
+        latitude: Double,
+        longitude: Double,
+        rotation: Double
+    ) -> Vector {
+        let lat = latitude * Double.pi / 180
+        let lon = (longitude + rotation + cameraOffset)
+            * Double.pi / 180
+
+        return Vector(
+            x: cos(lat) * sin(lon),
+            y: sin(lat),
+            z: cos(lat) * cos(lon)
+        )
+    }
+
+    private static func screen(
+        _ v: Vector,
+        _ center: CGPoint,
+        _ radius: CGFloat
+    ) -> CGPoint {
+        CGPoint(
+            x: center.x + CGFloat(v.x) * radius,
+            y: center.y - CGFloat(v.y) * radius
+        )
+    }
+
+    private static func horizon(
+        _ a: Vector,
+        _ b: Vector
+    ) -> Vector {
+        let denominator = a.z - b.z
+        let t = abs(denominator) < 1e-12
+            ? 0.5 : a.z / denominator
+
+        let x = a.x + (b.x - a.x) * t
+        let y = a.y + (b.y - a.y) * t
+        let length = max(1e-12, hypot(x, y))
+
+        return Vector(
+            x: x / length,
+            y: y / length,
+            z: 0
+        )
+    }
+
+    static func draw(
+        in context: inout GraphicsContext,
+        center: CGPoint,
+        radius: CGFloat,
+        rotation: Double
+    ) {
+        var path = Path()
+
+        for ring in rings where ring.count >= 3 {
+            let vectors = ring.map {
+                vector(
+                    latitude: $0[1],
+                    longitude: $0[0],
+                    rotation: rotation
+                )
+            }
+
+            for i in vectors.indices {
+                let a = vectors[i]
+                let b = vectors[(i + 1) % vectors.count]
+
+                if a.z >= 0 && b.z >= 0 {
+                    path.move(to: screen(a, center, radius))
+                    path.addLine(to: screen(b, center, radius))
+
+                } else if a.z >= 0 {
+                    path.move(to: screen(a, center, radius))
+                    path.addLine(to: screen(
+                        horizon(a, b), center, radius
+                    ))
+
+                } else if b.z >= 0 {
+                    path.move(to: screen(
+                        horizon(a, b), center, radius
+                    ))
+                    path.addLine(to: screen(b, center, radius))
+                }
+            }
+        }
+
+        context.stroke(
+            path,
+            with: .color(
+                Color(red: 0.49, green: 0.52, blue: 0.56)
+            ),
+            lineWidth: 0.55
+        )
+    }
+
+    private static func loadRings() -> [[[Double]]] {
+        guard
+            let url = Bundle.main.url(
+                forResource: "ne_110m_land",
+                withExtension: "geojson"
+            ),
+            let data = try? Data(contentsOf: url),
+            let raw = try? JSONSerialization.jsonObject(with: data),
+            let root = raw as? [String: Any],
+            let features = root["features"] as? [[String: Any]]
+        else {
+            return []
+        }
+
+        var result: [[[Double]]] = []
+
+        for feature in features {
+            guard
+                let geometry = feature["geometry"] as? [String: Any],
+                let type = geometry["type"] as? String
+            else { continue }
+
+            if type == "Polygon",
+               let polygon = geometry["coordinates"] as? [[[Double]]],
+               let outer = polygon.first {
+                result.append(outer.filter { $0.count >= 2 })
+            }
+
+            if type == "MultiPolygon",
+               let polygons = geometry["coordinates"] as? [[[[Double]]]] {
+                for polygon in polygons {
+                    if let outer = polygon.first {
+                        result.append(outer.filter { $0.count >= 2 })
+                    }
+                }
+            }
+        }
+
+        return result
+    }
+}
+
+private struct EarthSolarPosition {
+    let latitude: Double
+    let longitude: Double
+    let rotation: Double
+
+    init(at date: Date) {
+        let jd = date.timeIntervalSince1970 / 86400 + 2440587.5
+        let d = jd - 2451545.0
+        let t = d / 36525.0
+
+        let l = Self.normalize(
+            280.46646 + t * (36000.76983 + t * 0.0003032)
+        )
+
+        let m = Self.radians(Self.normalize(
+            357.52911 + t * (35999.05029 - 0.0001537 * t)
+        ))
+
+        let c =
+            sin(m) * (1.914602 - t * (0.004817 + 0.000014 * t))
+            + sin(2 * m) * (0.019993 - 0.000101 * t)
+            + sin(3 * m) * 0.000289
+
+        let omega = Self.radians(125.04 - 1934.136 * t)
+
+        let lambda = Self.radians(
+            l + c - 0.00569 - 0.00478 * sin(omega)
+        )
+
+        let meanObliquity =
+            23.439291111
+            - 0.013004167 * t
+            - 0.000000164 * t * t
+            + 0.000000504 * t * t * t
+
+        let epsilon = Self.radians(
+            meanObliquity + 0.00256 * cos(omega)
+        )
+
+        let rightAscension = Self.normalize(Self.degrees(
+            atan2(
+                cos(epsilon) * sin(lambda),
+                cos(lambda)
+            )
+        ))
+
+        latitude = Self.degrees(
+            asin(sin(epsilon) * sin(lambda))
+        )
+
+        // Greenwich mean sidereal time, degrees.
+        let gmst = Self.normalize(
+            280.46061837
+            + 360.98564736629 * d
+            + 0.000387933 * t * t
+            - t * t * t / 38710000
+        )
+
+        rotation = gmst
+
+        let subsolar = Self.normalize(rightAscension - gmst)
+        longitude = subsolar > 180 ? subsolar - 360 : subsolar
+    }
+
+    var tooltip: String {
+        "太阳直射点：\(Self.format(latitude, true))，"
+        + "\(Self.format(longitude, false))"
+        + "\n杨树浦电厂遗址：31.27116°N，121.55588°E"
+    }
+
+    private static func normalize(_ value: Double) -> Double {
+        let n = value.truncatingRemainder(dividingBy: 360)
+        return n < 0 ? n + 360 : n
+    }
+
+    private static func radians(_ value: Double) -> Double {
+        value * Double.pi / 180
+    }
+
+    private static func degrees(_ value: Double) -> Double {
+        value * 180 / Double.pi
+    }
+
+    private static func format(
+        _ value: Double,
+        _ latitude: Bool
+    ) -> String {
+        let suffix = latitude
+            ? (value >= 0 ? "N" : "S")
+            : (value >= 0 ? "E" : "W")
+
+        return String(format: "%.2f", abs(value))
+            + "°" + suffix
+    }
 }
 
 

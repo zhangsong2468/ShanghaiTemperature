@@ -1,0 +1,4 @@
+Dataset: Natural Earth 1:110m Physical Vectors / Land
+Source: https://github.com/nvkelso/natural-earth-vector
+License: Public Domain
+Purpose: Offline Earth globe rendering.

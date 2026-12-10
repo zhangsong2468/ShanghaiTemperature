@@ -45,7 +45,11 @@ history_ref = obj('weather-history', 'PBXFileReference', lastKnownFileType='fold
                   path='Widgets/Resources/WeatherHistory', sourceTree='<group>')
 map_ref = obj('thermal-map', 'PBXFileReference', lastKnownFileType='folder',
               path='Widgets/Resources/ThermalMap', sourceTree='<group>')
-extra += [asset_ref, notice_ref, history_ref, map_ref]
+earth_land_ref = obj('earth-land', 'PBXFileReference',
+                       lastKnownFileType='text.json',
+                       path='App/Resources/Earth/ne_110m_land.geojson',
+                       sourceTree='<group>')
+extra += [asset_ref, notice_ref, history_ref, map_ref, earth_land_ref]
 framework_refs = []
 for fw in ['SwiftUI', 'Charts', 'WidgetKit']:
     framework_refs.append(obj('framework:'+fw, 'PBXFileReference', lastKnownFileType='wrapper.framework',
@@ -62,7 +66,7 @@ for extension in [False, True]:
     obj(prefix+':sources', 'PBXSourcesBuildPhase', buildActionMask='2147483647', files=builds, runOnlyForDeploymentPostprocessing='0')
     frameworks = [obj(prefix+':framework:'+str(i),'PBXBuildFile',fileRef=ref) for i,ref in enumerate(framework_refs)]
     obj(prefix+':frameworks','PBXFrameworksBuildPhase',buildActionMask='2147483647',files=frameworks,runOnlyForDeploymentPostprocessing='0')
-    resources = [obj('weather-history-build','PBXBuildFile',fileRef=history_ref), obj('thermal-map-build','PBXBuildFile',fileRef=map_ref)] if extension else [obj('app-assets-build','PBXBuildFile',fileRef=asset_ref), obj('icon-notice-build','PBXBuildFile',fileRef=notice_ref), obj('app-weather-history-build','PBXBuildFile',fileRef=history_ref), obj('app-thermal-map-build','PBXBuildFile',fileRef=map_ref)]
+    resources = [obj('weather-history-build','PBXBuildFile',fileRef=history_ref), obj('thermal-map-build','PBXBuildFile',fileRef=map_ref)] if extension else [obj('app-assets-build','PBXBuildFile',fileRef=asset_ref), obj('icon-notice-build','PBXBuildFile',fileRef=notice_ref), obj('app-weather-history-build','PBXBuildFile',fileRef=history_ref), obj('app-thermal-map-build','PBXBuildFile',fileRef=map_ref), obj('earth-land-build','PBXBuildFile',fileRef=earth_land_ref)]
     obj(prefix+':resources','PBXResourcesBuildPhase',buildActionMask='2147483647',files=resources,runOnlyForDeploymentPostprocessing='0')
     config_ids = []
     for config in ['Debug','Release']:
@@ -74,7 +78,7 @@ for extension in [False, True]:
             'GENERATE_INFOPLIST_FILE':'NO','CODE_SIGN_STYLE':'Automatic',
             'SWIFT_VERSION':'5.0','MACOSX_DEPLOYMENT_TARGET':'14.0','SDKROOT':'macosx',
             'SUPPORTED_PLATFORMS':'macosx', 'ENABLE_HARDENED_RUNTIME':'YES',
-            'CURRENT_PROJECT_VERSION':'2', 'MARKETING_VERSION':'0.9.4',
+            'CURRENT_PROJECT_VERSION':'2', 'MARKETING_VERSION':'0.9.6',
             'LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/../Frameworks']+(['@executable_path/../../../../Frameworks'] if extension else []),
             'SWIFT_OPTIMIZATION_LEVEL':'-Onone' if config=='Debug' else '-O',
             'SWIFT_COMPILATION_MODE':'singlefile' if config=='Debug' else 'wholemodule',

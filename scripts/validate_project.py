@@ -80,3 +80,20 @@ assert 'Widgets/RegionalThermalMapWidget.swift' in w
 assert 'Widgets/Resources/ThermalMap' in resource_paths(widget)
 assert 'Widgets/Resources/ThermalMap' in resource_paths(app)
 print('PASS: large regional map widget source and sourced geometry resource membership.')
+
+# Earth globe geometry is bundled only into the macOS app.
+earth_path = 'App/Resources/Earth/ne_110m_land.geojson'
+assert earth_path in resource_paths(app)
+assert earth_path not in resource_paths(widget)
+earth_data = json.loads((root/earth_path).read_text())
+assert earth_data.get('type') == 'FeatureCollection'
+assert len(earth_data.get('features', [])) > 100
+print('PASS: Natural Earth geometry is bundled in the app only.')
+
+# Both targets use the requested release version.
+for target in targets.values():
+    config_list = objects[target['buildConfigurationList']]
+    for config_id in config_list['buildConfigurations']:
+        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '0.9.6'
+print('PASS: app and widget marketing version is 0.9.6.')
+
