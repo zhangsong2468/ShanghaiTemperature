@@ -255,6 +255,7 @@ struct ContentView: View {
                 Text(settingError).foregroundStyle(.secondary)
             }
             TimelineView(.everyMinute) { context in
+                let now = Date()
                 VStack(alignment: .leading, spacing: 7) {
                     if let line = tideSnapshot?.line(at: context.date) {
                         Text(line)
@@ -263,15 +264,15 @@ struct ContentView: View {
                     }
                     Text(TraditionalTime.label(at: context.date))
                         .accessibilityLabel("传统时辰，\(TraditionalTime.label(at: context.date))")
-                    if let level = sunlight?.level(at: context.date) {
+                    if let level = sunlight?.level(at: now) {
                         Text(level.display)
                             .accessibilityLabel("阳光强度，\(level.display)")
                             .help("应用自定义阳光等级，非气象标准")
                     }
                     HStack(alignment: .center, spacing: 6) {
                         if let dailySky {
-                            DailySkyIcons(weather: dailySky.daytimeWeather(at: context.date),
-                                phase: dailySky.eveningMoonPhase(at: context.date))
+                            DailySkyIcons(weather: dailySky.daytimeWeather(at: now),
+                                phase: dailySky.eveningMoonPhase(at: now))
                         } else {
                             Spacer(minLength: 0)
                         }
