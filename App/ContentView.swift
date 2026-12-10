@@ -377,8 +377,8 @@ struct ContentView: View {
 private struct EarthSunGlyph: View {
     let date: Date
 
-    private let yangpuLatitude = 31.27116
-    private let yangpuLongitude = 121.55588
+    private let yangpuLatitude = EarthSolarPosition.yangpuLatitude
+    private let yangpuLongitude = EarthSolarPosition.yangpuLongitude
 
     var body: some View {
         let solar = EarthSolarPosition(at: date)
@@ -439,14 +439,6 @@ private struct EarthSunGlyph: View {
 
             let sunColor = sun.depth >= 0 ? yellow : darkGray
 
-            drawDot(
-                in: &clipped,
-                point: yangpu.point,
-                radius: 1.15,
-                color: darkGray.opacity(
-                    yangpu.depth >= 0 ? 1.0 : 0.40
-                )
-            )
 
             drawDot(
                 in: &clipped,
@@ -477,6 +469,13 @@ private struct EarthSunGlyph: View {
                 rays,
                 with: .color(sunColor),
                 lineWidth: 0.65
+            )
+
+            drawDot(
+                in: &clipped,
+                point: yangpu.point,
+                radius: 1.40,
+                color: darkGray
             )
 
             context.stroke(
@@ -528,7 +527,6 @@ private enum EarthLandGeometry {
         let z: Double
     }
 
-    private static let cameraOffset = 105.0
 
     private static let rings: [[[Double]]] = loadRings()
 
@@ -557,7 +555,7 @@ private enum EarthLandGeometry {
         rotation: Double
     ) -> Vector {
         let lat = latitude * Double.pi / 180
-        let lon = (longitude + rotation + cameraOffset)
+        let lon = (longitude + rotation)
             * Double.pi / 180
 
         return Vector(
@@ -688,30 +686,54 @@ private enum EarthLandGeometry {
     }
 }
 
+
 private struct EarthSolarPosition {
+    static let yangpuLatitude = 31.27116
+    static let yangpuLongitude = 121.55588
+
+    static let cameraSwingDegrees = 35.0
+
     let latitude: Double
     let longitude: Double
     let rotation: Double
 
+    // Compatibility with the previous Earth renderer.
+    var declination: Double { latitude }
+    var subsolarLongitude: Double { longitude }
+    var rotationDegrees: Double { rotation }
+
     init(at date: Date) {
-        let jd = date.timeIntervalSince1970 / 86400 + 2440587.5
+        let jd = date.timeIntervalSince1970 / 86400.0
+            + 2440587.5
+
         let d = jd - 2451545.0
         let t = d / 36525.0
 
+        // Solar mean longitude.
         let l = Self.normalize(
-            280.46646 + t * (36000.76983 + t * 0.0003032)
+            280.46646
+            + t * (36000.76983 + t * 0.0003032)
         )
 
+        // Solar mean anomaly.
         let m = Self.radians(Self.normalize(
-            357.52911 + t * (35999.05029 - 0.0001537 * t)
+            357.52911
+            + t * (35999.05029 - 0.0001537 * t)
         ))
 
         let c =
-            sin(m) * (1.914602 - t * (0.004817 + 0.000014 * t))
-            + sin(2 * m) * (0.019993 - 0.000101 * t)
+            sin(m) * (
+                1.914602
+                - t * (0.004817 + 0.000014 * t)
+            )
+            + sin(2 * m) * (
+                0.019993 - 0.000101 * t
+            )
             + sin(3 * m) * 0.000289
 
-        let omega = Self.radians(125.04 - 1934.136 * t)
+        let omega = Self.radians(
+            125.04 - 1934.136 * t
+        )
 
         let lambda = Self.radians(
             l + c - 0.00569 - 0.00478 * sin(omega)
@@ -727,48 +749,93 @@ private struct EarthSolarPosition {
             meanObliquity + 0.00256 * cos(omega)
         )
 
-        let rightAscension = Self.normalize(Self.degrees(
-            atan2(
-                cos(epsilon) * sin(lambda),
-                cos(lambda)
+        let rightAscension = Self.normalize(
+            Self.degrees(
+                atan2(
+                    cos(epsilon) * sin(lambda),
+                    cos(lambda)
+                )
             )
-        ))
+        )
 
+        // Subsolar latitude.
         latitude = Self.degrees(
             asin(sin(epsilon) * sin(lambda))
         )
 
-        // Greenwich mean sidereal time, degrees.
+        // Greenwich mean sidereal time.
         let gmst = Self.normalize(
             280.46061837
             + 360.98564736629 * d
             + 0.000387933 * t * t
-            - t * t * t / 38710000
+            - t * t * t / 38710000.0
         )
 
-        rotation = gmst
+        // Approximate apparent sidereal time correction.
+        let gast = gmst
+            - 0.00478 * sin(omega) * cos(epsilon)
 
-        let subsolar = Self.normalize(rightAscension - gmst)
-        longitude = subsolar > 180 ? subsolar - 360 : subsolar
+        // Actual geographical subsolar longitude.
+        let sunLongitude = Self.normalizeSigned(
+            rightAscension - gast
+        )
+
+        longitude = sunLongitude
+
+        // Signed solar longitude relative to Yangpu.
+        let relativeLongitude = Self.normalizeSigned(
+            sunLongitude - Self.yangpuLongitude
+        )
+
+        // Smooth, periodic camera movement.
+        // Yangpu remains on the visible hemisphere.
+        let cameraShift = Self.cameraSwingDegrees
+            * sin(Self.radians(relativeLongitude))
+
+        let cameraLongitude =
+            Self.yangpuLongitude + cameraShift
+
+        // All geographic points use the same camera projection.
+        // Do NOT add sidereal rotation again.
+        rotation = -cameraLongitude
     }
 
     var tooltip: String {
-        "太阳直射点：\(Self.format(latitude, true))，"
-        + "\(Self.format(longitude, false))"
-        + "\n杨树浦电厂遗址：31.27116°N，121.55588°E"
+        let solarDepth =
+            cos(Self.radians(latitude))
+            * cos(Self.radians(longitude + rotation))
+
+        let side = solarDepth >= 0
+            ? "可见半球"
+            : "背面（深灰色示意投影）"
+
+        return
+            "太阳直射点：\(Self.format(latitude, true))，"
+            + "\(Self.format(longitude, false))"
+            + "\n太阳位置：" + side
+            + "\n杨树浦电厂遗址：31.27116°N，121.55588°E"
     }
 
     private static func normalize(_ value: Double) -> Double {
-        let n = value.truncatingRemainder(dividingBy: 360)
-        return n < 0 ? n + 360 : n
+        let n = value.truncatingRemainder(
+            dividingBy: 360.0
+        )
+        return n < 0 ? n + 360.0 : n
+    }
+
+    private static func normalizeSigned(
+        _ value: Double
+    ) -> Double {
+        let n = normalize(value)
+        return n > 180.0 ? n - 360.0 : n
     }
 
     private static func radians(_ value: Double) -> Double {
-        value * Double.pi / 180
+        value * Double.pi / 180.0
     }
 
     private static func degrees(_ value: Double) -> Double {
-        value * 180 / Double.pi
+        value * 180.0 / Double.pi
     }
 
     private static func format(
