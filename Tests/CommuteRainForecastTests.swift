@@ -52,6 +52,79 @@ final class CommuteRainForecastTests: XCTestCase {
         ])
     }
 
+    func testDailySkyWeatherAndPrecedingHourBoundaries() {
+        XCTAssertEqual(record(at: fixed).daytimeWeather(at: fixed), .clear)
+        XCTAssertEqual(record(at: fixed, amounts: [8: 8]).daytimeWeather(at: fixed), .clear)
+        XCTAssertEqual(record(at: fixed, amounts: [18: 8]).daytimeWeather(at: fixed), .heavyRain)
+        XCTAssertEqual(record(at: fixed, amounts: [10: 0.1]).daytimeWeather(at: fixed), .rain)
+        XCTAssertEqual(record(at: fixed, snow: [11: 0.1]).daytimeWeather(at: fixed), .snow)
+        XCTAssertEqual(record(at: fixed, codes: [11: 99]).daytimeWeather(at: fixed), .hail)
+        XCTAssertEqual(record(at: fixed, codes: [11: 97]).daytimeWeather(at: fixed), .thunder)
+        XCTAssertEqual(record(at: fixed, codes: [11: 66]).daytimeWeather(at: fixed), .freezingRain)
+        XCTAssertEqual(record(at: fixed, codes: [11: 51]).daytimeWeather(at: fixed), .drizzle)
+        XCTAssertNil(record(at: fixed, missing: [11]).daytimeWeather(at: fixed))
+        var windy = record(at: fixed, amounts: [11: 8])
+        var gusts = Array<Double?>(repeating: 0, count: 72)
+        gusts[11] = 118
+        windy.sky = DailySkyData(windSpeeds: Array(repeating: 0, count: 72), windGusts: gusts, moonPhases: nil)
+        XCTAssertEqual(windy.daytimeWeather(at: fixed), .extremeWind)
+        gusts[8] = 150 // precedes the activity window
+        gusts[11] = 75
+        windy.sky?.windGusts = gusts
+        XCTAssertEqual(windy.daytimeWeather(at: fixed), .windy)
+    }
+
+    func testDailySkyPhaseAndOptionalDecode() throws {
+        XCTAssertEqual(CommuteRainRecord.eveningPhase(today: 0.034, tomorrow: 0.064)!, 0.06025, accuracy: 0.000001)
+        XCTAssertEqual(CommuteRainRecord.eveningPhase(today: 0.98, tomorrow: 0.02)!, 0.015, accuracy: 0.000001)
+        XCTAssertNil(CommuteRainRecord.eveningPhase(today: 0.5, tomorrow: 0.2))
+        var json = try JSONSerialization.jsonObject(with: payload()) as! [String: Any]
+        var units = json["hourly_units"] as! [String: String]
+        units["wind_speed_10m"] = "km/h"; units["wind_gusts_10m"] = "km/h"
+        json["hourly_units"] = units
+        var hourly = json["hourly"] as! [String: Any]
+        hourly["wind_speed_10m"] = Array(repeating: 10.0, count: 72)
+        hourly["wind_gusts_10m"] = Array(repeating: 20.0, count: 72)
+        json["hourly"] = hourly
+        json["daily_units"] = ["time": "iso8601", "moon_phase": "fraction"]
+        json["daily"] = ["time": ["2026-11-20", "2026-11-21", "2026-11-22"], "moon_phase": [0.034, 0.064, 0.1]]
+        let data = try JSONSerialization.data(withJSONObject: json)
+        let decoded = try CommuteRainDecoder.decode(data, fetchedAt: fixed)
+        XCTAssertTrue(decoded.hasDailySkyCoverage(at: fixed))
+        XCTAssertEqual(decoded.eveningMoonPhase(at: fixed)!, 0.06025, accuracy: 0.000001)
+        XCTAssertNil(decoded.eveningMoonPhase(at: fixed.addingTimeInterval(10800)))
+        XCTAssertNil(decoded.eveningMoonPhase(at: ShanghaiTime.nextMidnight(after: fixed)))
+        let restored = try JSONDecoder().decode(CommuteRainRecord.self, from: JSONEncoder().encode(decoded))
+        XCTAssertTrue(restored.hasDailySkyCoverage(at: fixed))
+        json["daily"] = ["moon_phase": "bad"]
+        let bad = try CommuteRainDecoder.decode(JSONSerialization.data(withJSONObject: json), fetchedAt: fixed)
+        XCTAssertNil(bad.eveningMoonPhase(at: fixed))
+        XCTAssertEqual(bad.message(at: fixed), decoded.message(at: fixed))
+        XCTAssertFalse(bad.hasDailySkyCoverage(at: fixed))
+        let old = try CommuteRainDecoder.decode(payload(), fetchedAt: fixed)
+        XCTAssertEqual(old.daytimeWeather(at: fixed), .clear)
+        XCTAssertNil(old.eveningMoonPhase(at: fixed))
+        let items = URLComponents(url: CommuteRainDecoder.dailySkyURL, resolvingAgainstBaseURL: false)!.queryItems!
+        XCTAssertEqual(items.first { $0.name == "daily" }?.value, "moon_phase")
+        XCTAssertTrue(items.first { $0.name == "hourly" }!.value!.contains("wind_gusts_10m"))
+    }
+
+    func testDailySkyFallbackKeepsWeatherAndRetries() async throws {
+        let data = try payload()
+        let session = fixture { request in
+            request.url!.absoluteString.contains("moon_phase") ? (400, Data()) : (200, data)
+        }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { session.invalidateAndCancel(); try? FileManager.default.removeItem(at: directory) }
+        let store = CommuteRainStore(directory: directory, session: session, includeDailySky: true)
+        let first = await store.load(now: fixed)
+        XCTAssertEqual(first.record?.daytimeWeather(at: fixed), .clear)
+        XCTAssertNil(first.record?.eveningMoonPhase(at: fixed))
+        XCTAssertEqual(first.refreshAfter, fixed.addingTimeInterval(900))
+        _ = await store.load(now: fixed.addingTimeInterval(60))
+        XCTAssertEqual(requestCount(), 2)
+    }
+
     func testIntensityBoundaries() {
         let cases: [(Double, CommuteRainIntensity)] = [
             (0, .none), (0.01, .light), (2.49, .light),

@@ -50,7 +50,7 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
         run: |
-          version=0.8.6
+          version=0.8.8
           if [[ "$REF_TYPE" == tag ]]; then version="${REF_NAME#v}"; fi
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "value=$version" >> "$GITHUB_OUTPUT"
@@ -95,7 +95,7 @@ jobs:
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           cat > release-notes.md <<'EOF'
-          0.8.6：主 App 在当前传统时辰下方显示阳光强度等级，每15分钟请求并使用 Open-Meteo 15分钟短波辐射数据；内部0–29级且每级使用独立描述，夜间固定为0级。该等级为应用规则，非气象标准。
+          0.8.8：主 App 在当前传统时辰下方显示阳光强度等级，每15分钟请求并使用 Open-Meteo 15分钟短波辐射数据；内部0–29级且每级使用独立描述，夜间固定为0级。该等级为应用规则，非气象标准。
 
           0.8.4：传统时辰移除末尾句号。江浙沪体感地图小组件压缩上下边距和固定预留，并扩大地图画布；主 App 地图布局保持不变。
 

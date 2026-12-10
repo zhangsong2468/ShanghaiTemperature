@@ -11,6 +11,7 @@ struct ContentView: View {
     @StateObject private var mapWindow = AircraftMapWindowReference()
     @State private var tideSnapshot: YangpuTideSnapshot?
     @State private var sunlight: SunlightRecord?
+    @State private var dailySky: CommuteRainRecord?
     @State private var thermalDisplay: ThermalMapDisplay?
     @State private var thermalFetchedAt: Date?
     @State private var thermalRenderID = UUID()
@@ -131,6 +132,15 @@ struct ContentView: View {
                 let update = await SunlightStore.shared.refresh()
                 guard !Task.isCancelled else { break }
                 sunlight = update.record
+                guard await waitForRefresh(until: update.refreshAfter) else { break }
+            }
+        }
+        .task(id: "\(systemSleeping)-dailySky") {
+            guard !systemSleeping else { return }
+            while !Task.isCancelled {
+                let update = await CommuteRainStore.dailySky.load()
+                guard !Task.isCancelled else { break }
+                dailySky = update.record
                 guard await waitForRefresh(until: update.refreshAfter) else { break }
             }
         }
@@ -258,6 +268,10 @@ struct ContentView: View {
                             .accessibilityLabel("阳光强度，\(level.display)")
                             .help("应用自定义阳光等级，非气象标准")
                     }
+                    if let dailySky {
+                        DailySkyIcons(weather: dailySky.daytimeWeather(at: context.date),
+                            phase: dailySky.eveningMoonPhase(at: context.date))
+                    }
                     HStack(spacing: 5) {
                         Text("数据来源")
                         Link("Open-Meteo", destination: URL(string: "https://open-meteo.com/")!)
@@ -349,6 +363,89 @@ struct ContentView: View {
 
 }
 
+
+private struct DailySkyIcons: View {
+    let weather: DailySkyWeather?
+    let phase: Double?
+
+    private func style(_ weather: DailySkyWeather) -> (String, String, Color) {
+        let warm = Color(red: 0.81, green: 0.61, blue: 0.29)
+        let gray = Color(red: 0.45, green: 0.52, blue: 0.60)
+        let blue = Color(red: 0.37, green: 0.55, blue: 0.68)
+        switch weather {
+        case .clear: return ("sun.max", "晴天", warm)
+        case .partlyCloudy: return ("cloud.sun", "晴间多云", warm)
+        case .cloudy: return ("cloud", "阴天", gray)
+        case .fog: return ("cloud.fog", "雾", gray)
+        case .drizzle: return ("cloud.drizzle", "毛毛雨", blue)
+        case .rain: return ("cloud.rain", "降雨", blue)
+        case .heavyRain: return ("cloud.heavyrain", "强降雨", blue)
+        case .snow: return ("snowflake", "降雪", blue)
+        case .freezingRain: return ("cloud.sleet", "冻雨", blue)
+        case .hail: return ("cloud.hail", "雷暴伴冰雹", gray)
+        case .thunder: return ("cloud.bolt.rain", "雷暴", gray)
+        case .windy: return ("wind", "大风", gray)
+        case .extremeWind: return ("hurricane", "极端大风（非台风认定）", gray)
+        }
+    }
+
+    var body: some View {
+        if weather != nil || phase != nil {
+            HStack(spacing: 26) {
+                Group {
+                    if let weather {
+                        let (symbol, label, tint) = style(weather)
+                        Image(systemName: symbol)
+                            .symbolRenderingMode(.monochrome)
+                            .font(.system(size: 24, weight: .light))
+                            .foregroundStyle(tint)
+                            .accessibilityLabel("今天白天：" + label)
+                            .help("今天 08:00–18:00：" + label)
+                    } else { Color.clear.accessibilityHidden(true) }
+                }
+                .frame(width: 28, height: 28)
+                Group {
+                    if let phase {
+                        DailyMoonGlyph(phase: phase)
+                            .accessibilityLabel("今晚月相")
+                            .help(String(format: "今晚 21:00 · 月面照亮约 %.1f%%", 50 * (1 - cos(2 * .pi * phase))))
+                    } else { Color.clear.accessibilityHidden(true) }
+                }
+                .frame(width: 28, height: 28)
+            }
+            .frame(maxWidth: .infinity, alignment: .center)
+        }
+    }
+}
+
+private struct DailyMoonGlyph: View {
+    let phase: Double
+
+    var body: some View {
+        Canvas { context, size in
+            let r = min(size.width, size.height) / 2 - 1
+            let cx = size.width / 2, cy = size.height / 2
+            let disk = CGRect(x: cx-r, y: cy-r, width: 2*r, height: 2*r)
+            let circle = Path(ellipseIn: disk)
+            context.fill(circle, with: .color(Color(red: 0.48, green: 0.52, blue: 0.59)))
+            let side: CGFloat = phase <= 0.5 ? 1 : -1
+            let terminator = CGFloat(cos(2 * Double.pi * phase))
+            var light = Path()
+            light.move(to: CGPoint(x: cx, y: cy-r))
+            for i in 0...64 {
+                let theta = Double.pi * Double(i) / 64
+                light.addLine(to: CGPoint(x: cx + side*r*CGFloat(sin(theta)), y: cy-r*CGFloat(cos(theta))))
+            }
+            for i in (0...64).reversed() {
+                let theta = Double.pi * Double(i) / 64
+                light.addLine(to: CGPoint(x: cx + side*r*terminator*CGFloat(sin(theta)), y: cy-r*CGFloat(cos(theta))))
+            }
+            light.closeSubpath()
+            context.fill(light, with: .color(Color(red: 0.95, green: 0.96, blue: 0.97)))
+            context.stroke(circle, with: .color(Color(red: 0.54, green: 0.58, blue: 0.63)), lineWidth: 0.65)
+        }
+    }
+}
 
 // Only these child views observe playback changes. Dragging the ruler does
 // not invalidate the temperature map in ContentView.

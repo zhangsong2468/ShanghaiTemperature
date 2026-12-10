@@ -37,6 +37,7 @@ struct CommuteRainRecord: Codable, Sendable {
     let source: String
     let fetchedAt: Date
     let hours: [CommuteRainHour]
+    var sky: DailySkyData? = nil
 
     static let source = "open-meteo-shanghai-hourly-v1"
     static let maximumAge: TimeInterval = 3 * 3600
@@ -105,6 +106,88 @@ struct CommuteRainRecord: Codable, Sendable {
     }
 }
 
+// Optional fields are isolated from the original commute decoder and cache.
+struct DailySkyData: Codable, Sendable {
+    var windSpeeds: [Double?]?
+    var windGusts: [Double?]?
+    var moonPhases: [Double?]?
+}
+
+enum DailySkyWeather: String, Sendable {
+    case clear, partlyCloudy, cloudy, fog, drizzle, rain, heavyRain
+    case snow, freezingRain, hail, thunder, windy, extremeWind
+}
+
+extension CommuteRainRecord {
+    private func todaySamples(at now: Date) -> [CommuteRainHour]? {
+        guard isUsable(at: now),
+              ShanghaiTime.calendar.isDate(fetchedAt, inSameDayAs: now) else { return nil }
+        let samples = Array(hours[8...18])
+        guard samples.allSatisfy({ $0.weatherCode != nil }),
+              samples.dropFirst().allSatisfy({ $0.rain != nil && $0.showers != nil && $0.snowfall != nil })
+        else { return nil }
+        return samples
+    }
+
+    private func daytimeWinds(_ values: [Double?]?, precedingHour: Bool = false,
+                              requireComplete: Bool = true) -> [Double]? {
+        guard let values, values.count == 72 else { return nil }
+        let range = (precedingHour ? 9 : 8)...18
+        let selected = values[range].compactMap { $0 }.filter { $0.isFinite && $0 >= 0 }
+        guard !requireComplete || selected.count == range.count else { return nil }
+        return selected
+    }
+
+    func daytimeWeather(at now: Date) -> DailySkyWeather? {
+        guard let samples = todaySamples(at: now) else { return nil }
+        let amounts = samples.dropFirst() // precipitation timestamps end the preceding hour
+        let codes = samples.dropFirst().compactMap(\.weatherCode)
+        let speeds = daytimeWinds(sky?.windSpeeds, requireComplete: false) ?? []
+        let gusts = daytimeWinds(sky?.windGusts, precedingHour: true, requireComplete: false) ?? []
+        let maxSpeed = speeds.max() ?? 0
+        let maxGust = gusts.max() ?? 0
+        if maxSpeed >= 118 || maxGust >= 118 { return .extremeWind }
+        if codes.contains(where: { [96, 99].contains($0) }) { return .hail }
+        if codes.contains(where: { [95, 97].contains($0) }) { return .thunder }
+        if codes.contains(where: { [56, 57, 66, 67].contains($0) }) { return .freezingRain }
+        if codes.contains(where: { [71, 73, 75, 77, 85, 86].contains($0) }) ||
+            amounts.contains(where: { ($0.snowfall ?? 0) > 0 }) { return .snow }
+        if maxSpeed >= 62 || maxGust >= 75 { return .windy }
+        let peakRain = amounts.map { ($0.rain ?? 0) + ($0.showers ?? 0) }.max() ?? 0
+        if CommuteRainIntensity(millimetres: peakRain) == .heavy ||
+            codes.contains(where: { [65, 82].contains($0) }) { return .heavyRain }
+        if codes.contains(where: { [61, 63, 80, 81].contains($0) }) { return .rain }
+        if codes.contains(where: { [51, 53, 55].contains($0) }) && peakRain < 2.5 { return .drizzle }
+        if CommuteRainIntensity(millimetres: peakRain) != .none { return .rain }
+        // Clouds and fog are instantaneous, unlike precipitation codes.
+        let daytime = samples.dropLast().compactMap(\.weatherCode)
+        if daytime.filter({ [45, 48].contains($0) }).count >= 5 { return .fog }
+        if daytime.filter({ $0 == 0 || $0 == 1 }).count >= 6 { return .clear }
+        if daytime.filter({ $0 == 3 }).count >= 6 { return .cloudy }
+        return .partlyCloudy
+    }
+
+    static func eveningPhase(today: Double, tomorrow: Double) -> Double? {
+        guard today.isFinite, tomorrow.isFinite, (0...1).contains(today), (0...1).contains(tomorrow) else { return nil }
+        let delta = (tomorrow - today + 1).truncatingRemainder(dividingBy: 1)
+        // A daily lunar phase advances slowly; reject reversed/corrupt samples.
+        guard delta <= 0.1 else { return nil }
+        return (today + delta * 21.0 / 24.0).truncatingRemainder(dividingBy: 1)
+    }
+
+    func eveningMoonPhase(at now: Date) -> Double? {
+        guard isUsable(at: now), ShanghaiTime.calendar.isDate(fetchedAt, inSameDayAs: now),
+              let phases = sky?.moonPhases, phases.count == 3,
+              let today = phases[0], let tomorrow = phases[1] else { return nil }
+        return Self.eveningPhase(today: today, tomorrow: tomorrow)
+    }
+
+    func hasDailySkyCoverage(at now: Date) -> Bool {
+        daytimeWeather(at: now) != nil && eveningMoonPhase(at: now) != nil &&
+            daytimeWinds(sky?.windSpeeds) != nil && daytimeWinds(sky?.windGusts, precedingHour: true) != nil
+    }
+}
+
 enum CommuteRainDecoder {
     private struct Response: Decodable {
         let latitude: Double
@@ -134,6 +217,61 @@ enum CommuteRainDecoder {
         return url.url!
     }
 
+    static var dailySkyURL: URL {
+        var parts = URLComponents(url: url, resolvingAgainstBaseURL: false)!
+        parts.queryItems = parts.queryItems!.map { item in
+            item.name == "hourly" ? URLQueryItem(name: "hourly", value: "rain,showers,snowfall,weather_code,wind_speed_10m,wind_gusts_10m") : item
+        } + [URLQueryItem(name: "daily", value: "moon_phase"),
+             URLQueryItem(name: "wind_speed_unit", value: "kmh")]
+        return parts.url!
+    }
+
+    private struct ExtraWindResponse: Decodable {
+        struct Hourly: Decodable {
+            let wind_speed_10m: [Double?]?
+            let wind_gusts_10m: [Double?]?
+        }
+        let hourly_units: [String: String]
+        let hourly: Hourly
+    }
+
+    private struct ExtraMoonResponse: Decodable {
+        struct Daily: Decodable {
+            let time: [String]
+            let moon_phase: [Double?]
+        }
+        let daily_units: [String: String]
+        let daily: Daily
+    }
+
+    private static func extraSky(_ data: Data, fetchedAt: Date) -> DailySkyData? {
+        let wind = try? JSONDecoder().decode(ExtraWindResponse.self, from: data)
+        func validWind(_ values: [Double?]?, unit: String?) -> [Double?]? {
+            guard unit == "km/h", let values, values.count == 72,
+                  values.allSatisfy({ $0 == nil || ($0!.isFinite && $0! >= 0) }) else { return nil }
+            return values
+        }
+        var sky = DailySkyData(
+            windSpeeds: validWind(wind?.hourly.wind_speed_10m, unit: wind?.hourly_units["wind_speed_10m"]),
+            windGusts: validWind(wind?.hourly.wind_gusts_10m, unit: wind?.hourly_units["wind_gusts_10m"]),
+            moonPhases: nil)
+        if let moon = try? JSONDecoder().decode(ExtraMoonResponse.self, from: data),
+           moon.daily_units["moon_phase"] == "fraction", moon.daily_units["time"] == "iso8601",
+           moon.daily.time.count == 3, moon.daily.moon_phase.count == 3 {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.calendar = ShanghaiTime.calendar; formatter.timeZone = ShanghaiTime.zone
+            formatter.dateFormat = "yyyy-MM-dd"
+            let start = ShanghaiTime.calendar.startOfDay(for: fetchedAt)
+            let expected = (0..<3).map { formatter.string(from: start.addingTimeInterval(Double($0) * 86400)) }
+            if moon.daily.time == expected,
+               moon.daily.moon_phase.allSatisfy({ $0 == nil || ($0!.isFinite && (0...1).contains($0!)) }) {
+                sky.moonPhases = moon.daily.moon_phase
+            }
+        }
+        return sky.windSpeeds == nil && sky.windGusts == nil && sky.moonPhases == nil ? nil : sky
+    }
+
     static func decode(_ data: Data, fetchedAt: Date) throws -> CommuteRainRecord {
         let response = try JSONDecoder().decode(Response.self, from: data)
         guard response.timezone == "Asia/Shanghai",
@@ -157,7 +295,8 @@ enum CommuteRainDecoder {
             return CommuteRainHour(date: date, rain: hourly.rain[index], showers: hourly.showers[index],
                 snowfall: hourly.snowfall[index], weatherCode: hourly.weather_code[index])
         }
-        let record = CommuteRainRecord(schema: 1, source: CommuteRainRecord.source, fetchedAt: fetchedAt, hours: hours)
+        var record = CommuteRainRecord(schema: 1, source: CommuteRainRecord.source, fetchedAt: fetchedAt, hours: hours)
+        record.sky = extraSky(data, fetchedAt: fetchedAt)
         guard validate(record) else { throw WeatherError.invalidResponse }
         return record
     }
@@ -166,7 +305,7 @@ enum CommuteRainDecoder {
         guard record.schema == 1, record.source == CommuteRainRecord.source, record.hours.count == 72 else { return false }
         let start = ShanghaiTime.calendar.startOfDay(for: record.fetchedAt)
         let codes: Set<Int> = [0, 1, 2, 3, 45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 66, 67,
-                               71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99]
+                               71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 97, 99]
         return record.hours.enumerated().allSatisfy { index, sample in
             sample.date == start.addingTimeInterval(Double(index) * 3600)
                 && [sample.rain, sample.showers, sample.snowfall].allSatisfy { value in
@@ -183,15 +322,18 @@ struct CommuteRainUpdate: Sendable {
 
 actor CommuteRainStore {
     static let shared = CommuteRainStore()
+    static let dailySky = CommuteRainStore(includeDailySky: true)
+    private let includeDailySky: Bool
     private let directory: URL
     private let session: URLSession
     private var record: CommuteRainRecord?
     private var inFlight: Task<CommuteRainRecord, Error>?
     private var retryAfter: Date?
 
-    init(directory: URL? = nil, session: URLSession? = nil) {
+    init(directory: URL? = nil, session: URLSession? = nil, includeDailySky: Bool = false) {
+        self.includeDailySky = includeDailySky
         self.directory = directory ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("ShanghaiTemperature/CommuteRain-v1", isDirectory: true)
+            .appendingPathComponent(includeDailySky ? "ShanghaiTemperature/DailySky-v1" : "ShanghaiTemperature/CommuteRain-v1", isDirectory: true)
         if let session { self.session = session } else {
             let config = URLSessionConfiguration.ephemeral
             config.timeoutIntervalForRequest = 12; config.timeoutIntervalForResource = 18
@@ -211,12 +353,16 @@ actor CommuteRainStore {
         return saved
     }
 
+    private func complete(_ saved: CommuteRainRecord, at now: Date) -> Bool {
+        saved.hasCompleteCoverage(at: now) && (!includeDailySky || saved.hasDailySkyCoverage(at: now))
+    }
+
     private func update(_ saved: CommuteRainRecord?, now: Date, retry: Date? = nil) -> CommuteRainUpdate {
         let usable = saved.flatMap { $0.isUsable(at: now) ? $0 : nil }
         let due: Date
         if let retry {
             due = retry
-        } else if let usable, usable.hasCompleteCoverage(at: now) {
+        } else if let usable, complete(usable, at: now) {
             due = usable.fetchedAt.addingTimeInterval(CommuteRainRecord.maximumAge)
         } else {
             due = now.addingTimeInterval(CommuteRainRecord.retryInterval)
@@ -227,7 +373,7 @@ actor CommuteRainStore {
 
     func load(now: Date = Date()) async -> CommuteRainUpdate {
         let saved = cached()
-        if let saved, saved.hasCompleteCoverage(at: now),
+        if let saved, complete(saved, at: now),
            ShanghaiTime.calendar.isDate(saved.fetchedAt, inSameDayAs: now) {
             return update(saved, now: now)
         }
@@ -235,21 +381,30 @@ actor CommuteRainStore {
         let task: Task<CommuteRainRecord, Error>
         if let inFlight { task = inFlight } else {
             let session = self.session
+            let extended = includeDailySky
             task = Task {
-                var request = URLRequest(url: CommuteRainDecoder.url)
-                request.timeoutInterval = 12
-                let (data, response) = try await session.data(for: request)
-                guard let http = response as? HTTPURLResponse else { throw WeatherError.invalidResponse }
-                guard (200..<300).contains(http.statusCode) else { throw WeatherError.httpStatus(http.statusCode) }
-                guard data.count <= 2_000_000 else { throw WeatherError.invalidResponse }
-                return try CommuteRainDecoder.decode(data, fetchedAt: now)
+                func request(_ url: URL) async throws -> CommuteRainRecord {
+                    var req = URLRequest(url: url)
+                    req.timeoutInterval = 12
+                    let (data, response) = try await session.data(for: req)
+                    guard let http = response as? HTTPURLResponse else { throw WeatherError.invalidResponse }
+                    guard (200..<300).contains(http.statusCode) else { throw WeatherError.httpStatus(http.statusCode) }
+                    guard data.count <= 2_000_000 else { throw WeatherError.invalidResponse }
+                    return try CommuteRainDecoder.decode(data, fetchedAt: now)
+                }
+                guard extended else { return try await request(CommuteRainDecoder.url) }
+                do {
+                    return try await request(CommuteRainDecoder.dailySkyURL)
+                } catch WeatherError.httpStatus(let status) where status == 400 || status == 422 {
+                    return try await request(CommuteRainDecoder.url)
+                }
             }
             inFlight = task
         }
         do {
             let fetched = try await task.value
             inFlight = nil
-            retryAfter = fetched.hasCompleteCoverage(at: now)
+            retryAfter = complete(fetched, at: now)
                 ? nil : now.addingTimeInterval(CommuteRainRecord.retryInterval)
             record = fetched
             do {
