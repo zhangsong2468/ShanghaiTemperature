@@ -801,19 +801,9 @@ private struct EarthSolarPosition {
     }
 
     var tooltip: String {
-        let solarDepth =
-            cos(Self.radians(latitude))
-            * cos(Self.radians(longitude + rotation))
-
-        let side = solarDepth >= 0
-            ? "可见半球"
-            : "背面（深灰色示意投影）"
-
-        return
-            "太阳直射点：\(Self.format(latitude, true))，"
-            + "\(Self.format(longitude, false))"
-            + "\n太阳位置：" + side
-            + "\n杨树浦电厂遗址：31.27116°N，121.55588°E"
+        "太阳直射点：\(Self.format(latitude, true))，"
+        + "\(Self.format(longitude, false))"
+        + "\n杨树浦电厂遗址：31.27116°N，121.55588°E"
     }
 
     private static func normalize(_ value: Double) -> Double {
