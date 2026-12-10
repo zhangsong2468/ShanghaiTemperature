@@ -160,6 +160,72 @@ final class CommuteRainForecastTests: XCTestCase {
         XCTAssertTrue(items.first { $0.name == "hourly" }!.value!.contains("wind_gusts_10m"))
     }
 
+
+    func testDailySkyRefreshEveryFifteenMinutes() async throws {
+        var json = try JSONSerialization.jsonObject(
+            with: payload()
+        ) as! [String: Any]
+
+        var units = json["hourly_units"] as! [String: String]
+        units["wind_speed_10m"] = "km/h"
+        units["wind_gusts_10m"] = "km/h"
+        json["hourly_units"] = units
+
+        var hourly = json["hourly"] as! [String: Any]
+        hourly["wind_speed_10m"] = Array(repeating: 10.0, count: 72)
+        hourly["wind_gusts_10m"] = Array(repeating: 20.0, count: 72)
+        json["hourly"] = hourly
+
+        json["daily_units"] = [
+            "time": "iso8601",
+            "moon_phase": "fraction"
+        ]
+
+        json["daily"] = [
+            "time": ["2026-11-20", "2026-11-21", "2026-11-22"],
+            "moon_phase": [0.034, 0.064, 0.1]
+        ]
+
+        let data = try JSONSerialization.data(withJSONObject: json)
+        let session = fixture { _ in (200, data) }
+
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString)
+
+        defer {
+            session.invalidateAndCancel()
+            try? FileManager.default.removeItem(at: directory)
+        }
+
+        let store = CommuteRainStore(
+            directory: directory,
+            session: session,
+            includeDailySky: true
+        )
+
+        let first = await store.load(now: fixed)
+
+        XCTAssertNotNil(first.record)
+        XCTAssertEqual(
+            first.refreshAfter,
+            fixed.addingTimeInterval(900)
+        )
+        XCTAssertEqual(requestCount(), 1)
+
+        _ = await store.load(now: fixed.addingTimeInterval(899))
+        XCTAssertEqual(requestCount(), 1)
+
+        let refreshed = await store.load(
+            now: fixed.addingTimeInterval(900)
+        )
+
+        XCTAssertEqual(requestCount(), 2)
+        XCTAssertEqual(
+            refreshed.refreshAfter,
+            fixed.addingTimeInterval(1800)
+        )
+    }
+
     func testDailySkyFallbackKeepsWeatherAndRetries() async throws {
         let data = try payload()
         let session = fixture { request in

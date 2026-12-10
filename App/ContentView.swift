@@ -411,9 +411,9 @@ private struct DailySkyIcons: View {
                             .help(String(format: "今晚月相 · 月面照亮约 %.1f%%", 50 * (1 - cos(2 * .pi * phase))))
                     } else { Color.clear.accessibilityHidden(true) }
                 }
-                .frame(width: 12, height: 12)
+                .frame(width: 10, height: 10)
             }
-            .frame(maxWidth: .infinity, alignment: .center)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }

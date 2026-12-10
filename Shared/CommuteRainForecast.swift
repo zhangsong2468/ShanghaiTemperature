@@ -324,6 +324,10 @@ actor CommuteRainStore {
     static let shared = CommuteRainStore()
     static let dailySky = CommuteRainStore(includeDailySky: true)
     private let includeDailySky: Bool
+
+    private var refreshInterval: TimeInterval {
+        includeDailySky ? 15 * 60 : CommuteRainRecord.maximumAge
+    }
     private let directory: URL
     private let session: URLSession
     private var record: CommuteRainRecord?
@@ -363,7 +367,7 @@ actor CommuteRainStore {
         if let retry {
             due = retry
         } else if let usable, complete(usable, at: now) {
-            due = usable.fetchedAt.addingTimeInterval(CommuteRainRecord.maximumAge)
+            due = usable.fetchedAt.addingTimeInterval(refreshInterval)
         } else {
             due = now.addingTimeInterval(CommuteRainRecord.retryInterval)
         }
@@ -374,6 +378,7 @@ actor CommuteRainStore {
     func load(now: Date = Date()) async -> CommuteRainUpdate {
         let saved = cached()
         if let saved, complete(saved, at: now),
+           now.timeIntervalSince(saved.fetchedAt) < refreshInterval,
            ShanghaiTime.calendar.isDate(saved.fetchedAt, inSameDayAs: now) {
             return update(saved, now: now)
         }
