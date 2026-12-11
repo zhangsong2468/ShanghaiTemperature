@@ -179,23 +179,22 @@ struct NatureSpeciesLine: View {
                     .foregroundStyle(Color(white: 0.32))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button {
-                    if color != nil { showColorPhotos.toggle() }
+                    showColorPhotos.toggle()
                 } label: {
                     Group {
                         if showColorPhotos, let color {
-                            Image(nsImage: color).resizable().scaledToFit()
-                        } else if let artwork {
-                            Image(nsImage: artwork.0).resizable().scaledToFit()
+                            Image(nsImage: color).renderingMode(.original).resizable().scaledToFit()
+                        } else if !showColorPhotos, let artwork {
+                            Image(nsImage: artwork.0).renderingMode(.original).resizable().scaledToFit()
                         } else {
-                            NatureFallbackGlyph(profile: species.profile)
+                            NatureFallbackGlyph(profile: species.profile, colored: showColorPhotos, category: species.category)
                         }
                     }
                     .frame(width: 36, height: 36)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .disabled(color == nil)
-                .accessibilityLabel(color == nil ? "物种图示" : (showColorPhotos ? "切换为灰色轮廓" : "切换为彩色照片"))
+                .accessibilityLabel(showColorPhotos ? "切换为灰色" : "切换为彩色")
                 .help(tooltip)
             } else {
                 Text("自然图鉴资料暂不可用").foregroundStyle(.secondary)
@@ -229,9 +228,16 @@ struct NatureSpeciesLine: View {
 
     private var tooltip: String {
         guard let s = rotation.current else { return "本地自然物种词典" }
-        let artwork = NatureCatalog.shared.artwork(for: s)
-        let note = artwork == nil ? "\n分类轮廓示意" : ""
-        return s.title + "\n" + s.description + note
+        // Imported records without editorial notes contain only category and region.
+        // Do not surface that collection metadata as a species description.
+        let description = s.description.trimmingCharacters(in: .whitespacesAndNewlines)
+        let prefixes = ["鸟类", "辐鳍鱼类", "鱼类", "植物"]
+        let separators = ["；", ";", "：", ":"]
+        let isCollectionNote = prefixes.contains { prefix in
+            separators.contains { separator in description.hasPrefix(prefix + separator) }
+        } && !s.region.isEmpty && description.contains(s.region)
+        if description.isEmpty || isCollectionNote { return s.title }
+        return s.title + "\n" + description
     }
 }
 
@@ -287,14 +293,33 @@ private struct NatureCreditsView: View {
 // Normalized path units keep the four greys legible at 36pt.
 private struct NatureFallbackGlyph: View {
     let profile: String
+    let colored: Bool
+    let category: String
     var body: some View {
         Canvas { ctx, size in
             let k = min(size.width, size.height) / 64
             var c = ctx
             c.scaleBy(x: k, y: k)
-            let dark = Color(red: 0.33, green: 0.36, blue: 0.39)
-            let body = Color(red: 0.52, green: 0.55, blue: 0.58)
-            let light = Color(red: 0.68, green: 0.70, blue: 0.73)
+            // Color the original generic artwork, not a substitute species photo.
+            let palette: (Color, Color, Color)
+            if !colored {
+                palette = (Color(red: 0.33, green: 0.36, blue: 0.39),
+                           Color(red: 0.52, green: 0.55, blue: 0.58),
+                           Color(red: 0.68, green: 0.70, blue: 0.73))
+            } else if category == "plant" {
+                palette = (Color(red: 0.30, green: 0.38, blue: 0.22),
+                           Color(red: 0.43, green: 0.61, blue: 0.32),
+                           Color(red: 0.68, green: 0.77, blue: 0.43))
+            } else if category == "fish" {
+                palette = (Color(red: 0.22, green: 0.40, blue: 0.47),
+                           Color(red: 0.38, green: 0.62, blue: 0.67),
+                           Color(red: 0.68, green: 0.82, blue: 0.78))
+            } else {
+                palette = (Color(red: 0.37, green: 0.30, blue: 0.23),
+                           Color(red: 0.62, green: 0.47, blue: 0.32),
+                           Color(red: 0.83, green: 0.72, blue: 0.53))
+            }
+            let (dark, body, light) = palette
             func shape(_ points: [(Double,Double)], _ color: Color) {
                 guard let first = points.first else { return }
                 var p = Path(); p.move(to: CGPoint(x: first.0, y: first.1))
