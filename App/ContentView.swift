@@ -12,6 +12,7 @@ struct ContentView: View {
     @State private var tideSnapshot: YangpuTideSnapshot?
     @State private var sunlight: SunlightRecord?
     @State private var dailySky: CommuteRainRecord?
+    @StateObject private var natureRotation = NatureRotation()
     @State private var thermalDisplay: ThermalMapDisplay?
     @State private var thermalFetchedAt: Date?
     @State private var thermalRenderID = UUID()
@@ -269,6 +270,7 @@ struct ContentView: View {
                             .accessibilityLabel("阳光强度，\(level.display)")
                             .help("应用自定义阳光等级，非气象标准")
                     }
+                    NatureSpeciesLine(rotation: natureRotation, date: context.date)
                     HStack(alignment: .center, spacing: 6) {
                         if let dailySky {
                             DailySkyIcons(weather: dailySky.daytimeWeather(at: now),
@@ -802,9 +804,9 @@ private struct EarthSolarPosition {
     }
 
     var tooltip: String {
-        "太阳直射点：\(Self.format(latitude, true))，"
+        "杨树浦电厂遗址：31.27116°N，121.55588°E"
+        + "\n太阳直射点：\(Self.format(latitude, true))，"
         + "\(Self.format(longitude, false))"
-        + "\n杨树浦电厂遗址：31.27116°N，121.55588°E"
     }
 
     private static func normalize(_ value: Double) -> Double {

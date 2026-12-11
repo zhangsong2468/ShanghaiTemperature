@@ -125,6 +125,17 @@ print('PASS: Natural Earth geometry is bundled in the app only.')
 for target in targets.values():
     config_list = objects[target['buildConfigurationList']]
     for config_id in config_list['buildConfigurations']:
-        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '1.0.6'
-print('PASS: app and widget marketing version is 1.0.6.')
+        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '1.0.8'
+print('PASS: app and widget marketing version is 1.0.8.')
 
+
+# Nature v1: App only; prevent accidental preview publication.
+import sys
+assert 'App/NatureSpeciesLine.swift' in source_paths(targets['ShanghaiTemperature'])
+assert 'App/NatureSpeciesLine.swift' not in source_paths(targets['ShanghaiTemperatureWidgets'])
+def nature_resource_paths(target):
+    phase = next(objects[i] for i in target['buildPhases'] if objects[i]['isa'] == 'PBXResourcesBuildPhase')
+    return {objects[objects[i]['fileRef']].get('path') for i in phase['files']}
+assert 'App/Resources/Nature' in nature_resource_paths(targets['ShanghaiTemperature'])
+assert 'App/Resources/Nature' not in nature_resource_paths(targets['ShanghaiTemperatureWidgets'])
+subprocess.check_call([sys.executable, str(root/'scripts/validate-nature.py')])

@@ -1,0 +1,20 @@
+{
+  "mode": "full",
+  "historyYears": [
+    2021,
+    2025
+  ],
+  "generatedAt": "2026-12-11T03:47:39.048185+00:00",
+  "source": "iNaturalist public API; taxon names and aggregated research-grade CC0/CC BY observation counts; see per-taxon URL",
+  "sourceURL": "https://www.inaturalist.org/pages/developers",
+  "sourceLicense": "Observation query limited to CC0 and CC BY; images separately licensed",
+  "regionMethod": "Circles around park and broad rectangles; not site inventories or exact administrative ranges",
+  "seasonMethod": "12 monthly historical count shares, shrinkage, interpolation; editorial or neutral fallback for sparse records",
+  "recentMethod": "Local 50km last-30-day observation snapshot; boost <=1.5, decays to neutral within 30 days; not live sightings",
+  "seedMethod": "Editorial candidate names and short original descriptions; local presence not asserted unless observation range recorded",
+  "count": {
+    "bird": 1000,
+    "fish": 1000,
+    "plant": 1000
+  }
+}

@@ -1,0 +1,104 @@
+category	scientific	zh	en	tier	profile	activity	peak	description
+bird	Nycticorax nycticorax	夜鹭	Black-crowned Night Heron	1	heron	crepuscular	all	黄昏活跃，以小鱼和虾蟹为食。
+bird	Acridotheres cristatellus	八哥	Crested Myna	1	songbird	diurnal	all	城市留鸟，善于模仿声音。
+bird	Egretta garzetta	白鹭	Little Egret	1	heron	diurnal	all	浅水觅食，黑足黄趾。
+bird	Ardea cinerea	苍鹭	Grey Heron	1	heron	any	all	常静立水边，伺机捕鱼。
+bird	Pycnonotus sinensis	白头鹎	Light-vented Bulbul	1	songbird	diurnal	all	白色枕斑明显，喜食浆果。
+bird	Turdus mandarinus	乌鸫	Chinese Blackbird	1	songbird	crepuscular	all	常在草地寻找蚯蚓和昆虫。
+bird	Passer montanus	麻雀	Eurasian Tree Sparrow	1	songbird	diurnal	all	常成群活动，以种子为食。
+bird	Spilopelia chinensis	珠颈斑鸠	Spotted Dove	1	bird	diurnal	all	颈侧具黑白珠状斑纹。
+bird	Cyanopica cyanus	灰喜鹊	Azure-winged Magpie	2	bird	diurnal	all	蓝灰色羽翼，常成群活动。
+bird	Spodiopsar sericeus	丝光椋鸟	Red-billed Starling	2	songbird	diurnal	all	红嘴灰羽，常集群觅食。
+bird	Alcedo atthis	普通翠鸟	Common Kingfisher	2	bird	diurnal	all	蓝色羽背，潜入水中捕鱼。
+bird	Phalacrocorax carbo	普通鸬鹚	Great Cormorant	2	bird	diurnal	10,11,12,1,2,3	擅长潜水，常展翅晾羽。
+bird	Chroicocephalus ridibundus	红嘴鸥	Black-headed Gull	2	gull	diurnal	11,12,1,2,3	冬季水域候鸟，常成群活动。
+bird	Larus vegae	西伯利亚银鸥	Vega Gull	3	gull	diurnal	11,12,1,2,3	大型鸥类，冬季沿海及河口活动。
+bird	Anas zonorhyncha	斑嘴鸭	Eastern Spot-billed Duck	3	duck	any	all	嘴端黄色，喜河流及湿地。
+bird	Tachybaptus ruficollis	小䴙䴘	Little Grebe	3	duck	any	all	体形小巧，擅长潜水。
+bird	Motacilla alba	白鹡鸰	White Wagtail	2	songbird	diurnal	all	沿水岸觅食，尾部常摆动。
+bird	Falco tinnunculus	红隼	Common Kestrel	4	raptor	diurnal	all	常悬停空中寻找猎物。
+bird	Gallinula chloropus	黑水鸡	Common Moorhen	3	duck	any	all	红嘴黄尖，喜水草环境。
+bird	Lanius schach	棕背伯劳	Long-tailed Shrike	4	songbird	diurnal	all	立于枝头，捕食昆虫和小动物。
+bird	Zosterops simplex	暗绿绣眼鸟	Swinhoe's White-eye	2	songbird	diurnal	all	白色眼圈，喜食昆虫和花蜜。
+bird	Pica serica	喜鹊	Oriental Magpie	2	bird	diurnal	all	黑白羽毛，善于筑巢。
+bird	Hirundo rustica	家燕	Barn Swallow	3	bird	diurnal	4,5,6,7,8,9	叉形长尾，空中捕食飞虫。
+bird	Apus pacificus	白腰雨燕	Pacific Swift	4	bird	diurnal	4,5,6,7,8,9	飞行迅捷，空中捕食昆虫。
+bird	Bubulcus coromandus	牛背鹭	Eastern Cattle Egret	6	heron	diurnal	all	常随大型动物活动，捕食昆虫。
+bird	Ardeola bacchus	池鹭	Chinese Pond Heron	3	heron	any	4,5,6,7,8,9	飞行时白翼醒目，浅水觅食。
+bird	Ardea alba	大白鹭	Great Egret	3	heron	diurnal	all	颈部长，常在浅水中捕鱼。
+bird	Ixobrychus sinensis	黄苇鳽	Yellow Bittern	4	heron	crepuscular	5,6,7,8,9	隐于芦苇，捕食水生小动物。
+bird	Anas platyrhynchos	绿头鸭	Mallard	4	duck	any	10,11,12,1,2,3	雄鸟头部翠绿，常在水面觅食。
+bird	Fulica atra	骨顶鸡	Eurasian Coot	4	duck	any	10,11,12,1,2,3	黑色体羽，白色额甲。
+bird	Podiceps cristatus	凤头䴙䴘	Great Crested Grebe	4	duck	any	all	长颈水鸟，潜水捕鱼。
+bird	Streptopelia decaocto	灰斑鸠	Eurasian Collared Dove	8	bird	diurnal	all	颈后有黑色半环，常见于开阔地。
+fish	Carassius auratus	鲫	Goldfish	2	cyprinid	any	all	底层杂食，适应缓流水域。
+fish	Cyprinus carpio	鲤	Common Carp	2	cyprinid	any	all	底层杂食，口边具有须。
+fish	Coilia nasus	刀鲚	Japanese Grenadier Anchovy	3	fish	any	3,4,5,6	体形狭长，部分种群具有洄游习性。
+fish	Ctenopharyngodon idella	草鱼	Grass Carp	3	cyprinid	any	5,6,7,8,9	主要以水生植物为食。
+fish	Mylopharyngodon piceus	青鱼	Black Carp	3	cyprinid	any	all	喜食螺类等底栖动物。
+fish	Hypophthalmichthys molitrix	鲢	Silver Carp	3	cyprinid	any	5,6,7,8,9	滤食浮游生物，常在中上层活动。
+fish	Hypophthalmichthys nobilis	鳙	Bighead Carp	3	cyprinid	any	5,6,7,8,9	头部宽大，滤食浮游生物。
+fish	Megalobrama amblycephala	团头鲂	Blunt-snout Bream	4	cyprinid	any	all	体高头小，以植物性食物为主。
+fish	Channa argus	乌鳢	Northern Snakehead	3	fish	any	5,6,7,8,9	肉食性鱼类，可辅助空气呼吸。
+fish	Pseudorasbora parva	麦穗鱼	Topmouth Gudgeon	2	cyprinid	any	all	小型鱼类，常在浅水活动。
+fish	Misgurnus anguillicaudatus	泥鳅	Oriental Weatherfish	3	fish	any	all	底栖生活，耐低氧环境。
+fish	Monopterus albus	黄鳝	Asian Swamp Eel	4	eel	nocturnal	5,6,7,8,9	喜泥底，常在夜间活动。
+fish	Tachysurus fulvidraco	黄颡鱼	Yellow Catfish	3	fish	nocturnal	all	底栖鱼类，鳍刺发达。
+fish	Rhodeus ocellatus	高体鳑鲏	Rosy Bitterling	3	cyprinid	any	all	借助淡水蚌完成繁殖。
+fish	Culter alburnus	翘嘴鲌	Topmouth Culter	3	cyprinid	any	all	中上层活动，捕食小鱼。
+fish	Lateolabrax maculatus	中国花鲈	Spotted Sea Bass	3	fish	any	all	适应河口咸淡水环境。
+fish	Mugil cephalus	鲻	Flathead Grey Mullet	3	fish	any	all	常活动于河口及近岸水域。
+fish	Anguilla japonica	日本鳗鲡	Japanese Eel	5	eel	nocturnal	all	在淡水生长，入海繁殖。
+fish	Acipenser sinensis	中华鲟	Chinese Sturgeon	9	fish	any	all	珍稀洄游鱼类，并非常见观赏目标。
+fish	Silurus asotus	鲇	Amur Catfish	4	fish	nocturnal	all	口须明显，多在夜间捕食。
+fish	Oryzias sinensis	中华青鳉	Chinese Medaka	4	fish	any	all	小型鱼类，多在近水面活动。
+fish	Paralichthys olivaceus	牙鲆	Japanese Flounder	7	flatfish	any	all	成鱼两眼位于身体同一侧。
+fish	Larimichthys polyactis	小黄鱼	Small Yellow Croaker	7	fish	any	all	近海鱼类，具有发声能力。
+fish	Trichiurus lepturus	带鱼	Largehead Hairtail	7	fish	any	all	身体细长侧扁，呈银白色。
+plant	Taxodium ascendens	池杉	Pond Cypress	1	conifer	any	10,11,12	耐水湿，秋冬叶色转为红褐。
+plant	Phragmites australis	芦苇	Common Reed	1	grass	any	8,9,10,11,12	滨水挺水植物，秋季形成穗状景观。
+plant	Cynodon dactylon	狗牙根	Bermuda Grass	2	grass	any	5,6,7,8,9	匍匐生长，耐践踏。
+plant	Cinnamomum camphora	香樟	Camphor Tree	2	tree	any	all	常绿乔木，叶片具有芳香。
+plant	Ginkgo biloba	银杏	Ginkgo	2	tree	any	10,11,12	扇形叶片，秋季金黄。
+plant	Metasequoia glyptostroboides	水杉	Dawn Redwood	2	conifer	any	10,11,12	落叶针叶树，秋叶转红褐。
+plant	Salix babylonica	垂柳	Weeping Willow	2	tree	any	3,4,5	枝条下垂，常植于水边。
+plant	Triadica sebifera	乌桕	Chinese Tallow Tree	2	tree	any	10,11,12	秋叶变红，种子外层洁白。
+plant	Liquidambar formosana	枫香	Chinese Sweetgum	3	tree	any	10,11,12	掌状叶，秋季色彩丰富。
+plant	Osmanthus fragrans	桂花	Sweet Osmanthus	2	flower	any	9,10,11	秋季开花，香气浓郁。
+plant	Eriobotrya japonica	枇杷	Loquat	3	tree	any	10,11,12,1	常绿乔木，秋冬开花。
+plant	Lagerstroemia indica	紫薇	Crape Myrtle	2	flower	any	6,7,8,9	夏秋开花，树皮光滑。
+plant	Wisteria sinensis	紫藤	Chinese Wisteria	3	flower	any	4,5	春季开紫色下垂花序。
+plant	Setaria viridis	狗尾草	Green Foxtail	2	grass	any	6,7,8,9,10	圆柱形花穗似狗尾。
+plant	Trifolium repens	白车轴草	White Clover	2	flower	any	4,5,6	三出复叶，开白色小花。
+plant	Ophiopogon japonicus	麦冬	Mondo Grass	2	grass	any	all	常绿草本，耐阴。
+plant	Lycoris radiata	石蒜	Red Spider Lily	3	flower	any	8,9,10	秋季开花，花叶常不同时出现。
+plant	Nelumbo nucifera	荷花	Sacred Lotus	3	aquatic	any	6,7,8	夏季开花，叶片挺出水面。
+plant	Typha latifolia	宽叶香蒲	Broadleaf Cattail	3	aquatic	any	6,7,8,9	湿地植物，具有棒状花序。
+plant	Lemna minor	小浮萍	Common Duckweed	3	aquatic	any	all	微小漂浮植物，繁殖迅速。
+plant	Iris tectorum	鸢尾	Roof Iris	3	flower	any	4,5	春季开花，叶片呈剑形。
+plant	Pteris multifida	井栏边草	Chinese Brake Fern	3	fern	any	all	常见于湿润墙缝和石隙。
+plant	Pteris cretica	凤尾蕨	Cretan Brake Fern	4	fern	any	all	羽状叶片，喜湿润环境。
+plant	Funaria hygrometrica	葫芦藓	Common Cord-moss	4	moss	any	all	孢蒴似小葫芦，喜湿润环境。
+plant	Marchantia polymorpha	地钱	Common Liverwort	4	moss	any	all	片状叶状体，常见于湿润地面。
+plant	Chimonanthus praecox	蜡梅	Wintersweet	3	flower	any	12,1,2	冬季开花，香气清雅。
+plant	Orychophragmus violaceus	诸葛菜	Chinese Violet Cress	3	flower	any	3,4,5	春季开紫花，又称二月兰。
+plant	Prunus mume	梅	Japanese Apricot	3	flower	any	1,2,3	早春或冬末开花，具香气。
+plant	Camellia japonica	山茶	Japanese Camellia	3	flower	any	12,1,2,3,4	常绿灌木，冬春开花。
+plant	Magnolia denudata	玉兰	Yulan Magnolia	3	flower	any	2,3,4	早春先花后叶，花朵洁白。
+plant	Magnolia grandiflora	广玉兰	Southern Magnolia	3	tree	any	5,6,7	常绿乔木，花大而芳香。
+plant	Platanus orientalis	悬铃木	Oriental Plane	4	tree	any	all	掌状叶片，球形果序。
+plant	Acer palmatum	鸡爪槭	Japanese Maple	3	tree	any	10,11,12	叶片掌状深裂，秋色鲜艳。
+plant	Pinus thunbergii	黑松	Japanese Black Pine	4	conifer	any	all	针叶粗硬，耐海风。
+plant	Bambusa multiplex	孝顺竹	Hedge Bamboo	4	grass	any	all	丛生竹类，枝叶细密。
+plant	Miscanthus sinensis	芒	Chinese Silver Grass	3	grass	any	8,9,10,11	高大禾草，秋季花序呈银灰色。
+plant	Imperata cylindrica	白茅	Cogon Grass	3	grass	any	4,5,6	地下根茎发达，花序白色。
+plant	Plantago asiatica	车前	Asian Plantain	3	plant	any	all	基生叶呈莲座状，抽生长花穗。
+plant	Oxalis corniculata	酢浆草	Creeping Woodsorrel	2	flower	any	all	三枚心形小叶，开黄色小花。
+plant	Capsella bursa-pastoris	荠菜	Shepherd's Purse	3	flower	any	2,3,4,5	春季开白花，果实呈倒三角形。
+plant	Artemisia argyi	艾	Chinese Mugwort	3	plant	any	5,6,7,8	叶背灰白，具有芳香。
+plant	Hydrocotyle sibthorpioides	天胡荽	Lawn Marshpennywort	3	plant	any	all	匍匐草本，叶小而近圆形。
+plant	Equisetum hyemale	木贼	Rough Horsetail	4	fern	any	all	茎节明显，属于孢子植物。
+plant	Adiantum capillus-veneris	铁线蕨	Southern Maidenhair Fern	4	fern	any	all	细黑叶柄，扇形小叶。
+plant	Selaginella tamariscina	卷柏	Resurrection Plant	5	fern	any	all	干旱时枝叶卷曲，吸水后舒展。
+plant	Polytrichum commune	大金发藓	Common Haircap Moss	5	moss	any	all	直立茎叶，常见于湿润土壤。
+plant	Sphagnum palustre	泥炭藓	Prairie Sphagnum	6	moss	any	all	吸水能力强，多生于湿地。

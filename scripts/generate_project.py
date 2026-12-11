@@ -19,7 +19,7 @@ def obj(object_key, isa, **fields):
 def plist(path, value):
     (ROOT / path).write_bytes(plistlib.dumps(value, sort_keys=False))
 
-sources = ['App/ShanghaiTemperatureApp.swift', 'App/ContentView.swift', 'App/AircraftPlaybackModel.swift', 'App/AircraftHistoryRuler.swift', 'App/AircraftFrameRenderer.swift',
+sources = ['App/ShanghaiTemperatureApp.swift', 'App/ContentView.swift', 'App/NatureSpeciesLine.swift', 'App/AircraftPlaybackModel.swift', 'App/AircraftHistoryRuler.swift', 'App/AircraftFrameRenderer.swift',
            'Shared/CoastalCurrent.swift', 'Shared/WeatherModel.swift', 'Shared/TemperatureChartView.swift', 'Shared/WeatherService.swift',
            'Shared/CommuteRainForecast.swift', 'Shared/AircraftService.swift', 'Shared/AircraftHistory.swift', 'Shared/AircraftMetadata.swift', 'Shared/AircraftTracking.swift', 'Shared/AircraftSelection.swift', 'Shared/AircraftMapLayer.swift',
            'Shared/HistoricalWeatherArchive.swift', 'Shared/ThermalComparison.swift',
@@ -50,6 +50,9 @@ earth_land_ref = obj('earth-land', 'PBXFileReference',
                        path='App/Resources/Earth/ne_110m_land.geojson',
                        sourceTree='<group>')
 extra += [asset_ref, notice_ref, history_ref, map_ref, earth_land_ref]
+nature_ref = obj('nature-resources', 'PBXFileReference', lastKnownFileType='folder',
+                 path='App/Resources/Nature', sourceTree='<group>')
+extra.append(nature_ref)
 framework_refs = []
 for fw in ['SwiftUI', 'Charts', 'WidgetKit']:
     framework_refs.append(obj('framework:'+fw, 'PBXFileReference', lastKnownFileType='wrapper.framework',
@@ -67,6 +70,8 @@ for extension in [False, True]:
     frameworks = [obj(prefix+':framework:'+str(i),'PBXBuildFile',fileRef=ref) for i,ref in enumerate(framework_refs)]
     obj(prefix+':frameworks','PBXFrameworksBuildPhase',buildActionMask='2147483647',files=frameworks,runOnlyForDeploymentPostprocessing='0')
     resources = [obj('weather-history-build','PBXBuildFile',fileRef=history_ref), obj('thermal-map-build','PBXBuildFile',fileRef=map_ref)] if extension else [obj('app-assets-build','PBXBuildFile',fileRef=asset_ref), obj('icon-notice-build','PBXBuildFile',fileRef=notice_ref), obj('app-weather-history-build','PBXBuildFile',fileRef=history_ref), obj('app-thermal-map-build','PBXBuildFile',fileRef=map_ref), obj('earth-land-build','PBXBuildFile',fileRef=earth_land_ref)]
+    if not extension:
+        resources.append(obj('app-nature-build','PBXBuildFile',fileRef=nature_ref))
     obj(prefix+':resources','PBXResourcesBuildPhase',buildActionMask='2147483647',files=resources,runOnlyForDeploymentPostprocessing='0')
     config_ids = []
     for config in ['Debug','Release']:
@@ -78,7 +83,7 @@ for extension in [False, True]:
             'GENERATE_INFOPLIST_FILE':'NO','CODE_SIGN_STYLE':'Automatic',
             'SWIFT_VERSION':'5.0','MACOSX_DEPLOYMENT_TARGET':'14.0','SDKROOT':'macosx',
             'SUPPORTED_PLATFORMS':'macosx', 'ENABLE_HARDENED_RUNTIME':'YES',
-            'CURRENT_PROJECT_VERSION':'2', 'MARKETING_VERSION':'1.0.6',
+            'CURRENT_PROJECT_VERSION':'2', 'MARKETING_VERSION':'1.0.8',
             'LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/../Frameworks']+(['@executable_path/../../../../Frameworks'] if extension else []),
             'SWIFT_OPTIMIZATION_LEVEL':'-Onone' if config=='Debug' else '-O',
             'SWIFT_COMPILATION_MODE':'singlefile' if config=='Debug' else 'wholemodule',
