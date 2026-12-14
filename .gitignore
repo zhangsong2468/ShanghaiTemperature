@@ -21,3 +21,6 @@ __pycache__/
 *.py[cod]
 
 Widgets/Resources/history-pack-verification.json
+
+# Local backup files
+*.bak
