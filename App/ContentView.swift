@@ -12,7 +12,7 @@ struct ContentView: View {
     @State private var tideSnapshot: YangpuTideSnapshot?
     @State private var sunlight: SunlightRecord?
     @State private var dailySky: CommuteRainRecord?
-    @StateObject private var natureRotation = NatureRotation()
+    @StateObject private var natureRotation = NatureRotation.shared
     @State private var thermalDisplay: ThermalMapDisplay?
     @State private var thermalFetchedAt: Date?
     @State private var thermalRenderID = UUID()

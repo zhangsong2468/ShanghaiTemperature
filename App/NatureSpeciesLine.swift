@@ -1,3 +1,5 @@
+import Foundation
+import CryptoKit
 import SwiftUI
 import AppKit
 import Combine
@@ -112,48 +114,499 @@ private final class NatureCatalog {
 // State belongs to ContentView (not the conditional expanded panel).
 // A minute is sampled only once, regardless of map, tide or weather redraws.
 final class NatureRotation: ObservableObject {
+
+    // All ContentViews share the same rotation.
+    @MainActor static let shared = NatureRotation()
+
     @Published fileprivate var current: NatureSpecies?
-    private var lastMinute: Int64?
-    private var recent: [String] = []
+
+    private static let cooldown: TimeInterval = 24 * 60 * 60
+
     private let tierWeights: [Double] = [35,20,15,10,7,5,3,2.5,1.5,1]
     private let categories = ["bird", "fish", "plant"]
     private let categoryWeights: [Double] = [45,20,35]
 
-    private func pick<T>(_ items: [T], weights: [Double]) -> T? {
-        let sum = weights.reduce(0,+)
-        guard sum > 0, items.count == weights.count else { return nil }
-        var r = Double.random(in: 0..<sum)
-        for (i,w) in weights.enumerated() where w > 0 {
-            if r < w { return items[i] }
-            r -= w
-        }
-        return items.last
+    // MARK: - Persistent rotation history
+
+    private struct RotationHistory: Codable {
+        var schemaVersion: Int = 1
+
+        var lastMinute: Int64?
+        var lastEventAt: TimeInterval?
+
+        var currentID: String?
+        var currentKeys: [String] = []
+
+        // Identity key -> last shown/retired Unix timestamp.
+        var history: [String: TimeInterval] = [:]
     }
 
-    @MainActor func advance(at date: Date) {
-        let minute = Int64(floor(date.timeIntervalSince1970 / 60))
-        guard minute != lastMinute else { return }
-        let groups = NatureCatalog.shared.groups
-        // If a tiny preview catalogue exhausts the 30-item history, release
-        // the oldest entries one at a time rather than producing a blank row.
-        var available: [String: [NatureSpecies]] = [:]
-        while true {
-            let excluded = Set(recent)
-            available = groups.mapValues { $0.filter { !excluded.contains($0.id) } }
-            if available.values.contains(where: { !$0.isEmpty }) || recent.isEmpty { break }
-            recent.removeFirst()
+    private var state = RotationHistory()
+    private var loaded = false
+    private var storageFailed = false
+
+    // Cached fingerprints remain valid while bundled resources
+    // are immutable during the current process lifetime.
+    private var fingerprintCache: [String: [String]] = [:]
+
+    private let historyURL: URL
+
+    init(historyURL: URL? = nil) {
+
+        if let historyURL {
+            self.historyURL = historyURL
+        } else {
+            let base = FileManager.default.urls(
+                for: .applicationSupportDirectory,
+                in: .userDomainMask
+            )[0]
+
+            self.historyURL = base
+                .appendingPathComponent(
+                    "ShanghaiTemperature",
+                    isDirectory: true
+                )
+                .appendingPathComponent(
+                    "NatureRotationHistory.json"
+                )
         }
-        let cw = zip(categories, categoryWeights).map { (available[$0.0]?.isEmpty == false) ? $0.1 : 0 }
-        guard let category = pick(categories, weights: cw), let candidates = available[category] else { return }
-        let byTier = Dictionary(grouping: candidates, by: \.tier)
-        let tiers = Array(1...10)
-        let tw = tiers.map { byTier[$0]?.isEmpty == false ? tierWeights[$0-1] : 0 }
-        guard let tier = pick(tiers, weights: tw), let pool = byTier[tier],
-              let selected = pick(pool, weights: pool.map { $0.weight(at: date) }) else { return }
-        lastMinute = minute
-        recent.append(selected.id)
-        if recent.count > 30 { recent.removeFirst(recent.count - 30) }
-        current = selected
+    }
+
+    @MainActor
+    private func loadIfNeeded() -> Bool {
+
+        if loaded {
+            return !storageFailed
+        }
+
+        loaded = true
+
+        do {
+            let data = try Data(contentsOf: historyURL)
+
+            let decoded = try JSONDecoder().decode(
+                RotationHistory.self,
+                from: data
+            )
+
+            guard decoded.schemaVersion == 1,
+                  decoded.history.values.allSatisfy({
+                      $0.isFinite
+                  }),
+                  decoded.lastEventAt?.isFinite != false,
+                  (decoded.currentID == nil) ==
+                      decoded.currentKeys.isEmpty,
+                  decoded.currentKeys.allSatisfy({
+                      decoded.history[$0] != nil
+                  }) else {
+
+                storageFailed = true
+
+                print("[NatureRotation] Invalid history schema")
+
+                return false
+            }
+
+            state = decoded
+
+            print(
+                "[NatureRotation] RESTORE",
+                state.history.count,
+                "identity keys"
+            )
+
+            return true
+
+        } catch let error as CocoaError
+            where error.code == .fileReadNoSuchFile ||
+                  error.code == .fileNoSuchFile {
+
+            // First installation or first run of this algorithm.
+            state = RotationHistory()
+
+            print("[NatureRotation] New rotation history")
+
+            return true
+
+        } catch {
+
+            // Fail closed rather than silently losing dedup history.
+            storageFailed = true
+
+            print(
+                "[NatureRotation] History load failed:",
+                error
+            )
+
+            return false
+        }
+    }
+
+    @MainActor
+    private func persist(
+        _ next: RotationHistory
+    ) -> Bool {
+
+        do {
+            try FileManager.default.createDirectory(
+                at: historyURL.deletingLastPathComponent(),
+                withIntermediateDirectories: true,
+                attributes: nil
+            )
+
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys]
+
+            let data = try encoder.encode(next)
+
+            // Atomic replace; the previous valid history is retained
+            // if writing the replacement fails.
+            try data.write(
+                to: historyURL,
+                options: .atomic
+            )
+
+            return true
+
+        } catch {
+
+            storageFailed = true
+
+            print(
+                "[NatureRotation] History save failed:",
+                error
+            )
+
+            return false
+        }
+    }
+
+    // MARK: - Species and image fingerprints
+
+    private func speciesKey(
+        _ id: String
+    ) -> String {
+        "species:" + id
+    }
+
+    private func sha256(
+        _ data: Data
+    ) -> String {
+
+        SHA256.hash(data: data)
+            .map { String(format: "%02x", $0) }
+            .joined()
+    }
+
+    @MainActor
+    private func identityKeys(
+        for species: NatureSpecies
+    ) -> [String]? {
+
+        if let cached = fingerprintCache[species.id] {
+            return cached
+        }
+
+        let catalog = NatureCatalog.shared
+
+        guard let root = catalog.root,
+              let entry = catalog.art[species.id],
+              entry.kind == "species" else {
+            return nil
+        }
+
+        let grayURL = root.appendingPathComponent(
+            entry.file
+        )
+
+        let colorURL = root.appendingPathComponent(
+            "ColorPhotos/\(species.id).jpg"
+        )
+
+        // Do not rotate generic fallback glyphs.
+        // Require both bundled species photographs.
+        guard let gray = try? Data(contentsOf: grayURL),
+              let color = try? Data(contentsOf: colorURL),
+              !gray.isEmpty,
+              !color.isEmpty else {
+            return nil
+        }
+
+        let source = entry.source.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        )
+
+        guard !source.isEmpty else {
+            return nil
+        }
+
+        // Preserve the source path and query; remove only fragments.
+        var normalizedSource = source
+
+        if var parts = URLComponents(string: source) {
+            parts.fragment = nil
+            normalizedSource = parts.string ?? source
+        }
+
+        let keys = Array(Set([
+            speciesKey(species.id),
+            "source:" + sha256(Data(normalizedSource.utf8)),
+            "image:" + sha256(gray),
+            "image:" + sha256(color)
+        ])).sorted()
+
+        fingerprintCache[species.id] = keys
+
+        return keys
+    }
+
+    // MARK: - Original weighted random selection
+
+    private func pick<T>(
+        _ items: [T],
+        weights: [Double]
+    ) -> T? {
+
+        guard items.count == weights.count else {
+            return nil
+        }
+
+        let validWeights = weights.map {
+            $0.isFinite && $0 > 0 ? $0 : 0
+        }
+
+        let sum = validWeights.reduce(0, +)
+
+        guard sum.isFinite, sum > 0 else {
+            return nil
+        }
+
+        var r = Double.random(in: 0..<sum)
+
+        for (i, w) in validWeights.enumerated()
+            where w > 0 {
+
+            if r < w {
+                return items[i]
+            }
+
+            r -= w
+        }
+
+        // Do not return an item whose weight is zero.
+        if let i = validWeights.lastIndex(
+            where: { $0 > 0 }
+        ) {
+            return items[i]
+        }
+
+        return nil
+    }
+
+    // MARK: - 24-hour rolling deduplication
+
+    @MainActor
+    func advance(at date: Date) {
+
+        guard loadIfNeeded(), !storageFailed else {
+
+            current = nil
+
+            return
+        }
+
+        let now = date.timeIntervalSince1970
+
+        guard now.isFinite else {
+            return
+        }
+
+        let minute = Int64(floor(now / 60))
+
+        // Fail closed if the wall clock moves backwards.
+        if let previous = state.lastEventAt,
+           now < previous {
+
+            current = nil
+
+            print(
+                "[NatureRotation] Clock moved backwards;",
+                "rotation suspended"
+            )
+
+            return
+        }
+
+        let groups = NatureCatalog.shared.groups
+
+        // Reopening the window or restarting within the same minute
+        // does not generate another selection.
+        if minute == state.lastMinute {
+
+            if current == nil,
+               let id = state.currentID,
+               let previous = groups.values
+                   .lazy.flatMap({ $0 })
+                   .first(where: { $0.id == id }),
+               let keys = identityKeys(for: previous),
+               Set(keys) == Set(state.currentKeys) {
+
+                current = previous
+            }
+
+            return
+        }
+
+        var next = state
+
+        // Retire the previous species at the actual rotation time.
+        // This is conservative after sleep or an App restart.
+        for key in next.currentKeys {
+
+            next.history[key] = max(
+                next.history[key] ?? now,
+                now
+            )
+        }
+
+        next.currentID = nil
+        next.currentKeys = []
+
+        // Expire only entries that have completed 24 full hours.
+        let cutoff = now - Self.cooldown
+
+        next.history = next.history.filter {
+            $0.value > cutoff
+        }
+
+        next.lastMinute = minute
+        next.lastEventAt = now
+
+        let excluded = Set(next.history.keys)
+
+        // First exclude species already shown within 24 hours.
+        // Preserve the existing category and tier weighting.
+        var available = groups.mapValues { items in
+
+            items.filter { species in
+
+                !excluded.contains(
+                    speciesKey(species.id)
+                ) && NatureCatalog.shared.art[species.id] != nil
+            }
+        }
+
+        // Each unsuccessful candidate is removed from this
+        // minute's pool, preventing unbounded repeated retries.
+        while available.values.contains(
+            where: { !$0.isEmpty }
+        ) {
+
+            let cw = zip(
+                categories,
+                categoryWeights
+            ).map {
+                (available[$0.0]?.isEmpty == false)
+                    ? $0.1 : 0
+            }
+
+            guard let category = pick(
+                categories,
+                weights: cw
+            ),
+            let candidates = available[category] else {
+                break
+            }
+
+            let byTier = Dictionary(
+                grouping: candidates,
+                by: \.tier
+            )
+
+            let tiers = Array(1...10)
+
+            let tw = tiers.map {
+                byTier[$0]?.isEmpty == false
+                    ? tierWeights[$0 - 1] : 0
+            }
+
+            guard let tier = pick(
+                tiers,
+                weights: tw
+            ),
+            let pool = byTier[tier],
+            let selected = pick(
+                pool,
+                weights: pool.map {
+                    $0.weight(at: date)
+                }
+            ) else {
+                available[category] = []
+                continue
+            }
+
+            available[category]?.removeAll {
+                $0.id == selected.id
+            }
+
+            guard let keys = identityKeys(
+                for: selected
+            ) else {
+                continue
+            }
+
+            // Reject the same source photograph or identical image
+            // content, even when assigned to another species ID.
+            guard keys.allSatisfy({
+                !excluded.contains($0)
+            }) else {
+                continue
+            }
+
+            for key in keys {
+                next.history[key] = now
+            }
+
+            next.currentID = selected.id
+            next.currentKeys = keys
+
+            // Persist first, display second.
+            // Never display an unrecorded new species.
+            guard persist(next) else {
+
+                current = nil
+
+                return
+            }
+
+            state = next
+            current = selected
+
+            print(
+                "[NatureRotation] SELECT",
+                selected.id,
+                "historyKeys=\(next.history.count)"
+            )
+
+            return
+        }
+
+        // Exhausted pool: do not release unexpired history.
+        // Show no new species until an identity becomes eligible.
+        guard persist(next) else {
+
+            current = nil
+
+            return
+        }
+
+        state = next
+        current = nil
+
+        print(
+            "[NatureRotation] EXHAUSTED",
+            "strict 24-hour cooldown retained"
+        )
     }
 }
 
