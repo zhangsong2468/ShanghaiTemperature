@@ -52,6 +52,56 @@ final class CommuteRainForecastTests: XCTestCase {
         ])
     }
 
+    func testDetailedDailySkyWeatherCodes() {
+        let cases: [(Int, DailySkyWeather)] = [
+            (51, .drizzle), (53, .drizzle), (55, .drizzle),
+            (56, .freezingDrizzle), (57, .freezingDrizzle),
+            (61, .rain), (63, .moderateRain), (65, .heavyRain),
+            (66, .freezingRain), (67, .freezingRain),
+            (71, .lightSnow), (73, .moderateSnow), (75, .heavySnow),
+            (77, .snowGrains),
+            (80, .lightShowers), (81, .moderateShowers),
+            (82, .heavyShowers),
+            (85, .lightSnowShowers), (86, .heavySnowShowers),
+            (95, .thunder), (97, .thunder),
+            (96, .hail), (99, .hail)
+        ]
+
+        for (code, expected) in cases {
+            XCTAssertEqual(
+                record(at: fixed, codes: [11: code])
+                    .daytimeWeather(at: fixed),
+                expected, "weather_code: \(code)"
+            )
+        }
+    }
+
+    func testDailySkyReusesCommuteRainThresholds() {
+        XCTAssertEqual(
+            record(at: fixed, amounts: [11: 2.49])
+                .daytimeWeather(at: fixed), .rain)
+
+        XCTAssertEqual(
+            record(at: fixed, amounts: [11: 2.5])
+                .daytimeWeather(at: fixed), .moderateRain)
+
+        XCTAssertEqual(
+            record(at: fixed, amounts: [11: 7.99])
+                .daytimeWeather(at: fixed), .moderateRain)
+
+        XCTAssertEqual(
+            record(at: fixed, amounts: [11: 8])
+                .daytimeWeather(at: fixed), .heavyRain)
+
+        XCTAssertEqual(
+            record(at: fixed, amounts: [11: 8], codes: [11: 80])
+                .daytimeWeather(at: fixed), .heavyShowers)
+
+        XCTAssertEqual(
+            record(at: fixed, amounts: [12: 8], codes: [11: 80])
+                .daytimeWeather(at: fixed), .heavyRain)
+    }
+
     func testDailySkyWeatherAndPrecedingHourBoundaries() {
         XCTAssertEqual(record(at: fixed).daytimeWeather(at: fixed), .clear)
         XCTAssertEqual(record(at: fixed, amounts: [8: 8]).daytimeWeather(at: fixed), .clear)

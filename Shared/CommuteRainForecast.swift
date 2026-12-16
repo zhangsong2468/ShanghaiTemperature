@@ -114,8 +114,13 @@ struct DailySkyData: Codable, Sendable {
 }
 
 enum DailySkyWeather: String, Sendable {
-    case clear, partlyCloudy, cloudy, fog, drizzle, rain, heavyRain
-    case snow, freezingRain, hail, thunder, windy, extremeWind
+    case clear, partlyCloudy, cloudy, fog
+    case drizzle, rain, moderateRain, heavyRain
+    case lightShowers, moderateShowers, heavyShowers
+    case snow, lightSnow, moderateSnow, heavySnow, snowGrains
+    case lightSnowShowers, heavySnowShowers
+    case freezingDrizzle, freezingRain
+    case hail, thunder, windy, extremeWind
 }
 
 extension CommuteRainRecord {
@@ -149,16 +154,75 @@ extension CommuteRainRecord {
         if maxSpeed >= 118 || maxGust >= 118 { return .extremeWind }
         if codes.contains(where: { [96, 99].contains($0) }) { return .hail }
         if codes.contains(where: { [95, 97].contains($0) }) { return .thunder }
-        if codes.contains(where: { [56, 57, 66, 67].contains($0) }) { return .freezingRain }
-        if codes.contains(where: { [71, 73, 75, 77, 85, 86].contains($0) }) ||
-            amounts.contains(where: { ($0.snowfall ?? 0) > 0 }) { return .snow }
+        if codes.contains(where: { [66, 67].contains($0) }) { return .freezingRain }
+        if codes.contains(where: { [56, 57].contains($0) }) { return .freezingDrizzle }
+
+        // Snow intensity follows the existing Open-Meteo WMO codes.
+        if codes.contains(86) { return .heavySnowShowers }
+        if codes.contains(75) { return .heavySnow }
+        if codes.contains(73) { return .moderateSnow }
+        if codes.contains(85) { return .lightSnowShowers }
+        if codes.contains(71) { return .lightSnow }
+        if codes.contains(77) { return .snowGrains }
+
+        // Amount-only fallback: do not invent a snowfall intensity.
+        if amounts.contains(where: { ($0.snowfall ?? 0) > 0 }) { return .snow }
         if maxSpeed >= 62 || maxGust >= 75 { return .windy }
-        let peakRain = amounts.map { ($0.rain ?? 0) + ($0.showers ?? 0) }.max() ?? 0
-        if CommuteRainIntensity(millimetres: peakRain) == .heavy ||
-            codes.contains(where: { [65, 82].contains($0) }) { return .heavyRain }
-        if codes.contains(where: { [61, 63, 80, 81].contains($0) }) { return .rain }
-        if codes.contains(where: { [51, 53, 55].contains($0) }) && peakRain < 2.5 { return .drizzle }
-        if CommuteRainIntensity(millimetres: peakRain) != .none { return .rain }
+        // Reuse the commute widget's hourly rainfall thresholds.
+        // Evaluate each hour independently to preserve precipitation type.
+        var best: (rank: Int, specificity: Int, weather: DailySkyWeather)?
+
+        func consider(_ weather: DailySkyWeather, rank: Int, specificity: Int) {
+            if let current = best {
+                if rank < current.rank ||
+                    (rank == current.rank && specificity <= current.specificity) {
+                    return
+                }
+            }
+            best = (rank, specificity, weather)
+        }
+
+        for sample in amounts {
+            let code = sample.weatherCode ?? -1
+            let amount = (sample.rain ?? 0) + (sample.showers ?? 0)
+            let measured = CommuteRainIntensity(millimetres: amount)
+
+            if [51, 53, 55].contains(code),
+               measured.rawValue <= CommuteRainIntensity.light.rawValue {
+                consider(.drizzle, rank: 1, specificity: 1)
+                continue
+            }
+
+            let info: (level: CommuteRainIntensity, shower: Bool)
+
+            switch code {
+            case 61: info = (.light, false)
+            case 63: info = (.moderate, false)
+            case 65: info = (.heavy, false)
+            case 80: info = (.light, true)
+            case 81: info = (.moderate, true)
+            case 82: info = (.heavy, true)
+            default: info = (.none, false)
+            }
+
+            let level = max(measured.rawValue, info.level.rawValue)
+            guard level > 0 else { continue }
+
+            let weather: DailySkyWeather
+            switch level {
+            case 1:
+                weather = info.shower ? .lightShowers : .rain
+            case 2:
+                weather = info.shower ? .moderateShowers : .moderateRain
+            default:
+                weather = info.shower ? .heavyShowers : .heavyRain
+            }
+
+            let specificity = info.shower ? 2 : (info.level == .none ? 0 : 1)
+            consider(weather, rank: level + 1, specificity: specificity)
+        }
+
+        if let best = best { return best.weather }
         // Clouds and fog are instantaneous, unlike precipitation codes.
         let daytime = samples.dropLast().compactMap(\.weatherCode)
         if daytime.filter({ [45, 48].contains($0) }).count >= 7 { return .fog }
