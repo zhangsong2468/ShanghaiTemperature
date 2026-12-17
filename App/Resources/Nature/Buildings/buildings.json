@@ -770,7 +770,7 @@
     "zh": "上海市立图书馆",
     "en": "Former Shanghai Library",
     "description": "原上海特别市政府设立的公共图书馆，是20世纪30年代“大上海计划”公共建筑群的一部分。",
-    "tooltip": "原上海特别市政府设立的公共图书馆，是20世纪30年代“大上海计划”公共建筑群的一部分。\n杨浦区 · 长海路366号",
+    "tooltip": "原上海特别市政府设立的公共图书馆，是20世纪30年代“大上海计划”公共建筑群的一部分。\n杨浦区 · 长海路366号\n约 31.311°N · 121.519°E",
     "category": "Former Shanghai Library",
     "tier": 5,
     "wikidata": "Q10867888",
@@ -788,7 +788,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "杨浦区",
-      "address": "长海路366号"
+      "address": "长海路366号",
+      "latitude": 31.310838888888888,
+      "longitude": 121.51889722222222,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10867888"
     },
     "originalDescription": "中华民国上海特别市政府设立的首个公立图书馆，位于今杨浦区长海路366号",
     "descriptionSources": [
@@ -870,7 +875,7 @@
     "zh": "創智天地",
     "en": "KIC Shanghai",
     "description": "由SOM参与规划设计的科技、教育与商业综合街区，连接高校与创新创业空间。",
-    "tooltip": "由SOM参与规划设计的科技、教育与商业综合街区，连接高校与创新创业空间。\n杨浦区 · 五角场",
+    "tooltip": "由SOM参与规划设计的科技、教育与商业综合街区，连接高校与创新创业空间。\n杨浦区 · 五角场\n约 31.308°N · 121.509°E",
     "category": "KIC Shanghai",
     "tier": 5,
     "wikidata": "Q131630801",
@@ -885,7 +890,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "杨浦区",
-      "address": "五角场"
+      "address": "五角场",
+      "latitude": 31.30812,
+      "longitude": 121.50894,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q131630801"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -1152,7 +1162,7 @@
     "zh": "大北电报公司大楼",
     "en": "Great Northern Telegraph Company Building",
     "description": "1908年建成，原为大北电报公司使用；双端穹顶与古典立面记录上海国际电讯历史。",
-    "tooltip": "1908年建成，原为大北电报公司使用；双端穹顶与古典立面记录上海国际电讯历史。\n黄浦区 · 中山东一路7号",
+    "tooltip": "1908年建成，原为大北电报公司使用；双端穹顶与古典立面记录上海国际电讯历史。\n黄浦区 · 中山东一路7号\n约 31.237°N · 121.486°E",
     "category": "Great Northern Telegraph Building",
     "tier": 5,
     "wikidata": "Q10933783",
@@ -1171,7 +1181,11 @@
     "location": {
       "district": "黄浦区",
       "address": "中山东一路7号",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.2371,
+      "longitude": 121.4859,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10933783"
     },
     "researchNote": "外滩相邻建筑点位需进一步核对，暂不显示经纬度。",
     "originalDescription": "",
@@ -1185,7 +1199,7 @@
     "zh": "旗昌洋行大楼",
     "en": "Russell & Co Building",
     "description": "",
-    "tooltip": "旗昌洋行大楼",
+    "tooltip": "旗昌洋行大楼\n约 31.237°N · 121.486°E",
     "category": "China Merchants Building, Shanghai",
     "tier": 5,
     "wikidata": "Q5978819",
@@ -1202,7 +1216,11 @@
     "entryKind": "building",
     "researchStatus": "needs_review",
     "location": {
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.23736111111111,
+      "longitude": 121.48583333333333,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q5978819"
     },
     "researchNote": "旗昌洋行不同历史址及建筑名称需核实。",
     "descriptionSources": [
@@ -1214,7 +1232,7 @@
     "zh": "交通银行大楼",
     "en": "Bank of Communications Building",
     "description": "曾为交通银行办公楼，1947年重建为装饰艺术风格大楼，后成为上海市总工会驻地。",
-    "tooltip": "曾为交通银行办公楼，1947年重建为装饰艺术风格大楼，后成为上海市总工会驻地。\n黄浦区 · 中山东一路14号",
+    "tooltip": "曾为交通银行办公楼，1947年重建为装饰艺术风格大楼，后成为上海市总工会驻地。\n黄浦区 · 中山东一路14号\n约 31.239°N · 121.485°E",
     "category": "Bank of Communications Building, Shanghai",
     "tier": 5,
     "wikidata": "Q5099581",
@@ -1243,7 +1261,11 @@
     "location": {
       "district": "黄浦区",
       "address": "中山东一路14号",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.23905556,
+      "longitude": 121.48544444,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q5099581"
     },
     "researchNote": "不同交通银行旧址容易混淆；以外滩14号登记地址为准。",
     "originalDescription": "",
@@ -1378,7 +1400,7 @@
     "zh": "麦加利银行大楼",
     "en": "Chartered Bank Building",
     "description": "1923年建成，原麦加利银行上海大楼；保护性改造后成为融合艺术与商业的外滩空间。",
-    "tooltip": "1923年建成，原麦加利银行上海大楼；保护性改造后成为融合艺术与商业的外滩空间。\n黄浦区 · 中山东一路18号",
+    "tooltip": "1923年建成，原麦加利银行上海大楼；保护性改造后成为融合艺术与商业的外滩空间。\n黄浦区 · 中山东一路18号\n约 31.240°N · 121.485°E",
     "category": "Chartered Bank Building, Shanghai",
     "tier": 5,
     "wikidata": "Q11175428",
@@ -1407,7 +1429,11 @@
     "location": {
       "district": "黄浦区",
       "address": "中山东一路18号",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.24036111,
+      "longitude": 121.48527778,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q11175428"
     },
     "researchNote": "外滩相邻建筑点位需进一步核对，暂不显示经纬度。",
     "originalDescription": "",
@@ -1443,7 +1469,7 @@
     "zh": "中国银行大楼",
     "en": "Bank of China Building",
     "description": "1937年落成，中国建筑师陆谦受参与设计，结合中国传统构图与近代高层建筑形式。",
-    "tooltip": "1937年落成，中国建筑师陆谦受参与设计，结合中国传统构图与近代高层建筑形式。\n黄浦区 · 中山东一路23号",
+    "tooltip": "1937年落成，中国建筑师陆谦受参与设计，结合中国传统构图与近代高层建筑形式。\n黄浦区 · 中山东一路23号\n约 31.242°N · 121.485°E",
     "category": "Bank of China Building, Shanghai",
     "tier": 5,
     "wikidata": "Q23807",
@@ -1462,7 +1488,11 @@
     "location": {
       "district": "黄浦区",
       "address": "中山东一路23号",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.241527777777776,
+      "longitude": 121.485,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q23807"
     },
     "researchNote": "同名中国银行大楼在不同街区；采用外滩23号资料。",
     "originalDescription": "",
@@ -1522,7 +1552,7 @@
     "zh": "扬子大楼",
     "en": "Yangtze Insurance Building",
     "description": "原扬子水火保险公司办公楼，公和洋行设计，钢筋混凝土结构；见证外滩保险业的发展。",
-    "tooltip": "原扬子水火保险公司办公楼，公和洋行设计，钢筋混凝土结构；见证外滩保险业的发展。\n黄浦区 · 中山东一路26号",
+    "tooltip": "原扬子水火保险公司办公楼，公和洋行设计，钢筋混凝土结构；见证外滩保险业的发展。\n黄浦区 · 中山东一路26号\n约 31.242°N · 121.485°E",
     "category": "Yangtze Insurance Building",
     "tier": 5,
     "wikidata": "Q5970342",
@@ -1551,7 +1581,11 @@
     "location": {
       "district": "黄浦区",
       "address": "中山东一路26号",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.242,
+      "longitude": 121.48527778,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q5970342"
     },
     "researchNote": "外滩相邻建筑点位需进一步核对，暂不显示经纬度。",
     "originalDescription": "建于1917年，由英资公和洋行设计，曾作为扬子保险公司的办公楼使用。",
@@ -1826,7 +1860,7 @@
     "zh": "诸圣堂",
     "en": "All Saints' Church",
     "description": "上海市优秀历史建筑；名录记载年代：1925；第3批保护名录。",
-    "tooltip": "上海市优秀历史建筑；名录记载年代：1925；第3批保护名录。\n黄浦区（原卢湾区） · 复兴中路425号",
+    "tooltip": "上海市优秀历史建筑；名录记载年代：1925；第3批保护名录。\n黄浦区（原卢湾区） · 复兴中路425号\n约 31.218°N · 121.469°E",
     "category": "All Saints, Shanghai",
     "tier": 5,
     "wikidata": "Q16322342",
@@ -1854,7 +1888,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "黄浦区（原卢湾区）",
-      "address": "复兴中路425号"
+      "address": "复兴中路425号",
+      "latitude": 31.2175,
+      "longitude": 121.46916666666667,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q16322342"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -1919,7 +1958,7 @@
     "zh": "安定坊",
     "en": "Anding Fang",
     "description": "上海市优秀历史建筑；第4批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第4批保护名录。\n长宁区 · 江苏路284弄3号、5号、7号、9号、10号、11号、12号、14号、15号、16号、17号、18号、19号、27号",
+    "tooltip": "上海市优秀历史建筑；第4批保护名录。\n长宁区 · 江苏路284弄3号、5号、7号、9号、10号、11号、12号、14号、15号、16号、17号、18号、19号、27号\n约 31.222°N · 121.426°E",
     "category": "Anding Fang",
     "tier": 5,
     "wikidata": "Q48934535",
@@ -1947,7 +1986,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "长宁区",
-      "address": "江苏路284弄3号、5号、7号、9号、10号、11号、12号、14号、15号、16号、17号、18号、19号、27号"
+      "address": "江苏路284弄3号、5号、7号、9号、10号、11号、12号、14号、15号、16号、17号、18号、19号、27号",
+      "latitude": 31.22202,
+      "longitude": 121.42568,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q48934535"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -2045,7 +2089,7 @@
     "zh": "培恩公寓",
     "en": "Beam Apartments",
     "description": "近代高层公寓建筑，亦称培文公寓，1994年列入第二批上海市优秀历史建筑。",
-    "tooltip": "近代高层公寓建筑，亦称培文公寓，1994年列入第二批上海市优秀历史建筑。\n黄浦区 · 淮海中路与重庆南路口",
+    "tooltip": "近代高层公寓建筑，亦称培文公寓，1994年列入第二批上海市优秀历史建筑。\n黄浦区 · 淮海中路与重庆南路口\n约 31.223°N · 121.467°E",
     "category": "Bearn Apartments",
     "tier": 5,
     "wikidata": "Q10930222",
@@ -2063,7 +2107,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "淮海中路与重庆南路口"
+      "address": "淮海中路与重庆南路口",
+      "latitude": 31.22305,
+      "longitude": 121.46658,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10930222"
     },
     "originalDescription": "上海市建筑",
     "descriptionSources": [
@@ -2075,7 +2124,7 @@
     "zh": "黑石公寓",
     "en": "Blackstone Apartments",
     "description": "上海市优秀历史建筑；第4批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第4批保护名录。\n徐汇区 · 复兴中路1331号",
+    "tooltip": "上海市优秀历史建筑；第4批保护名录。\n徐汇区 · 复兴中路1331号\n约 31.204°N · 121.438°E",
     "category": "Blackstone Apartments",
     "tier": 5,
     "wikidata": "Q16928529",
@@ -2103,7 +2152,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "徐汇区",
-      "address": "复兴中路1331号"
+      "address": "复兴中路1331号",
+      "latitude": 31.2045,
+      "longitude": 121.4383,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q16928529"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -2115,7 +2169,7 @@
     "zh": "涌泉坊",
     "en": "Bubbling Well Lane",
     "description": "上海市优秀历史建筑；第1批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第1批保护名录。\n静安区 · 愚园路395弄1-24号",
+    "tooltip": "上海市优秀历史建筑；第1批保护名录。\n静安区 · 愚园路395弄1-24号\n约 31.224°N · 121.436°E",
     "category": "Bubbling Well Lane, Shanghai",
     "tier": 5,
     "wikidata": "Q11151766",
@@ -2140,7 +2194,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "静安区",
-      "address": "愚园路395弄1-24号"
+      "address": "愚园路395弄1-24号",
+      "latitude": 31.224,
+      "longitude": 121.43645,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q11151766"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -2251,7 +2310,7 @@
     "zh": "国泰电影院",
     "en": "Cathay Theatre",
     "description": "历史登记原名为国泰大戏院；名录记载年代：1932；列入第2批优秀历史建筑。",
-    "tooltip": "历史登记原名为国泰大戏院；名录记载年代：1932；列入第2批优秀历史建筑。\n黄浦区（原卢湾区） · 淮海中路870号",
+    "tooltip": "历史登记原名为国泰大戏院；名录记载年代：1932；列入第2批优秀历史建筑。\n黄浦区（原卢湾区） · 淮海中路870号\n约 31.220°N · 121.457°E",
     "category": "Cathay Theatre",
     "tier": 5,
     "wikidata": "Q10926155",
@@ -2279,7 +2338,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "黄浦区（原卢湾区）",
-      "address": "淮海中路870号"
+      "address": "淮海中路870号",
+      "latitude": 31.22,
+      "longitude": 121.456861,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10926155"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -2291,7 +2355,7 @@
     "zh": "息焉堂",
     "en": "Church of the Assumption, Shanghai",
     "description": "",
-    "tooltip": "息焉堂",
+    "tooltip": "息焉堂\n约 31.206°N · 121.362°E",
     "category": "Catholic Country Church",
     "tier": 5,
     "wikidata": "Q4504910",
@@ -2309,7 +2373,14 @@
     "researchStatus": "needs_review",
     "descriptionSources": [
       "https://www.wikidata.org/wiki/Q4504910"
-    ]
+    ],
+    "location": {
+      "latitude": 31.20649874,
+      "longitude": 121.36200786,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q4504910"
+    }
   },
   {
     "id": "sh.building.065",
@@ -2383,7 +2454,7 @@
     "zh": "常德公寓",
     "en": "Changde Apartment",
     "description": "历史登记原名为爱登公寓；列入第2批优秀历史建筑。",
-    "tooltip": "历史登记原名为爱登公寓；列入第2批优秀历史建筑。\n静安区 · 常德路195号",
+    "tooltip": "历史登记原名为爱登公寓；列入第2批优秀历史建筑。\n静安区 · 常德路195号\n约 31.227°N · 121.443°E",
     "category": "Changde Apartment (Eddington House)",
     "tier": 5,
     "wikidata": "Q15921548",
@@ -2411,7 +2482,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "静安区",
-      "address": "常德路195号"
+      "address": "常德路195号",
+      "latitude": 31.22657,
+      "longitude": 121.443,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15921548"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -2516,7 +2592,7 @@
     "zh": "上海总商会旧址",
     "en": "Chinese General Chamber of Commerce of Shanghai",
     "description": "历史登记原名为上海总商会；列入第3批优秀历史建筑。",
-    "tooltip": "历史登记原名为上海总商会；列入第3批优秀历史建筑。\n静安区 · 北苏州路470号",
+    "tooltip": "历史登记原名为上海总商会；列入第3批优秀历史建筑。\n静安区 · 北苏州路470号\n约 31.245°N · 121.478°E",
     "category": "Chinese General Chamber of Commerce of Shanghai",
     "tier": 5,
     "wikidata": "Q51084913",
@@ -2544,7 +2620,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "静安区",
-      "address": "北苏州路470号"
+      "address": "北苏州路470号",
+      "latitude": 31.24465658685542,
+      "longitude": 121.47755648572698,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q51084913"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -2770,7 +2851,7 @@
     "zh": "丁香花园",
     "en": "Dingxiang Garden",
     "description": "上海市优秀历史建筑；第2批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第2批保护名录。\n徐汇区 · 华山路849号主楼",
+    "tooltip": "上海市优秀历史建筑；第2批保护名录。\n徐汇区 · 华山路849号主楼\n约 31.214°N · 121.435°E",
     "category": "Dingxiang Garden",
     "tier": 5,
     "wikidata": "Q10864438",
@@ -2798,7 +2879,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "徐汇区",
-      "address": "华山路849号主楼"
+      "address": "华山路849号主楼",
+      "latitude": 31.21388333333333,
+      "longitude": 121.434525,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10864438"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -2835,7 +2921,7 @@
     "zh": "东海大楼",
     "en": "Donghai Building",
     "description": "原大陆商场，后称东海大楼，处于南京路传统商业街的重要转角。",
-    "tooltip": "原大陆商场，后称东海大楼，处于南京路传统商业街的重要转角。\n黄浦区 · 南京东路与山东中路口",
+    "tooltip": "原大陆商场，后称东海大楼，处于南京路传统商业街的重要转角。\n黄浦区 · 南京东路与山东中路口\n约 31.222°N · 121.479°E",
     "category": "Donghai Building",
     "tier": 5,
     "wikidata": "Q10870657",
@@ -2853,7 +2939,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "南京东路与山东中路口"
+      "address": "南京东路与山东中路口",
+      "latitude": 31.22194444,
+      "longitude": 121.47888889,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10870657"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -2865,7 +2956,7 @@
     "zh": "忆定村",
     "en": "Edinburgh Terrace",
     "description": "上海市优秀历史建筑；第4批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第4批保护名录。\n长宁区 · 江苏路495弄",
+    "tooltip": "上海市优秀历史建筑；第4批保护名录。\n长宁区 · 江苏路495弄\n约 31.219°N · 121.428°E",
     "category": "Edinburgh Terrace",
     "tier": 5,
     "wikidata": "Q48934647",
@@ -2893,7 +2984,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "长宁区",
-      "address": "江苏路495弄"
+      "address": "江苏路495弄",
+      "latitude": 31.21914,
+      "longitude": 121.42765,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q48934647"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -3085,7 +3181,7 @@
     "zh": "新康花园",
     "en": "Former Jubilee Court",
     "description": "上海市优秀历史建筑；第1批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第1批保护名录。\n徐汇区 · 淮海中路1273号",
+    "tooltip": "上海市优秀历史建筑；第1批保护名录。\n徐汇区 · 淮海中路1273号\n约 31.215°N · 121.447°E",
     "category": "Former Jubilee Court",
     "tier": 6,
     "wikidata": "Q16078680",
@@ -3113,7 +3209,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "徐汇区",
-      "address": "淮海中路1273号"
+      "address": "淮海中路1273号",
+      "latitude": 31.21535,
+      "longitude": 121.44736,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q16078680"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -3125,7 +3226,7 @@
     "zh": "上海商业储蓄银行大楼",
     "en": "Former Shanghai Commercial and Savings Bank Building",
     "description": "位于上海市黄浦区宁波路江西中路；历史登记原名为上海洋行；列入第4批优秀历史建筑。",
-    "tooltip": "位于上海市黄浦区宁波路江西中路；历史登记原名为上海洋行；列入第4批优秀历史建筑。\n黄浦区 · 宁波路40、50号",
+    "tooltip": "位于上海市黄浦区宁波路江西中路；历史登记原名为上海洋行；列入第4批优秀历史建筑。\n黄浦区 · 宁波路40、50号\n约 31.242°N · 121.482°E",
     "category": "Former Shanghai Commercial and Savings Bank Building, Shanghai",
     "tier": 6,
     "wikidata": "Q97161818",
@@ -3153,7 +3254,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "黄浦区",
-      "address": "宁波路40、50号"
+      "address": "宁波路40、50号",
+      "latitude": 31.241747222222223,
+      "longitude": 121.48168611111112,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q97161818"
     },
     "originalDescription": "位于上海市黄浦区宁波路江西中路",
     "descriptionSources": [
@@ -3194,7 +3300,7 @@
     "zh": "上海美术馆",
     "en": "Shanghai Art Museum",
     "description": "原跑马总会建筑，上海美术馆2000年迁入；该条介绍历史馆舍，与后来中华艺术宫馆址不同。",
-    "tooltip": "原跑马总会建筑，上海美术馆2000年迁入；该条介绍历史馆舍，与后来中华艺术宫馆址不同。\n黄浦区 · 南京西路325号（原馆址）",
+    "tooltip": "原跑马总会建筑，上海美术馆2000年迁入；该条介绍历史馆舍，与后来中华艺术宫馆址不同。\n黄浦区 · 南京西路325号（原馆址）\n约 31.233°N · 121.467°E",
     "category": "Former Site of Shanghai Race Club",
     "tier": 6,
     "wikidata": "Q1194314",
@@ -3223,7 +3329,11 @@
     "location": {
       "district": "黄浦区",
       "address": "南京西路325号（原馆址）",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.23261111111111,
+      "longitude": 121.46658333333333,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q1194314"
     },
     "researchNote": "美术馆机构与原馆舍需区分，坐标暂不显示。",
     "originalDescription": "",
@@ -3315,7 +3425,7 @@
     "zh": "大西别墅",
     "en": "Great Western Villa",
     "description": "在上海市长宁区的一处别墅区；上海市优秀历史建筑；第4批保护名录。",
-    "tooltip": "在上海市长宁区的一处别墅区；上海市优秀历史建筑；第4批保护名录。\n长宁区 · 延安西路1453弄",
+    "tooltip": "在上海市长宁区的一处别墅区；上海市优秀历史建筑；第4批保护名录。\n长宁区 · 延安西路1453弄\n约 31.212°N · 121.418°E",
     "category": "Great Western Villa",
     "tier": 6,
     "wikidata": "Q54983399",
@@ -3343,7 +3453,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "长宁区",
-      "address": "延安西路1453弄"
+      "address": "延安西路1453弄",
+      "latitude": 31.21188,
+      "longitude": 121.41799,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q54983399"
     },
     "originalDescription": "在上海市长宁区的一处别墅区",
     "descriptionSources": [
@@ -3355,7 +3470,7 @@
     "zh": "峻岭寄庐",
     "en": "The Grosvenor House",
     "description": "1934年建成的沙逊高级公寓，由公和洋行设计，装饰艺术风格，十八层主楼曾是近代上海高层居住建筑。",
-    "tooltip": "1934年建成的沙逊高级公寓，由公和洋行设计，装饰艺术风格，十八层主楼曾是近代上海高层居住建筑。\n黄浦区 · 茂名南路附近",
+    "tooltip": "1934年建成的沙逊高级公寓，由公和洋行设计，装饰艺术风格，十八层主楼曾是近代上海高层居住建筑。\n黄浦区 · 茂名南路附近\n约 31.221°N · 121.457°E",
     "category": "Grosvenor House (Shanghai)",
     "tier": 6,
     "wikidata": "Q11052441",
@@ -3373,7 +3488,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "茂名南路附近"
+      "address": "茂名南路附近",
+      "latitude": 31.221163655876442,
+      "longitude": 121.45716891361047,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q11052441"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -3443,7 +3563,7 @@
     "zh": "衡山宾馆",
     "en": "Hengshan Picardie Hotel",
     "description": "历史登记原名为毕卡迪公寓；列入第2批优秀历史建筑。",
-    "tooltip": "历史登记原名为毕卡迪公寓；列入第2批优秀历史建筑。\n徐汇区 · 衡山路534号",
+    "tooltip": "历史登记原名为毕卡迪公寓；列入第2批优秀历史建筑。\n徐汇区 · 衡山路534号\n约 31.202°N · 121.439°E",
     "category": "Hengshan Picardie Hotel",
     "tier": 6,
     "wikidata": "Q15909474",
@@ -3471,7 +3591,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "徐汇区",
-      "address": "衡山路534号"
+      "address": "衡山路534号",
+      "latitude": 31.20232,
+      "longitude": 121.4385,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15909474"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -3841,7 +3966,7 @@
     "zh": "龙美术馆",
     "en": "Long Museum",
     "description": "龙美术馆西岸馆2014年开馆，选址原北票码头，由柳亦春设计，工业遗产与当代艺术空间相结合；该馆另有其他馆址。",
-    "tooltip": "龙美术馆西岸馆2014年开馆，选址原北票码头，由柳亦春设计，工业遗产与当代艺术空间相结合；该馆另有其他馆址。",
+    "tooltip": "龙美术馆西岸馆2014年开馆，选址原北票码头，由柳亦春设计，工业遗产与当代艺术空间相结合；该馆另有其他馆址。\n约 31.218°N · 121.570°E",
     "category": "Long Museum",
     "tier": 6,
     "wikidata": "Q18712414",
@@ -3858,7 +3983,11 @@
     "entryKind": "building",
     "researchStatus": "curated",
     "location": {
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.21811,
+      "longitude": 121.569761,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q18712414"
     },
     "researchNote": "机构拥有多个场馆，不能将其直接视为某个建筑。",
     "originalDescription": "与上海，重庆和武汉的私美术馆。",
@@ -3994,7 +4123,7 @@
     "zh": "梅龙镇酒家",
     "en": "Meilongzhen Restaurant",
     "description": "上海市的一家餐饮企业；历史登记原名为弘德职业补习学校、弘毅中小学；列入第5批优秀历史建筑。",
-    "tooltip": "上海市的一家餐饮企业；历史登记原名为弘德职业补习学校、弘毅中小学；列入第5批优秀历史建筑。\n静安区 · 南京西路1081弄22号",
+    "tooltip": "上海市的一家餐饮企业；历史登记原名为弘德职业补习学校、弘毅中小学；列入第5批优秀历史建筑。\n静安区 · 南京西路1081弄22号\n约 31.230°N · 121.452°E",
     "category": "Meilongzhen Restaurant",
     "tier": 6,
     "wikidata": "Q97186240",
@@ -4022,7 +4151,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "静安区",
-      "address": "南京西路1081弄22号"
+      "address": "南京西路1081弄22号",
+      "latitude": 31.230175,
+      "longitude": 121.45234722222222,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q97186240"
     },
     "originalDescription": "上海市的一家餐饮企业",
     "descriptionSources": [
@@ -4034,7 +4168,7 @@
     "zh": "大上海电影院",
     "en": "Metropol Cinema",
     "description": "历史登记原名为大上海大戏院；列入第1批优秀历史建筑。",
-    "tooltip": "历史登记原名为大上海大戏院；列入第1批优秀历史建筑。\n黄浦区 · 西藏中路520号",
+    "tooltip": "历史登记原名为大上海大戏院；列入第1批优秀历史建筑。\n黄浦区 · 西藏中路520号\n约 31.238°N · 121.470°E",
     "category": "Metropol Cinema (Shanghai)",
     "tier": 6,
     "wikidata": "Q15913922",
@@ -4062,7 +4196,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "黄浦区",
-      "address": "西藏中路520号"
+      "address": "西藏中路520号",
+      "latitude": 31.23792,
+      "longitude": 121.4697,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15913922"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -4223,7 +4362,7 @@
     "zh": "上海新亚大酒店",
     "en": "New Asia Hotel, Shanghai",
     "description": "原新亚酒店上海分店，1956年后转为国有经营，其建筑于1994年列为第二批优秀历史建筑。",
-    "tooltip": "原新亚酒店上海分店，1956年后转为国有经营，其建筑于1994年列为第二批优秀历史建筑。\n虹口区",
+    "tooltip": "原新亚酒店上海分店，1956年后转为国有经营，其建筑于1994年列为第二批优秀历史建筑。\n虹口区\n约 31.247°N · 121.480°E",
     "category": "New Asia Hotel, Shanghai",
     "tier": 6,
     "wikidata": "Q10867930",
@@ -4240,7 +4379,12 @@
     "entryKind": "building",
     "researchStatus": "curated",
     "location": {
-      "district": "虹口区"
+      "district": "虹口区",
+      "latitude": 31.24706,
+      "longitude": 121.48041,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10867930"
     },
     "originalDescription": "在中國上海的建築物",
     "descriptionSources": [
@@ -4312,7 +4456,7 @@
     "zh": "上海永安公司大楼",
     "en": "Wing On Department Store",
     "description": "近代华资百货永安公司的旧楼，与先施等商场共同见证南京路现代商贸兴起。",
-    "tooltip": "近代华资百货永安公司的旧楼，与先施等商场共同见证南京路现代商贸兴起。\n黄浦区 · 南京东路",
+    "tooltip": "近代华资百货永安公司的旧楼，与先施等商场共同见证南京路现代商贸兴起。\n黄浦区 · 南京东路\n约 31.237°N · 121.474°E",
     "category": "Old Wing On Department Store (Shanghai)",
     "tier": 6,
     "wikidata": "Q17498488",
@@ -4330,7 +4474,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "南京东路"
+      "address": "南京东路",
+      "latitude": 31.23707,
+      "longitude": 121.47435,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q17498488"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -4342,7 +4491,7 @@
     "zh": "上海金门大酒店",
     "en": "Pacific Hotel Shanghai",
     "description": "原华安人寿保险公司大楼，后作金门大酒店，保留大理石柱等近代建筑装饰，属首批优秀历史建筑。",
-    "tooltip": "原华安人寿保险公司大楼，后作金门大酒店，保留大理石柱等近代建筑装饰，属首批优秀历史建筑。\n黄浦区 · 南京西路104号",
+    "tooltip": "原华安人寿保险公司大楼，后作金门大酒店，保留大理石柱等近代建筑装饰，属首批优秀历史建筑。\n黄浦区 · 南京西路104号\n约 31.236°N · 121.468°E",
     "category": "Pacific Hotel Shanghai",
     "tier": 6,
     "wikidata": "Q25112761",
@@ -4360,7 +4509,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "南京西路104号"
+      "address": "南京西路104号",
+      "latitude": 31.236319,
+      "longitude": 121.467879,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q25112761"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -4543,7 +4697,7 @@
     "zh": "罗别根花园",
     "en": "Regan Garden",
     "description": "原沙逊私人别墅，因邻近旧罗别根路得名，后列为保护建筑；不同资料对建造年代记载不一。",
-    "tooltip": "原沙逊私人别墅，因邻近旧罗别根路得名，后列为保护建筑；不同资料对建造年代记载不一。\n长宁区 · 虹桥路2310号",
+    "tooltip": "原沙逊私人别墅，因邻近旧罗别根路得名，后列为保护建筑；不同资料对建造年代记载不一。\n长宁区 · 虹桥路2310号\n约 31.192°N · 121.367°E",
     "category": "Regan Garden",
     "tier": 6,
     "wikidata": "Q30941710",
@@ -4561,7 +4715,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "长宁区",
-      "address": "虹桥路2310号"
+      "address": "虹桥路2310号",
+      "latitude": 31.191944444444445,
+      "longitude": 121.36680555555556,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q30941710"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -4609,7 +4768,7 @@
     "zh": "瑞金宾馆",
     "en": "Ruijin Hotel",
     "description": "20世纪20年代起形成的花园别墅式宾馆，采用英国古典风格，保留历史园林与建筑格局。",
-    "tooltip": "20世纪20年代起形成的花园别墅式宾馆，采用英国古典风格，保留历史园林与建筑格局。\n黄浦区",
+    "tooltip": "20世纪20年代起形成的花园别墅式宾馆，采用英国古典风格，保留历史园林与建筑格局。\n黄浦区\n约 31.215°N · 121.459°E",
     "category": "Ruijin Hotel",
     "tier": 6,
     "wikidata": "Q15924612",
@@ -4626,7 +4785,12 @@
     "entryKind": "building",
     "researchStatus": "curated",
     "location": {
-      "district": "黄浦区"
+      "district": "黄浦区",
+      "latitude": 31.21506,
+      "longitude": 121.45935,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15924612"
     },
     "originalDescription": "上海市黄浦区的酒店",
     "descriptionSources": [
@@ -4850,7 +5014,7 @@
     "zh": "上海国际礼拜堂",
     "en": "Community Church",
     "description": "衡山路上的近代礼拜建筑，原名与现名均登记为国际礼拜堂，列入第一批上海市优秀历史建筑。",
-    "tooltip": "衡山路上的近代礼拜建筑，原名与现名均登记为国际礼拜堂，列入第一批上海市优秀历史建筑。\n徐汇区 · 衡山路58号",
+    "tooltip": "衡山路上的近代礼拜建筑，原名与现名均登记为国际礼拜堂，列入第一批上海市优秀历史建筑。\n徐汇区 · 衡山路58号\n约 31.208°N · 121.444°E",
     "category": "Shanghai Community Church",
     "tier": 6,
     "wikidata": "Q10867774",
@@ -4868,7 +5032,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "徐汇区",
-      "address": "衡山路58号"
+      "address": "衡山路58号",
+      "latitude": 31.208147222222223,
+      "longitude": 121.44362777777778,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10867774"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -4881,7 +5050,7 @@
     "zh": "上海音乐厅",
     "en": "Shanghai Concert Hall",
     "description": "原南京大戏院，历经用途变化成为专业音乐厅，曾进行整体平移及保护修缮。",
-    "tooltip": "原南京大戏院，历经用途变化成为专业音乐厅，曾进行整体平移及保护修缮。\n黄浦区",
+    "tooltip": "原南京大戏院，历经用途变化成为专业音乐厅，曾进行整体平移及保护修缮。\n黄浦区\n约 31.229°N · 121.473°E",
     "category": "Shanghai Concert Hall",
     "tier": 6,
     "wikidata": "Q220805",
@@ -4899,7 +5068,11 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.22888888888889,
+      "longitude": 121.47333333333333,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q220805"
     },
     "researchNote": "音乐厅曾迁移，旧名录地址不可直接作为当前定位。",
     "originalDescription": "",
@@ -4912,7 +5085,7 @@
     "zh": "上海音乐学院",
     "en": "Shanghai Conservatory of Music",
     "description": "中国上海高等音乐学校",
-    "tooltip": "中国上海高等音乐学校",
+    "tooltip": "中国上海高等音乐学校\n约 31.171°N · 121.322°E",
     "category": "Shanghai Conservatory of Music",
     "tier": 6,
     "wikidata": "Q2994526",
@@ -4929,7 +5102,11 @@
     "entryKind": "building",
     "researchStatus": "needs_review",
     "location": {
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.1714,
+      "longitude": 121.3222,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q2994526"
     },
     "researchNote": "院校与单体历史建筑不完全等同。",
     "descriptionSources": [
@@ -5130,7 +5307,7 @@
     "zh": "上海交通大学徐汇校区",
     "en": "Shanghai Jiao Tong University Xuhui Campus",
     "description": "上海交通大学创办之地；校内保存1898年的中院、1919年的老图书馆及1930年代的总办公厅。",
-    "tooltip": "上海交通大学创办之地；校内保存1898年的中院、1919年的老图书馆及1930年代的总办公厅。\n徐汇区 · 华山路1954号",
+    "tooltip": "上海交通大学创办之地；校内保存1898年的中院、1919年的老图书馆及1930年代的总办公厅。\n徐汇区 · 华山路1954号\n约 31.199°N · 121.433°E",
     "category": "Shanghai Jiao Tong University Xuhui Campus",
     "tier": 6,
     "wikidata": "Q10867661",
@@ -5148,7 +5325,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "徐汇区",
-      "address": "华山路1954号"
+      "address": "华山路1954号",
+      "latitude": 31.1989,
+      "longitude": 121.4326,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10867661"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -5196,7 +5378,7 @@
     "zh": "海青大楼",
     "en": "Shanghai Navy YMCA",
     "description": "",
-    "tooltip": "海青大楼",
+    "tooltip": "海青大楼\n约 31.245°N · 121.482°E",
     "category": "Shanghai Navy YMCA",
     "tier": 6,
     "wikidata": "Q55367943",
@@ -5213,7 +5395,11 @@
     "entryKind": "building",
     "researchStatus": "needs_review",
     "location": {
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.24455,
+      "longitude": 121.48166,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q55367943"
     },
     "researchNote": "检索到两处不同登记地址，需结合照片核验。",
     "descriptionSources": [
@@ -5291,7 +5477,7 @@
     "zh": "上海市向明中学",
     "en": "Shanghai Xiangming High School",
     "description": "",
-    "tooltip": "上海市向明中学",
+    "tooltip": "上海市向明中学\n约 31.222°N · 121.458°E",
     "category": "Shanghai Xiangming High School",
     "tier": 6,
     "wikidata": "Q10867846",
@@ -5309,14 +5495,21 @@
     "researchStatus": "needs_review",
     "descriptionSources": [
       "https://www.wikidata.org/wiki/Q10867846"
-    ]
+    ],
+    "location": {
+      "latitude": 31.221944444444443,
+      "longitude": 121.45833333333333,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10867846"
+    }
   },
   {
     "id": "sh.building.159",
     "zh": "尚贤坊",
     "en": "Shangxianfang",
     "description": "中国上海黄浦区的旧式石库门里弄；上海市优秀历史建筑；名录记载年代：1924；第1批保护名录。",
-    "tooltip": "中国上海黄浦区的旧式石库门里弄；上海市优秀历史建筑；名录记载年代：1924；第1批保护名录。\n黄浦区（原卢湾区） · 淮海中路50号",
+    "tooltip": "中国上海黄浦区的旧式石库门里弄；上海市优秀历史建筑；名录记载年代：1924；第1批保护名录。\n黄浦区（原卢湾区） · 淮海中路50号\n约 31.225°N · 121.468°E",
     "category": "Shangxianfang",
     "tier": 6,
     "wikidata": "Q15692743",
@@ -5344,7 +5537,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "黄浦区（原卢湾区）",
-      "address": "淮海中路50号"
+      "address": "淮海中路50号",
+      "latitude": 31.2251,
+      "longitude": 121.46803,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15692743"
     },
     "originalDescription": "中国上海黄浦区的旧式石库门里弄",
     "descriptionSources": [
@@ -5498,7 +5696,7 @@
     "zh": "上海先施公司大楼",
     "en": "Sincere Department Store, East Nanjing Road",
     "description": "原先施百货商厦，见证南京路早期华资百货经营发展，列入首批优秀历史建筑。",
-    "tooltip": "原先施百货商厦，见证南京路早期华资百货经营发展，列入首批优秀历史建筑。\n黄浦区 · 南京东路与浙江中路口",
+    "tooltip": "原先施百货商厦，见证南京路早期华资百货经营发展，列入首批优秀历史建筑。\n黄浦区 · 南京东路与浙江中路口\n约 31.237°N · 121.473°E",
     "category": "Sincere Department Stores (Shanghai)",
     "tier": 6,
     "wikidata": "Q5327732",
@@ -5516,7 +5714,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "南京东路与浙江中路口"
+      "address": "南京东路与浙江中路口",
+      "latitude": 31.237373,
+      "longitude": 121.472797,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q5327732"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -5728,7 +5931,7 @@
     "zh": "泰安路115弄",
     "en": "Terrace Houses on Route Lorioz",
     "description": "1948年委托黄迈士设计的八幢花园住宅组成的里弄，后列为上海第一批优秀历史建筑。",
-    "tooltip": "1948年委托黄迈士设计的八幢花园住宅组成的里弄，后列为上海第一批优秀历史建筑。\n长宁区 · 泰安路115弄",
+    "tooltip": "1948年委托黄迈士设计的八幢花园住宅组成的里弄，后列为上海第一批优秀历史建筑。\n长宁区 · 泰安路115弄\n约 31.207°N · 121.431°E",
     "category": "Terrace Houses on Route Lorioz",
     "tier": 6,
     "wikidata": "Q19849468",
@@ -5743,7 +5946,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "长宁区",
-      "address": "泰安路115弄"
+      "address": "泰安路115弄",
+      "latitude": 31.206575,
+      "longitude": 121.43056666666666,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q19849468"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -5881,7 +6089,7 @@
     "zh": "上海市提篮桥监狱",
     "en": "Tilanqiao Prison",
     "description": "上海的一处监狱；资料起始年份：1901年。",
-    "tooltip": "上海的一处监狱；资料起始年份：1901年。",
+    "tooltip": "上海的一处监狱；资料起始年份：1901年。\n约 31.127°N · 121.135°E",
     "category": "Tilanqiao Prison",
     "tier": 6,
     "wikidata": "Q36102",
@@ -5898,7 +6106,11 @@
     "entryKind": "building",
     "researchStatus": "structured",
     "location": {
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.126507,
+      "longitude": 121.134763,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q36102"
     },
     "originalDescription": "上海的一处监狱",
     "descriptionSources": [
@@ -6030,7 +6242,7 @@
     "zh": "小南门警钟楼",
     "en": "Xiaonanmen Bell Tower",
     "description": "曾经的上海老城厢最高建筑；上海市优秀历史建筑；第4批保护名录。",
-    "tooltip": "曾经的上海老城厢最高建筑；上海市优秀历史建筑；第4批保护名录。\n黄浦区 · 中华路581号",
+    "tooltip": "曾经的上海老城厢最高建筑；上海市优秀历史建筑；第4批保护名录。\n黄浦区 · 中华路581号\n约 31.218°N · 121.493°E",
     "category": "Xiaonanmen Bell Tower",
     "tier": 4,
     "wikidata": "Q47500617",
@@ -6058,7 +6270,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "黄浦区",
-      "address": "中华路581号"
+      "address": "中华路581号",
+      "latitude": 31.21789,
+      "longitude": 121.49344,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q47500617"
     },
     "originalDescription": "曾经的上海老城厢最高建筑",
     "descriptionSources": [
@@ -6128,7 +6345,7 @@
     "zh": "扆虹园",
     "en": "Yi Hong Garden",
     "description": "上海市优秀历史建筑；名录记载年代：20世纪初；第5批保护名录。",
-    "tooltip": "上海市优秀历史建筑；名录记载年代：20世纪初；第5批保护名录。\n虹口区 · 武进路453-457号(单号)",
+    "tooltip": "上海市优秀历史建筑；名录记载年代：20世纪初；第5批保护名录。\n虹口区 · 武进路453-457号(单号)\n约 31.253°N · 121.478°E",
     "category": "Yi Hong Garden",
     "tier": 7,
     "wikidata": "Q131321701",
@@ -6156,7 +6373,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "虹口区",
-      "address": "武进路453-457号(单号)"
+      "address": "武进路453-457号(单号)",
+      "latitude": 31.2526,
+      "longitude": 121.478,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q131321701"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -6231,7 +6453,7 @@
     "zh": "永年大楼",
     "en": "Yongnian Mansion",
     "description": "1910年建成，原英商永年人寿保险公司所建，见证近代保险业在上海的发展。",
-    "tooltip": "1910年建成，原英商永年人寿保险公司所建，见证近代保险业在上海的发展。",
+    "tooltip": "1910年建成，原英商永年人寿保险公司所建，见证近代保险业在上海的发展。\n约 31.236°N · 121.485°E",
     "category": "Yongnian Mansion",
     "tier": 7,
     "wikidata": "Q11131971",
@@ -6250,14 +6472,21 @@
     "originalDescription": "",
     "descriptionSources": [
       "https://zh.wikipedia.org/wiki/%E6%B0%B8%E5%B9%B4%E5%A4%A7%E6%A5%BC"
-    ]
+    ],
+    "location": {
+      "latitude": 31.23555556,
+      "longitude": 121.48472222,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q11131971"
+    }
   },
   {
     "id": "sh.building.190",
     "zh": "裕华新村",
     "en": "Yuhua New Residential Quarter",
     "description": "上海市优秀历史建筑；第1批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第1批保护名录。\n静安区 · 富民路182弄1-32、178、180、184、186号",
+    "tooltip": "上海市优秀历史建筑；第1批保护名录。\n静安区 · 富民路182弄1-32、178、180、184、186号\n约 31.220°N · 121.447°E",
     "category": "Yuhua New Residential Quarter",
     "tier": 7,
     "wikidata": "Q16077966",
@@ -6282,7 +6511,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "静安区",
-      "address": "富民路182弄1-32、178、180、184、186号"
+      "address": "富民路182弄1-32、178、180、184、186号",
+      "latitude": 31.21988,
+      "longitude": 121.44665,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q16077966"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -6324,7 +6558,7 @@
     "zh": "上海中汇大厦",
     "en": "Zhonghui Building",
     "description": "1934年建成的装饰艺术风格银行大楼，原中汇银行总行，1959至1993年曾为上海博物馆馆址。",
-    "tooltip": "1934年建成的装饰艺术风格银行大楼，原中汇银行总行，1959至1993年曾为上海博物馆馆址。\n黄浦区 · 延安东路143号",
+    "tooltip": "1934年建成的装饰艺术风格银行大楼，原中汇银行总行，1959至1993年曾为上海博物馆馆址。\n黄浦区 · 延安东路143号\n约 31.232°N · 121.482°E",
     "category": "Zhonghui Building",
     "tier": 7,
     "wikidata": "Q10867630",
@@ -6342,7 +6576,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "延安东路143号"
+      "address": "延安东路143号",
+      "latitude": 31.23222222,
+      "longitude": 121.48194444,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10867630"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -6354,7 +6593,7 @@
     "zh": "中一村",
     "en": "Zhongyi Terrace",
     "description": "上海市优秀历史建筑；第4批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第4批保护名录。\n长宁区 · 江苏路46弄、54弄、62弄、70弄、78弄",
+    "tooltip": "上海市优秀历史建筑；第4批保护名录。\n长宁区 · 江苏路46弄、54弄、62弄、70弄、78弄\n约 31.225°N · 121.424°E",
     "category": "Zhongyi Terrace",
     "tier": 7,
     "wikidata": "Q48934581",
@@ -6382,7 +6621,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "长宁区",
-      "address": "江苏路46弄、54弄、62弄、70弄、78弄"
+      "address": "江苏路46弄、54弄、62弄、70弄、78弄",
+      "latitude": 31.22487,
+      "longitude": 121.42377,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q48934581"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -6460,7 +6704,7 @@
     "zh": "上海银行大厦",
     "en": "Bank of Shanghai Headquarters",
     "description": "陆家嘴现代银行办公塔楼，邻近陆家嘴中心绿地，与外滩近代上海银行旧址并非同一建筑。",
-    "tooltip": "陆家嘴现代银行办公塔楼，邻近陆家嘴中心绿地，与外滩近代上海银行旧址并非同一建筑。\n浦东新区 · 银城中路168号",
+    "tooltip": "陆家嘴现代银行办公塔楼，邻近陆家嘴中心绿地，与外滩近代上海银行旧址并非同一建筑。\n浦东新区 · 银城中路168号\n约 31.242°N · 121.500°E",
     "category": "Bank of Shanghai Headquarters",
     "tier": 7,
     "wikidata": "Q782435",
@@ -6478,7 +6722,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "浦东新区",
-      "address": "银城中路168号"
+      "address": "银城中路168号",
+      "latitude": 31.24151944,
+      "longitude": 121.49965556,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q782435"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -6519,7 +6768,7 @@
     "zh": "东亚银行金融大厦",
     "en": "BEA Financial Tower",
     "description": "",
-    "tooltip": "东亚银行金融大厦",
+    "tooltip": "东亚银行金融大厦\n约 31.236°N · 121.498°E",
     "category": "BEA Finance Tower",
     "tier": 4,
     "wikidata": "Q15983954",
@@ -6537,7 +6786,14 @@
     "researchStatus": "needs_review",
     "descriptionSources": [
       "https://www.wikidata.org/wiki/Q15983954"
-    ]
+    ],
+    "location": {
+      "latitude": 31.235886111111,
+      "longitude": 121.497836111111,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15983954"
+    }
   },
   {
     "id": "sh.building.199",
@@ -6818,7 +7074,7 @@
     "zh": "",
     "en": "Chong Hing Finance Center",
     "description": "",
-    "tooltip": "Chong Hing Finance Center",
+    "tooltip": "Chong Hing Finance Center\n约 31.234°N · 121.466°E",
     "category": "Chong Hing Finance Center",
     "tier": 7,
     "wikidata": "Q25112753",
@@ -6836,14 +7092,21 @@
     "researchStatus": "needs_review",
     "descriptionSources": [
       "https://www.wikidata.org/wiki/Q25112753"
-    ]
+    ],
+    "location": {
+      "latitude": 31.2341,
+      "longitude": 121.4659,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q25112753"
+    }
   },
   {
     "id": "sh.building.209",
     "zh": "君王堂",
     "en": "Christ the King Church, Shanghai",
     "description": "旧堂建于1928年，1993年在巨鹿路建设新堂；两处馆舍不应混作同一历史建筑。",
-    "tooltip": "旧堂建于1928年，1993年在巨鹿路建设新堂；两处馆舍不应混作同一历史建筑。\n黄浦区",
+    "tooltip": "旧堂建于1928年，1993年在巨鹿路建设新堂；两处馆舍不应混作同一历史建筑。\n黄浦区\n约 31.223°N · 121.460°E",
     "category": "Christ the King Church, Shanghai",
     "tier": 7,
     "wikidata": "Q4504693",
@@ -6861,7 +7124,11 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.2227,
+      "longitude": 121.46,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q4504693"
     },
     "researchNote": "旧堂与新堂位置不同，图片对应待核验。",
     "originalDescription": "中国上海市的天主教堂",
@@ -7011,7 +7278,7 @@
     "zh": "德义大楼",
     "en": "Denis Apartments",
     "description": "上海市优秀历史建筑；第2批保护名录。",
-    "tooltip": "上海市优秀历史建筑；第2批保护名录。\n静安区 · 南京西路778号",
+    "tooltip": "上海市优秀历史建筑；第2批保护名录。\n静安区 · 南京西路778号\n约 31.233°N · 121.457°E",
     "category": "Denis Apartments",
     "tier": 7,
     "wikidata": "Q15928240",
@@ -7039,7 +7306,12 @@
     "researchStatus": "structured",
     "location": {
       "district": "静安区",
-      "address": "南京西路778号"
+      "address": "南京西路778号",
+      "latitude": 31.23307,
+      "longitude": 121.45714,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15928240"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -7632,7 +7904,7 @@
     "zh": "辰塔公路跨黄浦江大桥",
     "en": "Hengliaojing Bridge",
     "description": "辰塔公路越江工程连接黄浦江两岸道路，是松江与周边区域交通网络的重要组成部分。",
-    "tooltip": "辰塔公路越江工程连接黄浦江两岸道路，是松江与周边区域交通网络的重要组成部分。\n松江区 · 黄浦江",
+    "tooltip": "辰塔公路越江工程连接黄浦江两岸道路，是松江与周边区域交通网络的重要组成部分。\n松江区 · 黄浦江\n约 30.955°N · 121.183°E",
     "category": "Hengliaojing Bridge",
     "tier": 4,
     "wikidata": "Q15894944",
@@ -7647,7 +7919,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "松江区",
-      "address": "黄浦江"
+      "address": "黄浦江",
+      "latitude": 30.9550188,
+      "longitude": 121.1828016,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15894944"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -7784,7 +8061,7 @@
     "zh": "上海犹太人总会",
     "en": "Jewish Club",
     "description": "1911年建成的府邸式历史建筑，原叶氏私宅，后来曾作为上海犹太人总会的活动场所。",
-    "tooltip": "1911年建成的府邸式历史建筑，原叶氏私宅，后来曾作为上海犹太人总会的活动场所。\n静安区 · 南京西路722号",
+    "tooltip": "1911年建成的府邸式历史建筑，原叶氏私宅，后来曾作为上海犹太人总会的活动场所。\n静安区 · 南京西路722号\n约 31.233°N · 121.459°E",
     "category": "Jewish Club, Shanghai",
     "tier": 7,
     "wikidata": "Q15919810",
@@ -7802,7 +8079,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "静安区",
-      "address": "南京西路722号"
+      "address": "南京西路722号",
+      "latitude": 31.23319,
+      "longitude": 121.4589,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15919810"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -7925,7 +8207,7 @@
     "zh": "K11",
     "en": "K11",
     "description": "原香港新世界大厦，1998至2004年建设，融合高层办公及购物商业功能，位于淮海路商圈。",
-    "tooltip": "原香港新世界大厦，1998至2004年建设，融合高层办公及购物商业功能，位于淮海路商圈。\n黄浦区 · 淮海中路300号",
+    "tooltip": "原香港新世界大厦，1998至2004年建设，融合高层办公及购物商业功能，位于淮海路商圈。\n黄浦区 · 淮海中路300号\n约 31.226°N · 121.468°E",
     "category": "K11 (Shanghai)",
     "tier": 7,
     "wikidata": "Q1626937",
@@ -7944,7 +8226,11 @@
     "location": {
       "district": "黄浦区",
       "address": "淮海中路300号",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.225511111111,
+      "longitude": 121.46849722222,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q1626937"
     },
     "researchNote": "K11名称跨城市、多场馆，需核验实体对应。",
     "originalDescription": "摩天大楼",
@@ -8011,7 +8297,7 @@
     "zh": "陆家嘴中心绿地",
     "en": "Lujiazui Central Green Space",
     "description": "1997年建成的城市绿地，面积约8.42公顷，与周围金融建筑形成开敞与高密度城市空间的对照。",
-    "tooltip": "1997年建成的城市绿地，面积约8.42公顷，与周围金融建筑形成开敞与高密度城市空间的对照。\n浦东新区 · 陆家嘴",
+    "tooltip": "1997年建成的城市绿地，面积约8.42公顷，与周围金融建筑形成开敞与高密度城市空间的对照。\n浦东新区 · 陆家嘴\n约 31.240°N · 121.502°E",
     "category": "Lujiazui Central Green Space",
     "tier": 7,
     "wikidata": "Q15930264",
@@ -8029,7 +8315,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "浦东新区",
-      "address": "陆家嘴"
+      "address": "陆家嘴",
+      "latitude": 31.24,
+      "longitude": 121.5017,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15930264"
     },
     "originalDescription": "公园",
     "descriptionSources": [
@@ -8293,7 +8584,7 @@
     "zh": "闵浦二桥",
     "en": "Minpu No. 2 Bridge",
     "description": "独塔双索面斜拉桥，采用上下双层公路与轨道交通设计，下层服务轨道交通5号线。",
-    "tooltip": "独塔双索面斜拉桥，采用上下双层公路与轨道交通设计，下层服务轨道交通5号线。\n闵行区 · 黄浦江",
+    "tooltip": "独塔双索面斜拉桥，采用上下双层公路与轨道交通设计，下层服务轨道交通5号线。\n闵行区 · 黄浦江\n约 30.999°N · 121.424°E",
     "category": "Minpu No. 2 Bridge",
     "tier": 4,
     "wikidata": "Q12424448",
@@ -8311,7 +8602,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "闵行区",
-      "address": "黄浦江"
+      "address": "黄浦江",
+      "latitude": 30.999,
+      "longitude": 121.424,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q12424448"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -8323,7 +8619,7 @@
     "zh": "浦东美术馆",
     "en": "Museum of Art Pudong",
     "description": "位于东方明珠附近，与外滩隔江相望，滨江美术馆结合艺术展陈与黄浦江城市景观。",
-    "tooltip": "位于东方明珠附近，与外滩隔江相望，滨江美术馆结合艺术展陈与黄浦江城市景观。\n浦东新区 · 陆家嘴滨江",
+    "tooltip": "位于东方明珠附近，与外滩隔江相望，滨江美术馆结合艺术展陈与黄浦江城市景观。\n浦东新区 · 陆家嘴滨江\n约 31.240°N · 121.492°E",
     "category": "Museum of Art Pudong",
     "tier": 7,
     "wikidata": "Q109260108",
@@ -8341,7 +8637,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "浦东新区",
-      "address": "陆家嘴滨江"
+      "address": "陆家嘴滨江",
+      "latitude": 31.240208,
+      "longitude": 121.491841,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q109260108"
     },
     "originalDescription": "位于上海市浦东新区的美术馆",
     "descriptionSources": [
@@ -8502,7 +8803,7 @@
     "zh": "浦东图书馆",
     "en": "Pudong Library",
     "description": "面向公众的大型阅读与文化空间，新馆建筑面积约6.47万平方米，邻近锦绣路轨道交通站。",
-    "tooltip": "面向公众的大型阅读与文化空间，新馆建筑面积约6.47万平方米，邻近锦绣路轨道交通站。\n浦东新区 · 文化公园北侧",
+    "tooltip": "面向公众的大型阅读与文化空间，新馆建筑面积约6.47万平方米，邻近锦绣路轨道交通站。\n浦东新区 · 文化公园北侧\n约 31.192°N · 121.539°E",
     "category": "Pudong Library",
     "tier": 7,
     "wikidata": "Q11148970",
@@ -8520,7 +8821,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "浦东新区",
-      "address": "文化公园北侧"
+      "address": "文化公园北侧",
+      "latitude": 31.1922,
+      "longitude": 121.5393,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q11148970"
     },
     "originalDescription": "图书馆",
     "descriptionSources": [
@@ -8532,7 +8838,7 @@
     "zh": "上海浦东发展银行大厦",
     "en": "Pufa Tower",
     "description": "陆家嘴金融贸易区内的银行办公建筑，是浦东现代金融商务区建设的组成部分。",
-    "tooltip": "陆家嘴金融贸易区内的银行办公建筑，是浦东现代金融商务区建设的组成部分。\n浦东新区 · 陆家嘴",
+    "tooltip": "陆家嘴金融贸易区内的银行办公建筑，是浦东现代金融商务区建设的组成部分。\n浦东新区 · 陆家嘴\n约 31.237°N · 121.507°E",
     "category": "Pufa Tower",
     "tier": 4,
     "wikidata": "Q18398338",
@@ -8550,7 +8856,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "浦东新区",
-      "address": "陆家嘴"
+      "address": "陆家嘴",
+      "latitude": 31.2372,
+      "longitude": 121.5073,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q18398338"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -8562,7 +8873,7 @@
     "zh": "璞麗酒店",
     "en": "The PuLi Shanghai",
     "description": "位于静安寺商圈的现代酒店，结合城市商业空间与休闲住宿功能。",
-    "tooltip": "位于静安寺商圈的现代酒店，结合城市商业空间与休闲住宿功能。\n静安区 · 常德路1号",
+    "tooltip": "位于静安寺商圈的现代酒店，结合城市商业空间与休闲住宿功能。\n静安区 · 常德路1号\n约 31.222°N · 121.448°E",
     "category": "PuLi Hotel and Spa in Shanghai",
     "tier": 8,
     "wikidata": "Q7758679",
@@ -8577,7 +8888,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "静安区",
-      "address": "常德路1号"
+      "address": "常德路1号",
+      "latitude": 31.222,
+      "longitude": 121.448,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q7758679"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -8589,7 +8905,7 @@
     "zh": "七寶教寺",
     "en": "Qibao Temple",
     "description": "2002年移址重建的佛教寺院，建筑采用汉唐风格，院落包括钟鼓楼、殿堂等传统宗教建筑元素。",
-    "tooltip": "2002年移址重建的佛教寺院，建筑采用汉唐风格，院落包括钟鼓楼、殿堂等传统宗教建筑元素。\n闵行区 · 七宝",
+    "tooltip": "2002年移址重建的佛教寺院，建筑采用汉唐风格，院落包括钟鼓楼、殿堂等传统宗教建筑元素。\n闵行区 · 七宝\n约 31.156°N · 121.353°E",
     "category": "Qibao Temple",
     "tier": 8,
     "wikidata": "Q109347288",
@@ -8607,7 +8923,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "闵行区",
-      "address": "七宝"
+      "address": "七宝",
+      "latitude": 31.156234,
+      "longitude": 121.352867,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q109347288"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -8734,7 +9055,7 @@
     "zh": "仁济医院东院",
     "en": "Renji Hospital East",
     "description": "院区自2005年外科大楼启用后持续建设，门急诊、科研及诊疗楼等见证现代医院的扩展。",
-    "tooltip": "院区自2005年外科大楼启用后持续建设，门急诊、科研及诊疗楼等见证现代医院的扩展。\n浦东新区",
+    "tooltip": "院区自2005年外科大楼启用后持续建设，门急诊、科研及诊疗楼等见证现代医院的扩展。\n浦东新区\n约 31.209°N · 121.520°E",
     "category": "Renji East Hospital",
     "tier": 8,
     "wikidata": "Q124394491",
@@ -8748,7 +9069,12 @@
     "entryKind": "building",
     "researchStatus": "curated",
     "location": {
-      "district": "浦东新区"
+      "district": "浦东新区",
+      "latitude": 31.2085716,
+      "longitude": 121.5202258,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q124394491"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -8795,7 +9121,7 @@
     "zh": "三山会馆",
     "en": "Shanghai Sanshan Assembly Hall",
     "description": "近代同乡会馆古建筑，后成为工人运动历史遗址；1989年完成保护性移建并对外开放。",
-    "tooltip": "近代同乡会馆古建筑，后成为工人运动历史遗址；1989年完成保护性移建并对外开放。\n黄浦区",
+    "tooltip": "近代同乡会馆古建筑，后成为工人运动历史遗址；1989年完成保护性移建并对外开放。\n黄浦区\n约 31.207°N · 121.491°E",
     "category": "Sanshan Guild Hall",
     "tier": 8,
     "wikidata": "Q10865869",
@@ -8812,7 +9138,12 @@
     "entryKind": "building",
     "researchStatus": "curated",
     "location": {
-      "district": "黄浦区"
+      "district": "黄浦区",
+      "latitude": 31.20716,
+      "longitude": 121.49129,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10865869"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -8855,7 +9186,7 @@
     "zh": "上海国际车城",
     "en": "Shanghai Auto Museum",
     "description": "",
-    "tooltip": "上海国际车城",
+    "tooltip": "上海国际车城\n约 31.281°N · 121.166°E",
     "category": "Shanghai Auto Museum",
     "tier": 8,
     "wikidata": "Q7488401",
@@ -8872,7 +9203,11 @@
     "entryKind": "building",
     "researchStatus": "needs_review",
     "location": {
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.28066,
+      "longitude": 121.165851,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q7488401"
     },
     "researchNote": "中文名为上海国际汽车城，英文名指汽车博物馆，需核验图片和实体。",
     "descriptionSources": [
@@ -9245,7 +9580,7 @@
     "zh": "徐家汇中心项目",
     "en": "Xujiahui Tower",
     "description": "以多条轨道交通线路交会站点为核心的综合建筑项目，连接办公、商业和周边公共步行空间。",
-    "tooltip": "以多条轨道交通线路交会站点为核心的综合建筑项目，连接办公、商业和周边公共步行空间。\n徐汇区 · 徐家汇",
+    "tooltip": "以多条轨道交通线路交会站点为核心的综合建筑项目，连接办公、商业和周边公共步行空间。\n徐汇区 · 徐家汇\n约 31.196°N · 121.430°E",
     "category": "Shanghai International Trade Center",
     "tier": 8,
     "wikidata": "Q16923150",
@@ -9263,7 +9598,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "徐汇区",
-      "address": "徐家汇"
+      "address": "徐家汇",
+      "latitude": 31.196,
+      "longitude": 121.43,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q16923150"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -10101,7 +10441,7 @@
     "zh": "",
     "en": "Tian An Centre",
     "description": "",
-    "tooltip": "Tian An Centre",
+    "tooltip": "Tian An Centre\n约 31.232°N · 121.470°E",
     "category": "Tian An Centre",
     "tier": 8,
     "wikidata": "Q25112755",
@@ -10119,7 +10459,14 @@
     "researchStatus": "needs_review",
     "descriptionSources": [
       "https://www.wikidata.org/wiki/Q25112755"
-    ]
+    ],
+    "location": {
+      "latitude": 31.232,
+      "longitude": 121.4696,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q25112755"
+    }
   },
   {
     "id": "sh.building.325",
@@ -10285,7 +10632,7 @@
     "zh": "世界金融大厦",
     "en": "World Finance Tower",
     "description": "",
-    "tooltip": "世界金融大厦",
+    "tooltip": "世界金融大厦\n约 31.241°N · 121.504°E",
     "category": "World Finance Tower",
     "tier": 4,
     "wikidata": "Q8035728",
@@ -10303,7 +10650,14 @@
     "researchStatus": "needs_review",
     "descriptionSources": [
       "https://www.wikidata.org/wiki/Q8035728"
-    ]
+    ],
+    "location": {
+      "latitude": 31.2405,
+      "longitude": 121.504,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q8035728"
+    }
   },
   {
     "id": "sh.building.333",
@@ -10397,7 +10751,7 @@
     "zh": "同孚大楼",
     "en": "Yates Apartments",
     "description": "原中国银行西区分行建筑，亦曾称吴江大楼，与德义大楼隔街相望。",
-    "tooltip": "原中国银行西区分行建筑，亦曾称吴江大楼，与德义大楼隔街相望。\n静安区 · 南京西路与石门一路口",
+    "tooltip": "原中国银行西区分行建筑，亦曾称吴江大楼，与德义大楼隔街相望。\n静安区 · 南京西路与石门一路口\n约 31.231°N · 121.461°E",
     "category": "Yates Apartments",
     "tier": 8,
     "wikidata": "Q15925640",
@@ -10415,7 +10769,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "静安区",
-      "address": "南京西路与石门一路口"
+      "address": "南京西路与石门一路口",
+      "latitude": 31.230652,
+      "longitude": 121.461286,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q15925640"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -10463,7 +10822,7 @@
     "zh": "浙江路桥",
     "en": "Zhejiang Road Bridge",
     "description": "跨越苏州河的历史桥梁，桥梁本体属于上海市文物保护单位。",
-    "tooltip": "跨越苏州河的历史桥梁，桥梁本体属于上海市文物保护单位。\n静安区、黄浦区 · 苏州河",
+    "tooltip": "跨越苏州河的历史桥梁，桥梁本体属于上海市文物保护单位。\n静安区、黄浦区 · 苏州河\n约 31.243°N · 121.472°E",
     "category": "Zhejiang Road Bridge",
     "tier": 4,
     "wikidata": "Q11148876",
@@ -10481,7 +10840,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "静安区、黄浦区",
-      "address": "苏州河"
+      "address": "苏州河",
+      "latitude": 31.243333,
+      "longitude": 121.472083,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q11148876"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -10705,7 +11069,7 @@
     "zh": "昌平路桥",
     "en": "Changpin Road Bridge",
     "description": "2020年建成通车，因桥面及拱形景观被称为“苏河之眼”，完善苏州河两岸道路联系。",
-    "tooltip": "2020年建成通车，因桥面及拱形景观被称为“苏河之眼”，完善苏州河两岸道路联系。\n静安区、普陀区 · 苏州河",
+    "tooltip": "2020年建成通车，因桥面及拱形景观被称为“苏河之眼”，完善苏州河两岸道路联系。\n静安区、普陀区 · 苏州河\n约 31.241°N · 121.450°E",
     "category": "Changpin Road Bridge",
     "tier": 4,
     "wikidata": "Q109345519",
@@ -10723,7 +11087,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "静安区、普陀区",
-      "address": "苏州河"
+      "address": "苏州河",
+      "latitude": 31.2413,
+      "longitude": 121.4502,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q109345519"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -10735,7 +11104,7 @@
     "zh": "大仓桥",
     "en": "Dacang Bridge",
     "description": "五孔石拱桥，长尺度的传统石桥跨越河道，2014年列为上海市文物保护单位。",
-    "tooltip": "五孔石拱桥，长尺度的传统石桥跨越河道，2014年列为上海市文物保护单位。\n松江区 · 中山西路仓桥弄南",
+    "tooltip": "五孔石拱桥，长尺度的传统石桥跨越河道，2014年列为上海市文物保护单位。\n松江区 · 中山西路仓桥弄南\n约 31.008°N · 121.205°E",
     "category": "Dacang Bridge",
     "tier": 4,
     "wikidata": "Q19850032",
@@ -10753,7 +11122,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "松江区",
-      "address": "中山西路仓桥弄南"
+      "address": "中山西路仓桥弄南",
+      "latitude": 31.007669444444446,
+      "longitude": 121.20482777777778,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q19850032"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -10815,7 +11189,7 @@
     "zh": "临洮路跨吴淞江大桥",
     "en": "Lintao Road Suzhou Creek Bridge",
     "description": "跨吴淞江的公路桥梁，承担连接上海西部城区的区域道路交通功能。",
-    "tooltip": "跨吴淞江的公路桥梁，承担连接上海西部城区的区域道路交通功能。",
+    "tooltip": "跨吴淞江的公路桥梁，承担连接上海西部城区的区域道路交通功能。\n约 31.240°N · 121.335°E",
     "category": "Lintao Road Suzhou Creek Bridge",
     "tier": 4,
     "wikidata": "Q135843314",
@@ -10834,7 +11208,14 @@
     "originalDescription": "上海市嘉定区、长宁区、闵行区桥梁",
     "descriptionSources": [
       "https://zh.wikipedia.org/wiki/%E4%B8%B4%E6%B4%AE%E8%B7%AF%E8%B7%A8%E5%90%B4%E6%B7%9E%E6%B1%9F%E5%A4%A7%E6%A1%A5"
-    ]
+    ],
+    "location": {
+      "latitude": 31.2403,
+      "longitude": 121.3347,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q135843314"
+    }
   },
   {
     "id": "sh.building.353",
@@ -10981,7 +11362,7 @@
     "zh": "吴淞大桥",
     "en": "Wusong Bridge",
     "description": "跨越蕴藻浜，将逸仙路与同济路方向道路相连，是上海北部道路交通节点。",
-    "tooltip": "跨越蕴藻浜，将逸仙路与同济路方向道路相连，是上海北部道路交通节点。\n宝山区 · 蕴藻浜",
+    "tooltip": "跨越蕴藻浜，将逸仙路与同济路方向道路相连，是上海北部道路交通节点。\n宝山区 · 蕴藻浜\n约 31.370°N · 121.490°E",
     "category": "Wusong Bridge",
     "tier": 4,
     "wikidata": "Q117272356",
@@ -10999,7 +11380,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "宝山区",
-      "address": "蕴藻浜"
+      "address": "蕴藻浜",
+      "latitude": 31.3702,
+      "longitude": 121.49021,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q117272356"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -11050,7 +11436,7 @@
     "zh": "嘉松公路越江大桥",
     "en": "Jiasong Highway Bridge",
     "description": "2026年公开资料显示处于建设及通车准备阶段；项目旨在改善嘉松公路跨黄浦江的交通联系。",
-    "tooltip": "2026年公开资料显示处于建设及通车准备阶段；项目旨在改善嘉松公路跨黄浦江的交通联系。\n松江区 · 黄浦江",
+    "tooltip": "2026年公开资料显示处于建设及通车准备阶段；项目旨在改善嘉松公路跨黄浦江的交通联系。\n松江区 · 黄浦江\n约 30.963°N · 121.231°E",
     "category": "Jiasong Highway Bridge",
     "tier": 4,
     "wikidata": "Q135651897",
@@ -11068,7 +11454,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "松江区",
-      "address": "黄浦江"
+      "address": "黄浦江",
+      "latitude": 30.9627,
+      "longitude": 121.2306,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q135651897"
     },
     "originalDescription": "上海市松江区桥梁",
     "descriptionSources": [
@@ -11080,7 +11471,7 @@
     "zh": "闵浦三桥",
     "en": "Minpu No. 3 Bridge",
     "description": "黄浦江越江桥梁，2026年公布相关改造工程规划设计方案，反映区域道路设施更新。",
-    "tooltip": "黄浦江越江桥梁，2026年公布相关改造工程规划设计方案，反映区域道路设施更新。\n闵行区 · 黄浦江",
+    "tooltip": "黄浦江越江桥梁，2026年公布相关改造工程规划设计方案，反映区域道路设施更新。\n闵行区 · 黄浦江\n约 30.985°N · 121.371°E",
     "category": "Minpu No. 3 Bridge",
     "tier": 4,
     "wikidata": "Q16928611",
@@ -11098,7 +11489,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "闵行区",
-      "address": "黄浦江"
+      "address": "黄浦江",
+      "latitude": 30.98499,
+      "longitude": 121.37123,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q16928611"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -11152,7 +11548,7 @@
     "zh": "安远桥",
     "en": "Anyuan Bridge",
     "description": "全长252米的跨苏州河人行桥，2022年开放，为滨水慢行空间提供连接。",
-    "tooltip": "全长252米的跨苏州河人行桥，2022年开放，为滨水慢行空间提供连接。\n静安区、普陀区 · 苏州河",
+    "tooltip": "全长252米的跨苏州河人行桥，2022年开放，为滨水慢行空间提供连接。\n静安区、普陀区 · 苏州河\n约 31.245°N · 121.445°E",
     "category": "Anyuan Bridge",
     "tier": 4,
     "wikidata": "Q138297838",
@@ -11170,7 +11566,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "静安区、普陀区",
-      "address": "苏州河"
+      "address": "苏州河",
+      "latitude": 31.2451,
+      "longitude": 121.4454,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q138297838"
     },
     "originalDescription": "上海市静安区、普陀区跨苏州河人行桥",
     "descriptionSources": [
@@ -11204,7 +11605,7 @@
     "zh": "上海市复兴高级中学",
     "en": "Fuxing High School Affiliated to Fudan University",
     "description": "学校历史可追溯至1886年的共济会学校，校园曾进行改扩建以改善教学与公共空间。",
-    "tooltip": "学校历史可追溯至1886年的共济会学校，校园曾进行改扩建以改善教学与公共空间。\n虹口区 · 车站南路28号",
+    "tooltip": "学校历史可追溯至1886年的共济会学校，校园曾进行改扩建以改善教学与公共空间。\n虹口区 · 车站南路28号\n约 31.296°N · 121.478°E",
     "category": "Fuxing High School Affiliated to Fudan University",
     "tier": 9,
     "wikidata": "Q10867853",
@@ -11222,7 +11623,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "虹口区",
-      "address": "车站南路28号"
+      "address": "车站南路28号",
+      "latitude": 31.296424,
+      "longitude": 121.477562,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10867853"
     },
     "originalDescription": "位于上海市虹口区江湾镇街道的中学",
     "descriptionSources": [
@@ -11356,7 +11762,7 @@
     "zh": "上海内山书店",
     "en": "Site of Uchiyama Bookstore",
     "description": "内山完造1917年创办的书店，见证鲁迅与内山完造的友谊及上海现代文学传播，旧址后改为纪念书局。",
-    "tooltip": "内山完造1917年创办的书店，见证鲁迅与内山完造的友谊及上海现代文学传播，旧址后改为纪念书局。\n虹口区 · 四川北路、山阴路口",
+    "tooltip": "内山完造1917年创办的书店，见证鲁迅与内山完造的友谊及上海现代文学传播，旧址后改为纪念书局。\n虹口区 · 四川北路、山阴路口\n约 31.267°N · 121.479°E",
     "category": "Site of Uchiyama Bookstore",
     "tier": 9,
     "wikidata": "Q17370521",
@@ -11374,7 +11780,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "虹口区",
-      "address": "四川北路、山阴路口"
+      "address": "四川北路、山阴路口",
+      "latitude": 31.26671,
+      "longitude": 121.4792,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q17370521"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -12133,7 +12544,7 @@
     "zh": "董浩云航运博物馆",
     "en": "C. Y. Tung Maritime Museum",
     "description": "2003年开馆，利用1910年的两层学生宿舍建筑，以实物、文献与模型讲述航运史。",
-    "tooltip": "2003年开馆，利用1910年的两层学生宿舍建筑，以实物、文献与模型讲述航运史。\n徐汇区 · 上海交通大学徐汇校区",
+    "tooltip": "2003年开馆，利用1910年的两层学生宿舍建筑，以实物、文献与模型讲述航运史。\n徐汇区 · 上海交通大学徐汇校区\n约 31.202°N · 121.430°E",
     "category": "C. Y. Tung Maritime Museum",
     "tier": 9,
     "wikidata": "Q5006985",
@@ -12151,7 +12562,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "徐汇区",
-      "address": "上海交通大学徐汇校区"
+      "address": "上海交通大学徐汇校区",
+      "latitude": 31.2021,
+      "longitude": 121.43,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q5006985"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -12192,7 +12608,7 @@
     "zh": "世博会博物馆",
     "en": "World Expo Museum",
     "description": "上海市与国际展览局合作建设的世博主题博物馆，用于保存、展示世界博览会文献及文化遗产。",
-    "tooltip": "上海市与国际展览局合作建设的世博主题博物馆，用于保存、展示世界博览会文献及文化遗产。\n黄浦区 · 蒙自路818号",
+    "tooltip": "上海市与国际展览局合作建设的世博主题博物馆，用于保存、展示世界博览会文献及文化遗产。\n黄浦区 · 蒙自路818号\n约 31.197°N · 121.477°E",
     "category": "Expo Museum",
     "tier": 9,
     "wikidata": "Q16858547",
@@ -12210,7 +12626,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "蒙自路818号"
+      "address": "蒙自路818号",
+      "latitude": 31.196575,
+      "longitude": 121.477489,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q16858547"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -12222,7 +12643,7 @@
     "zh": "奉贤博物馆",
     "en": "Fengxian Museum",
     "description": "由藤本壮介设计，2019年开馆；三个相连又相对独立的建筑单体形成奉贤新城文化地标。",
-    "tooltip": "由藤本壮介设计，2019年开馆；三个相连又相对独立的建筑单体形成奉贤新城文化地标。\n奉贤区 · 上海之鱼",
+    "tooltip": "由藤本壮介设计，2019年开馆；三个相连又相对独立的建筑单体形成奉贤新城文化地标。\n奉贤区 · 上海之鱼\n约 30.936°N · 121.498°E",
     "category": "Fengxian Museum",
     "tier": 9,
     "wikidata": "Q10942310",
@@ -12240,7 +12661,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "奉贤区",
-      "address": "上海之鱼"
+      "address": "上海之鱼",
+      "latitude": 30.936,
+      "longitude": 121.498028,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10942310"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -12348,7 +12774,7 @@
     "zh": "上海鲁迅纪念馆",
     "en": "Shanghai Lu Xun Museum",
     "description": "1951年开馆，1956年迁至虹口公园，收藏和展示鲁迅手稿、书信等文物，延续上海现代文学记忆。",
-    "tooltip": "1951年开馆，1956年迁至虹口公园，收藏和展示鲁迅手稿、书信等文物，延续上海现代文学记忆。\n虹口区 · 鲁迅公园",
+    "tooltip": "1951年开馆，1956年迁至虹口公园，收藏和展示鲁迅手稿、书信等文物，延续上海现代文学记忆。\n虹口区 · 鲁迅公园\n约 31.270°N · 121.484°E",
     "category": "Lu Xun Museum (Shanghai)",
     "tier": 9,
     "wikidata": "Q23180",
@@ -12367,7 +12793,11 @@
     "location": {
       "district": "虹口区",
       "address": "鲁迅公园",
-      "coordinateStatus": "needs_review"
+      "coordinateStatus": "source_reported_approximate",
+      "latitude": 31.2695,
+      "longitude": 121.48366667,
+      "coordinateSystem": "WGS84",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q23180"
     },
     "researchNote": "原Wikidata ID疑似对应绍兴相关地点，上海鲁迅纪念馆使用虹口资料。",
     "originalDescription": "",
@@ -12499,7 +12929,7 @@
     "zh": "上海市銀行博物館",
     "en": "Shanghai Bank Museum",
     "description": "以银行与金融史为主题的公共博物馆，通过历史金融文物展示中国货币、银行与金融业发展。",
-    "tooltip": "以银行与金融史为主题的公共博物馆，通过历史金融文物展示中国货币、银行与金融业发展。",
+    "tooltip": "以银行与金融史为主题的公共博物馆，通过历史金融文物展示中国货币、银行与金融业发展。\n约 31.218°N · 121.472°E",
     "category": "Shanghai Bank Museum",
     "tier": 9,
     "wikidata": "Q10867907",
@@ -12518,7 +12948,14 @@
     "originalDescription": "",
     "descriptionSources": [
       "https://jrj.sh.gov.cn/ZXYW178/20261022/627edca7841c43d2be614cfd9bc6fbfd.html"
-    ]
+    ],
+    "location": {
+      "latitude": 31.21841,
+      "longitude": 121.47182,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10867907"
+    }
   },
   {
     "id": "sh.building.421",
@@ -12750,7 +13187,7 @@
     "zh": "上海隧道科技馆",
     "en": "Shanghai Tunnel Museum",
     "description": "三层隧道主题科普场馆，介绍上海隧道工程的建设历史、技术与运行维护。",
-    "tooltip": "三层隧道主题科普场馆，介绍上海隧道工程的建设历史、技术与运行维护。\n黄浦区 · 中华路268号",
+    "tooltip": "三层隧道主题科普场馆，介绍上海隧道工程的建设历史、技术与运行维护。\n黄浦区 · 中华路268号\n约 31.223°N · 121.495°E",
     "category": "Shanghai Tunnel Museum",
     "tier": 9,
     "wikidata": "Q10868102",
@@ -12768,7 +13205,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "黄浦区",
-      "address": "中华路268号"
+      "address": "中华路268号",
+      "latitude": 31.2233,
+      "longitude": 121.49501,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q10868102"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -12843,7 +13285,7 @@
     "zh": "松江博物馆",
     "en": "Songjiang Museum",
     "description": "松江地方综合博物馆，外观采用传统江南建筑意象，古门楼式入口前保存石狮。",
-    "tooltip": "松江地方综合博物馆，外观采用传统江南建筑意象，古门楼式入口前保存石狮。\n松江区 · 中山东路233号",
+    "tooltip": "松江地方综合博物馆，外观采用传统江南建筑意象，古门楼式入口前保存石狮。\n松江区 · 中山东路233号\n约 31.009°N · 121.242°E",
     "category": "Songjiang Museum",
     "tier": 9,
     "wikidata": "Q11104668",
@@ -12861,7 +13303,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "松江区",
-      "address": "中山东路233号"
+      "address": "中山东路233号",
+      "latitude": 31.008525,
+      "longitude": 121.24198055555556,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q11104668"
     },
     "originalDescription": "",
     "descriptionSources": [
@@ -12910,7 +13357,7 @@
     "zh": "张充仁纪念馆",
     "en": "Zhang Chongren Memorial Museum",
     "description": "纪念上海雕塑家张充仁的场馆，陈列雕塑、绘画和文献资料，延续其艺术教育与中外文化交流记忆。",
-    "tooltip": "纪念上海雕塑家张充仁的场馆，陈列雕塑、绘画和文献资料，延续其艺术教育与中外文化交流记忆。\n闵行区 · 七宝镇",
+    "tooltip": "纪念上海雕塑家张充仁的场馆，陈列雕塑、绘画和文献资料，延续其艺术教育与中外文化交流记忆。\n闵行区 · 七宝镇\n约 31.154°N · 121.348°E",
     "category": "Zhang Chongren Memorial Museum",
     "tier": 9,
     "wikidata": "Q61409881",
@@ -12928,7 +13375,12 @@
     "researchStatus": "curated",
     "location": {
       "district": "闵行区",
-      "address": "七宝镇"
+      "address": "七宝镇",
+      "latitude": 31.15365,
+      "longitude": 121.34809,
+      "coordinateSystem": "WGS84",
+      "coordinateStatus": "source_reported_approximate",
+      "coordinateSource": "https://www.wikidata.org/wiki/Q61409881"
     },
     "originalDescription": "闵行区博物馆下属单位，以纪念张充仁为主要陈列内容",
     "descriptionSources": [
