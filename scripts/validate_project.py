@@ -125,8 +125,8 @@ print('PASS: Natural Earth geometry is bundled in the app only.')
 for target in targets.values():
     config_list = objects[target['buildConfigurationList']]
     for config_id in config_list['buildConfigurations']:
-        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '1.3.2'
-print('PASS: app and widget marketing version is 1.3.2.')
+        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '1.3.4'
+print('PASS: app and widget marketing version is 1.3.4.')
 
 
 # Nature v1: App only; prevent accidental preview publication.

@@ -963,7 +963,7 @@ private final class ShanghaiBuildingRotation: ObservableObject {
 
     private let entries = ShanghaiBuildingResources.load()
 
-    private let interval: TimeInterval = 300
+    private let interval: TimeInterval = 60
     private let exclusionPeriod: TimeInterval = 86400
 
     private let tierWeights: [Double] = [
@@ -1201,9 +1201,9 @@ struct ShanghaiBuildingLine: View {
 
                 rotation.advance(at: now)
 
-                let remaining = 300.0 -
+                let remaining = 60.0 -
                     now.timeIntervalSince1970
-                    .truncatingRemainder(dividingBy: 300.0)
+                    .truncatingRemainder(dividingBy: 60.0)
 
                 let delay = min(5.0, max(0.05, remaining))
 
