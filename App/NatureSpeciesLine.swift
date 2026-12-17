@@ -964,7 +964,7 @@ private final class ShanghaiBuildingRotation: ObservableObject {
     private let entries = ShanghaiBuildingResources.load()
 
     private let interval: TimeInterval = 60
-    private let exclusionPeriod: TimeInterval = 86400
+    private let exclusionPeriod: TimeInterval = 18000
 
     private let tierWeights: [Double] = [
         35, 20, 15, 10, 7, 5, 3, 2.5, 1.5, 1
