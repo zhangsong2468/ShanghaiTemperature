@@ -848,3 +848,373 @@ private struct NatureFallbackGlyph: View {
         }
     }
 }
+
+
+// MARK: - Shanghai Building Rotation
+
+private struct ShanghaiBuildingEntry: Decodable, Identifiable {
+    let id: String
+    let zh: String
+    let en: String
+    let description: String?
+    let tooltip: String?
+    let tier: Int
+    let hasArtwork: Bool
+    let rotationKeys: [String]
+
+    var displayName: String {
+        let chinese = zh.trimmingCharacters(in: .whitespacesAndNewlines)
+        let english = en.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        if chinese.isEmpty { return english }
+        if english.isEmpty || chinese == english { return chinese }
+
+        return "\(chinese) (\(english))"
+    }
+
+    var helpText: String {
+        for value in [tooltip, description] {
+            if let value,
+               !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                return value
+            }
+        }
+
+        return displayName
+    }
+}
+
+private enum ShanghaiBuildingResources {
+    static var root: URL? {
+        Bundle.main.resourceURL?
+            .appendingPathComponent("Nature", isDirectory: true)
+            .appendingPathComponent("Buildings", isDirectory: true)
+    }
+
+    static func load() -> [ShanghaiBuildingEntry] {
+        guard let root else { return [] }
+
+        do {
+            let data = try Data(
+                contentsOf: root.appendingPathComponent("buildings.json")
+            )
+
+            return try JSONDecoder().decode(
+                [ShanghaiBuildingEntry].self,
+                from: data
+            )
+        } catch {
+            print("Building catalogue load failed: \(error)")
+            return []
+        }
+    }
+}
+
+private struct ShanghaiBuildingDisplay {
+    let entry: ShanghaiBuildingEntry
+    let silhouette: NSImage?
+    let colorPhoto: NSImage?
+
+    init(entry: ShanghaiBuildingEntry) {
+        self.entry = entry
+
+        if entry.hasArtwork,
+           let root = ShanghaiBuildingResources.root {
+
+            let gray = NSImage(contentsOf:
+                root.appendingPathComponent(
+                    "Silhouettes/\(entry.id).png"
+                )
+            )
+
+            let color = NSImage(contentsOf:
+                root.appendingPathComponent(
+                    "ColorPhotos/\(entry.id).jpg"
+                )
+            )
+
+            if let gray, let color {
+                silhouette = gray
+                colorPhoto = color
+            } else {
+                silhouette = nil
+                colorPhoto = nil
+            }
+        } else {
+            silhouette = nil
+            colorPhoto = nil
+        }
+    }
+}
+
+private struct ShanghaiBuildingHistory: Codable {
+    var bucket: Int64?
+    var lastAt: Date?
+    var currentID: String?
+    var currentKeys: [String] = []
+    var recent: [String: Date] = [:]
+}
+
+@MainActor
+private final class ShanghaiBuildingRotation: ObservableObject {
+    static let shared = ShanghaiBuildingRotation()
+
+    @Published private(set) var current: ShanghaiBuildingDisplay?
+
+    private let entries = ShanghaiBuildingResources.load()
+
+    private let interval: TimeInterval = 300
+    private let exclusionPeriod: TimeInterval = 86400
+
+    private let tierWeights: [Double] = [
+        35, 20, 15, 10, 7, 5, 3, 2.5, 1.5, 1
+    ]
+
+    private var state: ShanghaiBuildingHistory?
+    private var blocked = false
+
+    private var historyURL: URL? {
+        FileManager.default.urls(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask
+        ).first?
+        .appendingPathComponent(
+            Bundle.main.bundleIdentifier ?? "ShanghaiTemperature",
+            isDirectory: true
+        )
+        .appendingPathComponent("building-history-v1.json")
+    }
+
+    private func loadState() throws -> ShanghaiBuildingHistory {
+        guard let url = historyURL else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+
+        if !FileManager.default.fileExists(atPath: url.path) {
+            return ShanghaiBuildingHistory()
+        }
+
+        let data = try Data(contentsOf: url)
+
+        return try JSONDecoder().decode(
+            ShanghaiBuildingHistory.self,
+            from: data
+        )
+    }
+
+    private func saveState(
+        _ value: ShanghaiBuildingHistory
+    ) throws {
+        guard let url = historyURL else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+
+        try FileManager.default.createDirectory(
+            at: url.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+
+        let data = try JSONEncoder().encode(value)
+        try data.write(to: url, options: .atomic)
+    }
+
+    private func choose(
+        from available: [ShanghaiBuildingEntry]
+    ) -> ShanghaiBuildingEntry? {
+        let groups = Dictionary(
+            grouping: available,
+            by: \.tier
+        )
+
+        let tiers = (1...10).filter {
+            !(groups[$0]?.isEmpty ?? true)
+        }
+
+        let total = tiers.reduce(0.0) {
+            $0 + tierWeights[$1 - 1]
+        }
+
+        guard total > 0 else { return nil }
+
+        var value = Double.random(in: 0..<total)
+
+        for tier in tiers {
+            let weight = tierWeights[tier - 1]
+
+            if value < weight {
+                return groups[tier]?.randomElement()
+            }
+
+            value -= weight
+        }
+
+        return available.randomElement()
+    }
+
+    func advance(at now: Date) {
+        guard !blocked, !entries.isEmpty else { return }
+
+        if state == nil {
+            do {
+                state = try loadState()
+            } catch {
+                blocked = true
+                current = nil
+                print("Building history load failed: \(error)")
+                return
+            }
+        }
+
+        guard var next = state else { return }
+
+        // 防止系统时间回拨导致24小时历史失效
+        if let lastAt = next.lastAt, now < lastAt {
+            current = nil
+            return
+        }
+
+        let bucket = Int64(
+            floor(now.timeIntervalSince1970 / interval)
+        )
+
+        // 同一个5分钟窗口保持当前建筑不变
+        if next.bucket == bucket {
+            if current == nil,
+               let id = next.currentID,
+               let entry = entries.first(where: { $0.id == id }),
+               Set(entry.rotationKeys) == Set(next.currentKeys) {
+
+                current = ShanghaiBuildingDisplay(entry: entry)
+            }
+            return
+        }
+
+        // 建筑离开展示后开始计算24小时排除期
+        for key in next.currentKeys {
+            next.recent[key] = now
+        }
+
+        next.recent = next.recent.filter {
+            now.timeIntervalSince($0.value) < exclusionPeriod
+        }
+
+        let available = entries.filter { entry in
+            entry.rotationKeys.allSatisfy {
+                next.recent[$0] == nil
+            }
+        }
+
+        let selected = choose(from: available)
+
+        next.bucket = bucket
+        next.lastAt = now
+        next.currentID = selected?.id
+        next.currentKeys = selected?.rotationKeys ?? []
+
+        for key in next.currentKeys {
+            next.recent[key] = now
+        }
+
+        // 先持久化，再更新界面
+        do {
+            try saveState(next)
+
+            state = next
+            current = selected.map {
+                ShanghaiBuildingDisplay(entry: $0)
+            }
+        } catch {
+            blocked = true
+            current = nil
+            print("Building history save failed: \(error)")
+        }
+    }
+}
+
+// MARK: - Shanghai Building View
+
+@MainActor
+private struct ShanghaiBuildingItem: View {
+    let display: ShanghaiBuildingDisplay
+
+    @State private var showsColor = false
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 6) {
+            if let silhouette = display.silhouette,
+               let color = display.colorPhoto {
+
+                Button {
+                    showsColor.toggle()
+                } label: {
+                    Image(nsImage: showsColor ? color : silhouette)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 30, height: 24)
+                }
+                .buttonStyle(.plain)
+                .help(display.entry.helpText)
+
+            } else {
+                Image(systemName: "building.2")
+                    .font(.system(size: 17))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 30, height: 24)
+                    .help(display.entry.helpText)
+            }
+
+            Text(display.entry.displayName)
+                .font(.system(size: 11))
+                .foregroundStyle(.primary.opacity(0.75))
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .help(display.entry.helpText)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contextMenu {
+            if let root = ShanghaiBuildingResources.root {
+                Button("图片来源与授权") {
+                    _ = NSWorkspace.shared.open(
+                        root.appendingPathComponent("CREDITS.md")
+                    )
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+struct ShanghaiBuildingLine: View {
+    @StateObject private var rotation = ShanghaiBuildingRotation.shared
+
+    var body: some View {
+        HStack(spacing: 0) {
+            if let current = rotation.current {
+                ShanghaiBuildingItem(display: current)
+                    .id(current.entry.id)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .task {
+            while !Task.isCancelled {
+                let now = Date()
+
+                rotation.advance(at: now)
+
+                let remaining = 300.0 -
+                    now.timeIntervalSince1970
+                    .truncatingRemainder(dividingBy: 300.0)
+
+                let delay = min(5.0, max(0.05, remaining))
+
+                do {
+                    try await Task.sleep(
+                        nanoseconds: UInt64(delay * 1_000_000_000)
+                    )
+                } catch {
+                    break
+                }
+            }
+        }
+    }
+}

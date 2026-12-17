@@ -271,6 +271,7 @@ struct ContentView: View {
                             .help("应用自定义阳光等级，非气象标准")
                     }
                     NatureSpeciesLine(rotation: natureRotation, date: context.date)
+                    ShanghaiBuildingLine()
                     HStack(alignment: .center, spacing: 6) {
                         if let dailySky {
                             DailySkyIcons(weather: dailySky.daytimeWeather(at: now),
