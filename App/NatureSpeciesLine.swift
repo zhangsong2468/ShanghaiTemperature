@@ -126,6 +126,10 @@ final class NatureRotation: ObservableObject {
     private let categories = ["bird", "fish", "plant"]
     private let categoryWeights: [Double] = [45,20,35]
 
+    // 60% original weighted selection, 40% uniform exploration.
+    private let explorationProbability: Double = 0.40
+
+
     // MARK: - Persistent rotation history
 
     private struct RotationHistory: Codable {
@@ -518,31 +522,58 @@ final class NatureRotation: ObservableObject {
                 break
             }
 
-            let byTier = Dictionary(
-                grouping: candidates,
-                by: \.tier
-            )
+            // Preserve category probabilities, but occasionally
+            // explore the entire available category uniformly.
+            var rng = SystemRandomNumberGenerator()
 
-            let tiers = Array(1...10)
+            let exploring = Double.random(
+                in: 0..<1,
+                using: &rng
+            ) < explorationProbability
 
-            let tw = tiers.map {
-                byTier[$0]?.isEmpty == false
-                    ? tierWeights[$0 - 1] : 0
-            }
+            let selected: NatureSpecies
 
-            guard let tier = pick(
-                tiers,
-                weights: tw
-            ),
-            let pool = byTier[tier],
-            let selected = pick(
-                pool,
-                weights: pool.map {
-                    $0.weight(at: date)
+            if exploring {
+
+                guard let candidate = candidates.randomElement(
+                    using: &rng
+                ) else {
+                    available[category] = []
+                    continue
                 }
-            ) else {
-                available[category] = []
-                continue
+
+                selected = candidate
+
+            } else {
+
+                let byTier = Dictionary(
+                    grouping: candidates,
+                    by: \.tier
+                )
+
+                let tiers = Array(1...10)
+
+                let tw = tiers.map {
+                    byTier[$0]?.isEmpty == false
+                        ? tierWeights[$0 - 1] : 0
+                }
+
+                guard let tier = pick(
+                    tiers,
+                    weights: tw
+                ),
+                let pool = byTier[tier],
+                let candidate = pick(
+                    pool,
+                    weights: pool.map {
+                        $0.weight(at: date)
+                    }
+                ) else {
+                    available[category] = []
+                    continue
+                }
+
+                selected = candidate
             }
 
             available[category]?.removeAll {
@@ -582,11 +613,16 @@ final class NatureRotation: ObservableObject {
             state = next
             current = selected
 
+            #if DEBUG
             print(
                 "[NatureRotation] SELECT",
                 selected.id,
+                "mode=\(exploring ? "uniform" : "weighted")",
+                "category=\(selected.category)",
+                "tier=\(selected.tier)",
                 "historyKeys=\(next.history.count)"
             )
+            #endif
 
             return
         }
