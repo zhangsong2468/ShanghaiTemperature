@@ -1227,14 +1227,14 @@
   },
   {
     "id": "sh.building.033",
-    "zh": "旗昌洋行大楼",
-    "en": "Russell & Co Building",
-    "description": "",
-    "tooltip": "旗昌洋行大楼\n约 31.237°N · 121.486°E",
+    "zh": "轮船招商局大楼",
+    "en": "China Merchants Steam Navigation Co. Building",
+    "description": "1901年招商局在原旗昌洋行花园地块建外滩九号，红砖外墙与外廊醒目；1877年收购旗昌，见证民族航运接手外商资产。",
+    "tooltip": "轮船招商局大楼\n1901年招商局在原旗昌洋行花园地块建外滩九号，红砖外墙与外廊醒目；1877年收购旗昌，见证民族航运接手外商资产。\n中山东一路9号\n约 31.237°N · 121.486°E",
     "category": "China Merchants Building, Shanghai",
     "tier": 5,
     "wikidata": "Q5978819",
-    "descriptionSource": "https://www.wikidata.org/wiki/Q5978819",
+    "descriptionSource": "https://www.cmhk.com/main/xwzx/jtyw/content/1793243607923818498_1793243607995121666.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -1245,7 +1245,7 @@
       "source:https://commons.wikimedia.org/wiki/File:%E8%BD%AE%E8%88%B9%E6%8B%9B%E5%95%86%E5%B1%80%E5%A4%A7%E6%A5%BC%C2%B7%E4%B8%8A%E6%B5%B7%E5%A4%96%E6%BB%A9.jpg"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review",
+    "researchStatus": "curated",
     "location": {
       "coordinateStatus": "source_reported_approximate",
       "latitude": 31.23736111111111,
@@ -1253,10 +1253,13 @@
       "coordinateSystem": "WGS84",
       "coordinateSource": "https://www.wikidata.org/wiki/Q5978819"
     },
-    "researchNote": "旗昌洋行不同历史址及建筑名称需核实。",
     "descriptionSources": [
-      "https://www.wikidata.org/wiki/Q5978819"
-    ]
+      "https://www.cmhk.com/main/xwzx/jtyw/content/1793243607923818498_1793243607995121666.html",
+      "https://sh.people.com.cn/n2/2023/0104/c350122-40254221.html"
+    ],
+    "descriptionNumber": 501,
+    "address": "中山东一路9号",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.034",
@@ -1481,14 +1484,14 @@
   },
   {
     "id": "sh.building.039",
-    "zh": "",
-    "en": "Jinjiang Metropolo Classiq Shanghai Nanjing Road (East)",
-    "description": "",
-    "tooltip": "Jinjiang Metropolo Classiq Shanghai Nanjing Road (East)",
+    "zh": "锦江都城经典上海南京饭店",
+    "en": "Jinjiang Metropolo Classiq Shanghai Nanjing Hotel",
+    "description": "1929年新金记祥号建造、杨锡镠设计，曾是巴金、鲁迅等文人聚会处；2018年修复后以锦江都城经典南京饭店面貌重开。",
+    "tooltip": "锦江都城经典上海南京饭店\n1929年新金记祥号建造、杨锡镠设计，曾是巴金、鲁迅等文人聚会处；2018年修复后以锦江都城经典南京饭店面貌重开。\n山西南路200号",
     "category": "Jinjiang Metropolo Classiq Shanghai Nanjing Road (East)",
     "tier": 5,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://www.prnasia.com/story/206487-1.shtml",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -1498,7 +1501,13 @@
       "source:https://commons.wikimedia.org/wiki/File:Jinjiang_Metropolo_Hotel_Classic_Nanjing_Road_(East)_20251127.jpg"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review"
+    "researchStatus": "curated",
+    "descriptionNumber": 502,
+    "descriptionSources": [
+      "https://www.prnasia.com/story/206487-1.shtml"
+    ],
+    "address": "山西南路200号",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.040",
@@ -1982,14 +1991,14 @@
   },
   {
     "id": "sh.building.053",
-    "zh": "",
+    "zh": "安和新村",
     "en": "An-He Terrace",
-    "description": "",
-    "tooltip": "An-He Terrace",
+    "description": "瑞金二路198弄安和新村建于1912至1936年间，三层砖木新式里弄成排布局，记录上海近代住宅发展与法租界里弄生活。",
+    "tooltip": "安和新村\n瑞金二路198弄安和新村建于1912至1936年间，三层砖木新式里弄成排布局，记录上海近代住宅发展与法租界里弄生活。\n瑞金二路198弄",
     "category": "An-He Terrace",
     "tier": 5,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://fgj.sh.gov.cn/yxlsjzcs/20200414/b9946bf8508e4b9689671fcd4146bb86.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -1999,7 +2008,14 @@
       "source:https://commons.wikimedia.org/wiki/File:Shanghai_An-he_Terrance_2.JPG"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review"
+    "researchStatus": "curated",
+    "descriptionNumber": 503,
+    "descriptionSources": [
+      "https://fgj.sh.gov.cn/yxlsjzcs/20200414/b9946bf8508e4b9689671fcd4146bb86.html",
+      "https://commons.wikimedia.org/wiki/Category:An-He_Terrace"
+    ],
+    "address": "瑞金二路198弄",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.054",
@@ -2262,7 +2278,7 @@
   },
   {
     "id": "sh.building.060",
-    "zh": "",
+    "zh": "上海凯世精品酒店",
     "en": "Cachet Boutique Shanghai",
     "description": "20世纪20年代的老上海建筑改造为精品酒店，体现南京西路历史建筑的再利用。",
     "tooltip": "20世纪20年代的老上海建筑改造为精品酒店，体现南京西路历史建筑的再利用。\n静安区 · 南京西路931号",
@@ -2411,13 +2427,13 @@
   {
     "id": "sh.building.064",
     "zh": "息焉堂",
-    "en": "Church of the Assumption, Shanghai",
-    "description": "",
-    "tooltip": "息焉堂\n约 31.206°N · 121.362°E",
+    "en": "Xiyantang (Church of the Assumption)",
+    "description": "1929年前后为息焉公墓建堂，马相伯等教友发起；拜占庭穹顶结合哥特尖券与罗马式钟楼，墓园毁后教堂留存并恢复宗教活动。",
+    "tooltip": "息焉堂\n1929年前后为息焉公墓建堂，马相伯等教友发起；拜占庭穹顶结合哥特尖券与罗马式钟楼，墓园毁后教堂留存并恢复宗教活动。\n虹桥路2381号（上海动物园内）\n约 31.206°N · 121.362°E",
     "category": "Catholic Country Church",
     "tier": 5,
     "wikidata": "Q4504910",
-    "descriptionSource": "https://www.wikidata.org/wiki/Q4504910",
+    "descriptionSource": "https://shanghaistorymap.com/zh-hant/places/sieh-yih-church/",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -2428,9 +2444,10 @@
       "source:https://commons.wikimedia.org/wiki/File:%E6%81%AF%E5%AE%89%E5%A0%82%E4%B8%BB%E6%A5%BC.jpg"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review",
+    "researchStatus": "curated",
     "descriptionSources": [
-      "https://www.wikidata.org/wiki/Q4504910"
+      "https://shanghaistorymap.com/zh-hant/places/sieh-yih-church/",
+      "https://www.shanghai.gov.cn/newshanghai2018/zfgb/201410/ZFGB1410.pdf#page=5"
     ],
     "location": {
       "latitude": 31.20649874,
@@ -2438,7 +2455,10 @@
       "coordinateSystem": "WGS84",
       "coordinateStatus": "source_reported_approximate",
       "coordinateSource": "https://www.wikidata.org/wiki/Q4504910"
-    }
+    },
+    "descriptionNumber": 504,
+    "address": "虹桥路2381号（上海动物园内）",
+    "district": "长宁区"
   },
   {
     "id": "sh.building.065",
@@ -2631,14 +2651,14 @@
   },
   {
     "id": "sh.building.070",
-    "zh": "",
-    "en": "China State Bank",
-    "description": "",
-    "tooltip": "China State Bank",
+    "zh": "国华银行大楼",
+    "en": "China State Bank Building",
+    "description": "1933年竣工的国华银行总行大楼由通和洋行设计，装饰艺术风格鲜明，几何线条与花岗石基座醒目，见证民国上海银行业发展。",
+    "tooltip": "国华银行大楼\n1933年竣工的国华银行总行大楼由通和洋行设计，装饰艺术风格鲜明，几何线条与花岗石基座醒目，见证民国上海银行业发展。\n北京东路342号",
     "category": "China State Bank",
     "tier": 5,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://fgj.sh.gov.cn/yxlsjz1/20200331/30c648cb811f401192bb61dd1dd487c9.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -2648,7 +2668,14 @@
       "source:https://commons.wikimedia.org/wiki/File:China_State_Bank_Building_20250501.jpg"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review"
+    "researchStatus": "curated",
+    "descriptionNumber": 505,
+    "descriptionSources": [
+      "https://fgj.sh.gov.cn/yxlsjz1/20200331/30c648cb811f401192bb61dd1dd487c9.html",
+      "https://www.shanghaiartdeco.net/es/los-edificios-art-deco-de-shanghai/"
+    ],
+    "address": "北京东路342号",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.071",
@@ -2964,14 +2991,14 @@
   },
   {
     "id": "sh.building.081",
-    "zh": "溧阳大厦",
-    "en": "Liyang Building",
-    "description": "",
-    "tooltip": "溧阳大厦",
+    "zh": "溧阳大楼",
+    "en": "Liyang Building (Dixwell Apartments)",
+    "description": "1929年建成的狄思威公寓现称溧阳大楼，六层钢混楼四幢联体，褐色面砖与几何檐饰构成四川北路公寓群代表。",
+    "tooltip": "溧阳大楼\n1929年建成的狄思威公寓现称溧阳大楼，六层钢混楼四幢联体，褐色面砖与几何檐饰构成四川北路公寓群代表。\n四川北路1914—1932号",
     "category": "Dixwell Apartment",
     "tier": 5,
     "wikidata": "Q109413333",
-    "descriptionSource": "https://www.wikidata.org/wiki/Q109413333",
+    "descriptionSource": "https://www.shhk.gov.cn/xwzx/002006/20180828/996ed1b5-15f7-4a02-aaec-0bc65878211f.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -2982,10 +3009,13 @@
       "source:https://commons.wikimedia.org/wiki/File:Liyang_Apartments_Shanghai.JPG"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review",
+    "researchStatus": "curated",
     "descriptionSources": [
-      "https://www.wikidata.org/wiki/Q109413333"
-    ]
+      "https://www.shhk.gov.cn/xwzx/002006/20180828/996ed1b5-15f7-4a02-aaec-0bc65878211f.html"
+    ],
+    "descriptionNumber": 506,
+    "address": "四川北路1914—1932号",
+    "district": "虹口区"
   },
   {
     "id": "sh.building.082",
@@ -3112,14 +3142,14 @@
   },
   {
     "id": "sh.building.085",
-    "zh": "",
-    "en": "English country style terrace houses on Avenue Joffre",
-    "description": "",
-    "tooltip": "English country style terrace houses on Avenue Joffre",
+    "zh": "淮海中路英式花园住宅群",
+    "en": "English Country-Style Garden Houses on Middle Huaihai Road",
+    "description": "1919年赉安设计的英式花园住宅组团，原有七幢与附屋；红瓦坡顶、砖烟囱、外廊与前庭花园展现法租界住宅风貌。",
+    "tooltip": "淮海中路英式花园住宅群\n1919年赉安设计的英式花园住宅组团，原有七幢与附屋；红瓦坡顶、砖烟囱、外廊与前庭花园展现法租界住宅风貌。\n淮海中路1276—1298号",
     "category": "English country style terrace houses on Avenue Joffre",
     "tier": 5,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://fgj.sh.gov.cn/yxlsjz/20210922/bc5957926d80432b8bea0157eb16bb94.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -3129,7 +3159,14 @@
       "source:https://commons.wikimedia.org/wiki/File:1276%E6%B7%AE%E6%B5%B7%E4%B8%AD%E8%B7%AF%EF%BC%883%EF%BC%89.JPG"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review"
+    "researchStatus": "curated",
+    "descriptionNumber": 507,
+    "descriptionSources": [
+      "https://fgj.sh.gov.cn/yxlsjz/20210922/bc5957926d80432b8bea0157eb16bb94.html",
+      "https://blog.sina.com.cn/s/blog_5d1bdf480101d4ig.html"
+    ],
+    "address": "淮海中路1276—1298号",
+    "district": "徐汇区"
   },
   {
     "id": "sh.building.086",
@@ -3588,14 +3625,14 @@
   },
   {
     "id": "sh.building.098",
-    "zh": "",
-    "en": "Guild Building",
-    "description": "",
-    "tooltip": "Guild Building",
+    "zh": "沪南钱业公所（集益堂）",
+    "en": "Shanghai South City Money Guild Hall (Jiyitang)",
+    "description": "1883年建成又称集益堂，三进院落含砖雕门楼、茶厅与财神殿，曾为沪南钱庄议事祭祀场所；迁入古城公园后复原开放。",
+    "tooltip": "沪南钱业公所（集益堂）\n1883年建成又称集益堂，三进院落含砖雕门楼、茶厅与财神殿，曾为沪南钱庄议事祭祀场所；迁入古城公园后复原开放。\n古城公园内（原址北施家弄133号）",
     "category": "Guild Building",
     "tier": 6,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://mzj.sh.gov.cn/lnb-wsws/20250609/c158937974bb47a9b1ae440e54df9c6a.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -3605,7 +3642,13 @@
       "source:https://commons.wikimedia.org/wiki/File:Hunan_Qianye_Gongsuo_-_1.JPG"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review"
+    "researchStatus": "curated",
+    "descriptionNumber": 508,
+    "descriptionSources": [
+      "https://mzj.sh.gov.cn/lnb-wsws/20250609/c158937974bb47a9b1ae440e54df9c6a.html"
+    ],
+    "address": "古城公园内（原址北施家弄133号）",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.099",
@@ -3803,14 +3846,14 @@
   },
   {
     "id": "sh.building.104",
-    "zh": "",
-    "en": "Italian Club",
-    "description": "",
-    "tooltip": "Italian Club",
+    "zh": "上海市文联办公楼旧址（文联老楼）",
+    "en": "Shanghai Federation of Literary and Art Circles Building",
+    "description": "1920年代中期建成的三层砖木花园住宅，饰灰白水刷石墙、红瓦顶和爱奥尼柱廊；1950年后作文联办公楼，曾误称意大利总会。",
+    "tooltip": "上海市文联办公楼旧址（文联老楼）\n1920年代中期建成的三层砖木花园住宅，饰灰白水刷石墙、红瓦顶和爱奥尼柱廊；1950年后作文联办公楼，曾误称意大利总会。\n延安西路238号",
     "category": "Italian Club",
     "tier": 6,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://www.thepaper.cn/newsDetail_forward_12902408",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -3820,7 +3863,13 @@
       "source:https://commons.wikimedia.org/wiki/File:Former_Shanghai_Italian_Club.JPG"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review"
+    "researchStatus": "curated",
+    "descriptionNumber": 509,
+    "descriptionSources": [
+      "https://www.thepaper.cn/newsDetail_forward_12902408"
+    ],
+    "address": "延安西路238号",
+    "district": "静安区"
   },
   {
     "id": "sh.building.106",
@@ -4919,14 +4968,14 @@
   },
   {
     "id": "sh.building.136",
-    "zh": "",
-    "en": "Russell & Co Building",
-    "description": "",
-    "tooltip": "Russell & Co Building",
+    "zh": "旗昌洋行北楼",
+    "en": "Former North Building of Russell & Co.",
+    "description": "约1856年建于福州路17—19号，砖木两层并带厚重花岗岩拱窗；旗昌洋行北楼被外滩招商局新楼遮挡，原址仍存于后街。",
+    "tooltip": "旗昌洋行北楼\n约1856年建于福州路17—19号，砖木两层并带厚重花岗岩拱窗；旗昌洋行北楼被外滩招商局新楼遮挡，原址仍存于后街。\n福州路17—19号",
     "category": "Russell & Co Building",
     "tier": 6,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://img1.xinmin.cn/xmwb/2022-04-03/110403.pdf#page=1",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -4936,11 +4985,16 @@
       "source:https://commons.wikimedia.org/wiki/File:17,_19_Fuzhou_Rd._Shanghai.JPG"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review",
+    "researchStatus": "curated",
     "location": {
       "coordinateStatus": "needs_review"
     },
-    "researchNote": "与其他旗昌洋行条目可能涉及不同历史址；需核验照片。"
+    "descriptionNumber": 510,
+    "descriptionSources": [
+      "https://img1.xinmin.cn/xmwb/2022-04-03/110403.pdf#page=1"
+    ],
+    "address": "福州路17—19号",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.137",
@@ -5292,13 +5346,13 @@
   {
     "id": "sh.building.148",
     "zh": "上海第一食品商店",
-    "en": "Shanghai First Foodhall",
-    "description": "",
-    "tooltip": "上海第一食品商店",
+    "en": "Shanghai First Foodhall (Former Xinxin Department Store)",
+    "description": "1923年开工的新新公司大楼由鸿达设计，顶层凯旋电台曾播出上海解放第一声；1954年改为食品商店，延续南京路商业。",
+    "tooltip": "上海第一食品商店\n1923年开工的新新公司大楼由鸿达设计，顶层凯旋电台曾播出上海解放第一声；1954年改为食品商店，延续南京路商业。\n南京东路720号",
     "category": "Shanghai First Foodhall",
     "tier": 6,
     "wikidata": "Q97185197",
-    "descriptionSource": "https://www.wikidata.org/wiki/Q97185197",
+    "descriptionSource": "https://mzj.sh.gov.cn/lnb-wsws/20231204/c6c7b33e371847178599e3b641a9a440.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -5309,21 +5363,25 @@
       "source:https://commons.wikimedia.org/wiki/File:First_Foodhall_head_office-20220828.jpg"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review",
+    "researchStatus": "curated",
     "descriptionSources": [
-      "https://www.wikidata.org/wiki/Q97185197"
-    ]
+      "https://mzj.sh.gov.cn/lnb-wsws/20231204/c6c7b33e371847178599e3b641a9a440.html",
+      "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=ca93374f-def5-450b-9835-318fea0a49d0"
+    ],
+    "descriptionNumber": 511,
+    "address": "南京东路720号",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.149",
-    "zh": "",
-    "en": "Shanghai Fojiao Jushilin",
-    "description": "",
-    "tooltip": "Shanghai Fojiao Jushilin",
+    "zh": "上海佛教居士林（觉园）",
+    "en": "Shanghai Buddhist Lay Association (Jueyuan Garden)",
+    "description": "南洋烟草创办人简氏兄弟1920年前后营建觉园，后捐佛教界；现存香光堂、金刚道场与赵朴初旧居，曾办讲堂、慈善和教育。",
+    "tooltip": "上海佛教居士林（觉园）\n南洋烟草创办人简氏兄弟1920年前后营建觉园，后捐佛教界；现存香光堂、金刚道场与赵朴初旧居，曾办讲堂、慈善和教育。\n常德路418号",
     "category": "Shanghai Fojiao Jushilin",
     "tier": 6,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://www.shjinganlib.net/JaImpressionHistoryContent.aspx?ColumnNameEn=HISTORICBUILDINGS&id=196",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -5333,7 +5391,13 @@
       "source:https://commons.wikimedia.org/wiki/File:Jushilindaxiongbaodian.jpg"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review"
+    "researchStatus": "curated",
+    "descriptionNumber": 512,
+    "descriptionSources": [
+      "https://www.shjinganlib.net/JaImpressionHistoryContent.aspx?ColumnNameEn=HISTORICBUILDINGS&id=196"
+    ],
+    "address": "常德路418号",
+    "district": "静安区"
   },
   {
     "id": "sh.building.150",
@@ -5511,13 +5575,13 @@
   {
     "id": "sh.building.155",
     "zh": "海青大楼",
-    "en": "Shanghai Navy YMCA",
-    "description": "",
-    "tooltip": "海青大楼\n约 31.245°N · 121.482°E",
+    "en": "Haiqing Building (Shanghai Navy YMCA)",
+    "description": "1923年青年会为美国海军水兵兴建六层活动寓所，兼供住宿、运动与社交；后来服务上海青年，海青之名沿用至今。",
+    "tooltip": "海青大楼\n1923年青年会为美国海军水兵兴建六层活动寓所，兼供住宿、运动与社交；后来服务上海青年，海青之名沿用至今。\n四川中路630号\n约 31.245°N · 121.482°E",
     "category": "Shanghai Navy YMCA",
     "tier": 6,
     "wikidata": "Q55367943",
-    "descriptionSource": "https://www.wikidata.org/wiki/Q55367943",
+    "descriptionSource": "https://fgj.sh.gov.cn/yxlsjzcs/20200414/b9946bf8508e4b9689671fcd4146bb86.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -5528,7 +5592,7 @@
       "source:https://commons.wikimedia.org/wiki/File:630_Middle_Sichuan_Rd_Shanghai.JPG"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review",
+    "researchStatus": "curated",
     "location": {
       "coordinateStatus": "source_reported_approximate",
       "latitude": 31.24455,
@@ -5536,10 +5600,13 @@
       "coordinateSystem": "WGS84",
       "coordinateSource": "https://www.wikidata.org/wiki/Q55367943"
     },
-    "researchNote": "检索到两处不同登记地址，需结合照片核验。",
     "descriptionSources": [
-      "https://www.wikidata.org/wiki/Q55367943"
-    ]
+      "https://fgj.sh.gov.cn/yxlsjzcs/20200414/b9946bf8508e4b9689671fcd4146bb86.html",
+      "https://shanghaistorymap.com/places/navy-ymca-building/"
+    ],
+    "descriptionNumber": 513,
+    "address": "四川中路630号",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.156",
@@ -5613,12 +5680,12 @@
     "id": "sh.building.158",
     "zh": "上海市向明中学",
     "en": "Shanghai Xiangming High School",
-    "description": "",
-    "tooltip": "上海市向明中学\n约 31.222°N · 121.458°E",
+    "description": "震旦大学附中与震旦女子文理学院附中1952年合并并改名；校园沿用震旦女校旧址，1939年教学楼修复后重现历史风貌。",
+    "tooltip": "上海市向明中学\n震旦大学附中与震旦女子文理学院附中1952年合并并改名；校园沿用震旦女校旧址，1939年教学楼修复后重现历史风貌。\n瑞金一路151号\n约 31.222°N · 121.458°E",
     "category": "Shanghai Xiangming High School",
     "tier": 6,
     "wikidata": "Q10867846",
-    "descriptionSource": "https://www.wikidata.org/wiki/Q10867846",
+    "descriptionSource": "https://www.thepaper.cn/newsDetail_forward_1555205",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -5629,9 +5696,10 @@
       "source:https://commons.wikimedia.org/wiki/File:Luwan_Campus_of_Shanghai_Xiangming_High_School_in_China_20260217.jpg"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review",
+    "researchStatus": "curated",
     "descriptionSources": [
-      "https://www.wikidata.org/wiki/Q10867846"
+      "https://www.thepaper.cn/newsDetail_forward_1555205",
+      "https://www.shmeea.edu.cn/download/20240530/9.pdf#page=1"
     ],
     "location": {
       "latitude": 31.221944444444443,
@@ -5639,7 +5707,10 @@
       "coordinateSystem": "WGS84",
       "coordinateStatus": "source_reported_approximate",
       "coordinateSource": "https://www.wikidata.org/wiki/Q10867846"
-    }
+    },
+    "descriptionNumber": 514,
+    "address": "瑞金一路151号",
+    "district": "黄浦区"
   },
   {
     "id": "sh.building.159",
@@ -5906,14 +5977,14 @@
   },
   {
     "id": "sh.building.166",
-    "zh": "",
-    "en": "St. Ignatius Convent",
-    "description": "",
-    "tooltip": "St. Ignatius Convent",
+    "zh": "徐家汇圣母院旧址（圣依纳爵修道院）",
+    "en": "Former Xujiahui Convent (St. Ignatius Convent)",
+    "description": "原属拯亡会的修道院建筑位于徐家汇主教座堂对街，现为上海老站餐厅；旧址见证徐家汇天主教社区的宗教、教育与慈善活动。",
+    "tooltip": "徐家汇圣母院旧址（圣依纳爵修道院）\n原属拯亡会的修道院建筑位于徐家汇主教座堂对街，现为上海老站餐厅；旧址见证徐家汇天主教社区的宗教、教育与慈善活动。\n漕溪北路（主教座堂对街）",
     "category": "St. Ignatius Convent",
     "tier": 6,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://www.lonelyplanet.com/points-of-interest/former-st-ignatius-convent/1419375",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -5923,11 +5994,17 @@
       "source:https://commons.wikimedia.org/wiki/File:Shanghai_Old_Station.JPG"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review",
+    "researchStatus": "curated",
     "location": {
       "coordinateStatus": "needs_review"
     },
-    "researchNote": "修道院和主教座堂不能直接视为同一建筑。"
+    "descriptionNumber": 515,
+    "descriptionSources": [
+      "https://www.lonelyplanet.com/points-of-interest/former-st-ignatius-convent/1419375",
+      "https://www.xuhui.gov.cn/xhda/xhda/xhbl/xhqz/2015/12/07/d_105667.html?tm=1700553340249"
+    ],
+    "address": "漕溪北路（主教座堂对街）",
+    "district": "徐汇区"
   },
   {
     "id": "sh.building.167",
@@ -6109,14 +6186,14 @@
   },
   {
     "id": "sh.building.172",
-    "zh": "",
-    "en": "The Continental Terrace",
-    "description": "",
-    "tooltip": "The Continental Terrace",
+    "zh": "大陆新村",
+    "en": "Dalu Xincun (The Continental Terrace)",
+    "description": "大陆银行上海信托部1932年建成六排61幢三层红砖红瓦新式里弄；鲁迅1933年迁居九号直至逝世，茅盾也曾住在邻近弄堂。",
+    "tooltip": "大陆新村\n大陆银行上海信托部1932年建成六排61幢三层红砖红瓦新式里弄；鲁迅1933年迁居九号直至逝世，茅盾也曾住在邻近弄堂。\n山阴路132弄",
     "category": "The Continental Terrace",
     "tier": 6,
     "wikidata": null,
-    "descriptionSource": "",
+    "descriptionSource": "https://www.ccphistory.org.cn/shds/ssjc/content/72979e3e-516f-4bfb-903b-71b8ff7b5e28.html",
     "icon": "building.2",
     "hasArtwork": true,
     "rotationKeys": [
@@ -6126,7 +6203,14 @@
       "source:https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E5%B8%82%E9%B2%81%E8%BF%85%E6%95%85%E5%B1%85.jpg"
     ],
     "entryKind": "building",
-    "researchStatus": "needs_review"
+    "researchStatus": "curated",
+    "descriptionNumber": 516,
+    "descriptionSources": [
+      "https://www.ccphistory.org.cn/shds/ssjc/content/72979e3e-516f-4bfb-903b-71b8ff7b5e28.html",
+      "https://www.shhk.gov.cn/xwzx/002003/20161017/4072176f-916c-4f96-bba9-09239def2595.html"
+    ],
+    "address": "山阴路132弄",
+    "district": "虹口区"
   },
   {
     "id": "sh.building.173",
