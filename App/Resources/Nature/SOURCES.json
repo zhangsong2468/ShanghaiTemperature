@@ -14,7 +14,7 @@
   "seedMethod": "Editorial candidate names and short original descriptions; local presence not asserted unless observation range recorded",
   "count": {
     "bird": 1000,
-    "fish": 1000,
+    "fish": 1011,
     "plant": 1000
   }
 }

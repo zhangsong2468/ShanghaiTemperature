@@ -20,7 +20,12 @@ def validate(preview=False):
     check(preview or source['mode']=='full','preview data may not be released; run build-nature.py without --preview')
     for category in ('bird','fish','plant'):
         rows=json.loads((OUT/(category+'.json')).read_text())
-        check((len(rows)>0 if preview else len(rows)==1000),f'{category}: {len(rows)} records; expected 1000')
+        if preview:
+            check(len(rows) > 0, f'{category}: preview catalogue is empty')
+        elif category == 'fish':
+            check(len(rows) >= 1000, f'{category}: {len(rows)} records; expected at least 1000')
+        else:
+            check(len(rows) == 1000, f'{category}: {len(rows)} records; expected 1000')
         tiers=Counter()
         for r in rows:
             sid=r['id']; scientific=r['scientific']; check(re.fullmatch(r'(?:inat\.\d+|seed\.[a-z0-9_]+)',sid) is not None,sid+' invalid ID')

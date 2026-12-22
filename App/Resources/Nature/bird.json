@@ -572,7 +572,7 @@
     "category": "bird",
     "tier": 2,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "背羽黄绿，眼周具显著白圈，喉部黄色。常在树冠间结群觅食，取食昆虫和果实。",
+    "description": "陆家嘴中心绿地有记录。绿背小鸟成群穿梭在树冠间，眼睛外围的一圈白羽很醒目",
     "profile": "songbird",
     "activity": "diurnal",
     "months": [
@@ -596,10 +596,10 @@
     "recentBoost": 1.087,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.lcsd.gov.hk/en/green/birds/overview/bird_17.html"
+      "https://birdalbum.com/zh/hotspots/lujiazui-central-green-land/"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.7277",
@@ -1020,7 +1020,7 @@
     "category": "bird",
     "tier": 3,
     "region": "黄浦江城区周边15公里记录",
-    "description": "黑顶白颊，灰背具白色翼带，胸腹中央有黑色纵纹。常在疏林及庭园树冠间活跃觅食。",
+    "description": "陆家嘴滨江公园有记录。常在树枝间翻找昆虫，黑头两侧各有一块醒目的白颊",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -1044,10 +1044,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://tfri.icfre.org/bulletin_board/bulletin176.pdf#page=116"
+      "https://birdalbum.com/zh/hotspots/lujiazui-riverside-park/"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.339689",
@@ -1317,7 +1317,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "雄鸟栗色头具绿色眼纹，雌鸟褐色斑驳，双翅均具绿翼镜。常在浅水湿地结群。",
+    "description": "长江口湿地常见的越冬小型鸭类。常聚在浅水觅食，起飞时翼上会闪过一块绿色羽斑",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -1341,10 +1341,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130424"
+      "https://www.mab.cas.cn/cbkw/mabzz/202003/P020250918566022809050.pdf#page=68"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.144423",
@@ -1466,7 +1466,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "嘴细长，繁殖羽胸部具深色密斑，背有橙褐斑。长距离迁徙，常在沿海泥滩停歇。",
+    "description": "春季北迁时成群停歇在崇明东滩，退潮后在泥滩觅食，补充体力后继续飞往北方繁殖地",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -1490,10 +1490,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/012200"
+      "https://www.shcm.gov.cn/xwzx/002003/20250404/e3d483ad-134a-4bbb-9cb5-663000a1bd12.html",
+      "https://www.dongtan.cn/warehouse/Upload/20171219132715979.pdf#page=55"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.4739",
@@ -1651,7 +1652,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "全身白羽，常在湖泊与湿地活动，偏好水草丰富的水域，具有季节性迁徙习性。",
+    "description": "秋末陆续抵达崇明东滩越冬，入春后北返。常成群在浅水和滩涂寻找水草嫩芽及块茎",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -1675,11 +1676,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.fws.gov/species/tundra-swan-cygnus-columbianus",
-      "https://research.fs.usda.gov/feis/species-reviews/cyco"
+      "https://www.shcm.gov.cn/xwzx/002009/20261115/3d266261-8a89-4381-bd5f-025600f3de85.html",
+      "https://sghexport.shobserver.com/html/baijiahao/2023/04/09/1000707.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.5275",
@@ -1800,7 +1801,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "灰黑羽，头颈白色，额顶有红色裸皮。冬季迁往东亚湿地及农田，杂食。",
+    "description": "通常在10月下旬抵达崇明东滩越冬，常到滩涂和浅水寻找植物块茎。白头白颈衬着灰身",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -1824,10 +1825,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://nationalzoo.si.edu/animals/hooded-crane"
+      "https://www.meet-in-shanghai.net/cn/news/chongmings-winter-bird-watching-strategy-is-here-taking-you-to-explore-the-world-of-flying-feathers-367024/",
+      "https://www.shcm.gov.cn/xwzx/002009/20261115/3d266261-8a89-4381-bd5f-025600f3de85.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.12035",
@@ -1837,7 +1839,7 @@
     "category": "bird",
     "tier": 4,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "灰头棕背，黑色眼罩和长尾醒目，翅具白斑。常在开阔地停栖，捕食昆虫及小动物。",
+    "description": "陆家嘴滨江有记录，崇明开阔地也可见。常停在高枝上察看草地，黑色眼罩和长尾醒目",
     "profile": "songbird",
     "activity": "diurnal",
     "months": [
@@ -1861,11 +1863,11 @@
     "recentBoost": 1.087,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0240/031900",
-      "https://static.thainationalparks.com/species/long-tailed-shrike"
+      "https://birdalbum.com/zh/hotspots/lujiazui-riverside-park/",
+      "https://sghexport.shobserver.com/html/baijiahao/2023/04/09/1000707.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.12043",
@@ -1949,7 +1951,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "白羽黑嘴，嘴端宽扁如匙。常在浅水中左右扫动长嘴觅食，北方种群冬季南迁。",
+    "description": "横沙和崇明东滩都有冬季记录。它在浅水中左右摆动扁平的匙状嘴，探找小鱼和虾",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -1973,10 +1975,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0160/021800"
+      "https://www.forestry.gov.cn/c/www/dfdt/104022.jhtml",
+      "https://www.jfdaily.com/sgh/detail?id=1673897"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.4208",
@@ -1986,7 +1989,7 @@
     "category": "bird",
     "tier": 4,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "头具装饰性冠羽，善潜水觅食，双脚位置靠后，陆地行走笨拙。常见于河湖。",
+    "description": "崇明及长江口水域以冬季较多，也有个体留下繁殖。游动时颈细而长，遇鱼便潜入水下追捕",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -2010,10 +2013,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.rspb.org.uk/birds-and-wildlife/great-crested-grebe"
+      "https://www.mab.cas.cn/cbkw/mabzz/202003/P020250918566022809050.pdf#page=68",
+      "https://sghexport.shobserver.com/html/baijiahao/2023/04/09/1000707.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.14850",
@@ -2282,7 +2286,7 @@
     "category": "bird",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "背胸棕褐，腹白，飞行时可见白色翼带。常沿水边觅食，频繁上下摆动尾部。",
+    "description": "上海春季观鸟清单有记录。常沿滩缘或河岸跑跑停停，停下时尾部上下摆动，起飞后贴水而过",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -2306,10 +2310,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0100/014600"
+      "https://www.shanghaibirding.com/reports/shanghai-spring-2015/",
+      "https://lyj.hunan.gov.cn/tslm_71206/lykp/bnl/201512/t20151229_2836930.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.339693",
@@ -2504,7 +2509,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "嘴较短，腿多呈灰色，背羽偏深。觅食时常交替奔跑和停顿。",
+    "description": "崇明东滩有迁徙种群监测记录。常在退潮滩面短跑急停，寻找露出泥面的蟹和小虫",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -2528,10 +2533,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0080/011000b"
+      "https://www.shanghai.gov.cn/nw4411/20240401/5a6905a29bbe45fa894c1fe8947f921e.html",
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.6933",
@@ -2801,7 +2807,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "冬羽灰褐，胸及两侧具暗纹，眼圈明显。冬季南迁至东亚湿地，捕食昆虫。",
+    "description": "秋迁时会在长江口停留，横沙东滩11月仍有记录。它常在开阔地步行觅食，背部带纵纹",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -2825,10 +2831,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0440/054600"
+      "https://lhsr.sh.gov.cn/ywdt/20211203/bd1208c17c3d49678e14b70fbebf7a57.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.13726",
@@ -2986,7 +2992,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "橙色短腿，繁殖羽黑白相间并具栗橙色背羽。迁徙时常在海岸活动。",
+    "description": "崇明东滩8月调查有记录。常用短嘴翻拨碎贝壳和漂积物，寻找藏在下面的小动物",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -3010,10 +3016,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/012100"
+      "https://swj.sh.gov.cn/cmsres/42/42bd5eb572cc44908f2c5d5bdebdc5c6/9f3dacca0f74ee74871015bac59f1b23.pdf#page=63"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.20315",
@@ -3097,7 +3103,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "雄鸟栗红头、红眼、黑胸灰背，嘴具灰色宽带。冬季常活动于淡水及咸淡水池塘。",
+    "description": "秋末崇明东滩已有大群记录，随后在湿地越冬。雄鸟头颈栗红，常潜入水中寻找食物",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -3121,10 +3127,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0020/002700"
+      "https://www.shcm.gov.cn/xwzx/002009/20261115/3d266261-8a89-4381-bd5f-025600f3de85.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.7047",
@@ -3430,7 +3436,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "褐背，飞羽和尾羽带横纹，宽翼常呈浅V形滑翔。多在农田及湿地上空活动。",
+    "description": "长江口横沙东滩11月有监测记录。冬日可留意开阔地上空，常展开宽翅盘旋察看地面",
     "profile": "raptor",
     "activity": "any",
     "months": [
@@ -3454,10 +3460,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0180/026500"
+      "https://lhsr.sh.gov.cn/ywdt/20211203/bd1208c17c3d49678e14b70fbebf7a57.html",
+      "https://www.forestry.gov.cn/c/www/dfdt/104022.jhtml"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.7120",
@@ -3578,7 +3585,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "短腿粗壮，繁殖羽胸腹橙红，冬羽灰白。春秋迁徙，嘴长与头部相近。",
+    "description": "崇明东滩有迁徙种群记录。春迁时可见部分个体换上砖红色胸腹羽，在退潮滩涂成群觅食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -3602,10 +3609,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/012300"
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA",
+      "https://www.shanghaibirding.com/reports/shanghai-spring-2015/"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.339594",
@@ -3615,7 +3623,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "宽嘴末端明显下弯，黑腿较短，眉纹分叉。迁徙时常在沿海泥滩活动。",
+    "description": "崇明东滩有迁徙记录。它常在软泥浅滩行走，略扁的嘴尖微弯，头上有显眼的浅色条纹",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -3639,10 +3647,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/012500"
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.3863",
@@ -3801,7 +3809,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "细长脚趾醒目，颈长头小，繁殖羽胸具细纵纹。迁徙时常低头前倾觅食。",
+    "description": "秋季南迁时在崇明东滩环志记录较多。细长的脚趾便于在湿泥和浅水边行走觅食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -3825,10 +3833,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/012900"
+      "https://www.dongtan.cn/warehouse/Upload/20171219132715979.pdf#page=55"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.3837",
@@ -6322,7 +6330,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "长嘴微向上翘，尾羽密布横纹，雄鸟繁殖期胸腹砖红。迁徙时常在潮间带活动。",
+    "description": "崇明东滩是它在长江口的迁徙停歇地。常用略向上翘的长嘴探入湿泥，寻找蠕虫等小动物",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -6346,10 +6354,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/011900"
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.3947",
@@ -6359,7 +6367,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "长嘴近直，繁殖羽胸颈橙红，飞行时白翼带和黑尾带醒目。常在湿地群聚。",
+    "description": "春季在崇明东滩停歇后继续北飞。退潮时常用长直嘴探泥，飞起可见白翼带和黑色尾端",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -6383,10 +6391,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.vorstman.com/vogelgids_namo/en/species/black-tailed-godwit.html"
+      "https://www.shcm.gov.cn/xwzx/002003/20250404/e3d483ad-134a-4bbb-9cb5-663000a1bd12.html",
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.116939",
@@ -7065,7 +7074,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "褐羽密布深色纵纹，长嘴下弯，飞行时白腰醒目。冬季常见于沿海湿地。",
+    "description": "崇明东滩有迁徙记录，横沙冬季也曾监测到。它用细长下弯的嘴寻找藏在泥里的猎物",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -7089,10 +7098,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/011800"
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA",
+      "https://www.forestry.gov.cn/c/www/dfdt/104022.jhtml"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.3898",
@@ -7102,7 +7112,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "长嘴向下弯曲，褐羽带箭头状斑纹，腰部不呈白色。迁徙时经过东亚沿海。",
+    "description": "长江口崇明东滩有迁徙种群记录，8月调查也遇到过。下弯的长嘴能深入泥滩取食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -7126,10 +7136,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/011700"
+      "https://www.shanghai.gov.cn/nw4411/20240401/5a6905a29bbe45fa894c1fe8947f921e.html",
+      "https://swj.sh.gov.cn/cmsres/42/42bd5eb572cc44908f2c5d5bdebdc5c6/9f3dacca0f74ee74871015bac59f1b23.pdf#page=63"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.3900",
@@ -7176,7 +7187,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "头顶具深浅相间的纵纹，长嘴下弯。春秋迁徙，常在潮间带泥滩捕食蟹类。",
+    "description": "春秋迁徙都曾在崇明东滩环志。退潮时沿泥滩走动，用向下弯的长嘴探找小蟹",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -7200,10 +7211,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/011500"
+      "https://www.dongtan.cn/warehouse/Upload/20171219132715979.pdf#page=55"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.116993",
@@ -7882,7 +7893,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "浅色长眉纹与两道翼斑醒目，腿红褐。秋冬常见于林地及灌丛，鸣声清亮。",
+    "description": "陆家嘴滨江有记录，春秋迁徙季可留意树冠。常在叶间跳动觅虫，眼上有一条浅黄色眉纹",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -7906,10 +7917,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0320/037900"
+      "https://birdalbum.com/zh/hotspots/lujiazui-riverside-park/",
+      "https://www.jfdaily.com/sgh/detail?id=837218"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.367658",
@@ -8179,7 +8191,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "白羽黑脸，长嘴扁平如琵琶，常在浅水左右扫嘴觅食，冬季南迁至东亚沿海。",
+    "description": "春季北迁和冬季都曾在崇明东滩记录到。黑色脸部连着匙形长嘴，常在浅水左右扫动觅食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -8203,11 +8215,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0160/021900",
-      "https://eaaflyway.org/black-faced-spoonbill/"
+      "https://www.shcm.gov.cn/xwzx/002003/20250404/e3d483ad-134a-4bbb-9cb5-663000a1bd12.html",
+      "https://www.thepaper.cn/newsDetail_forward_21215943"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.3756",
@@ -8513,7 +8525,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "黑白羽毛相间，细嘴向上弯曲，腿蓝灰。常在浅水左右扫嘴捕食小型无脊椎动物。",
+    "description": "崇明东滩和外围虾蟹塘都有记录。黑白相间，常把上翘的细嘴伸入浅水左右扫动觅食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -8537,10 +8549,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://bris.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&epi=147&id=112319"
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA",
+      "https://birdalbum.com/zh/hotspots/chongming-dongtan-nnr-outskirts-shrimp-and-crab-ponds/"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.793469",
@@ -8625,7 +8638,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "黑嘴短尖，双腿橙红，夏羽黑头白眼圈，冬羽头部转白。主要活动于东亚沿海湿地。",
+    "description": "春季崇明东滩有记录，部分会留下繁殖，冬季横沙也能见到。繁殖羽的黑头衬出白色眼圈",
     "profile": "gull",
     "activity": "any",
     "months": [
@@ -8649,10 +8662,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://eaaflyway.org/saunderss-gull/"
+      "https://www.shcm.gov.cn/xwzx/002003/20250404/e3d483ad-134a-4bbb-9cb5-663000a1bd12.html",
+      "https://www.forestry.gov.cn/c/www/dfdt/104022.jhtml"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.1286913",
@@ -9109,7 +9123,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "嘴宽扁如琵琶，雄鸟绿头黄眼，白胸栗腹，飞行时可见蓝色翼斑。冬季常见于沿海湿地。",
+    "description": "冬季横沙东滩南滩的潮间带和河道有记录。宽扁的嘴像铲子，能从浅水中滤取小生物",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -9133,10 +9147,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0020/001400"
+      "https://www.forestry.gov.cn/c/www/dfdt/104022.jhtml"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.558429",
@@ -9295,7 +9309,7 @@
     "category": "bird",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "灰褐羽毛配白颊白腰，嘴和脚呈橙色，尾端具白斑。冬季常迁至华南。",
+    "description": "冬日上海绿地可见成群觅食。它们常在草地上走动找虫，灰黑色头羽衬出一块浅色脸颊",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -9319,10 +9333,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0380/045300"
+      "https://www.shobserver.cn/wx/detail.do?id=121666"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.4436",
@@ -9370,7 +9384,7 @@
     "category": "bird",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "黑顶灰背，东亚种群多具黑嘴及暗褐脚。春秋结群迁徙，常在海面捕食小鱼。",
+    "description": "崇明东滩有种群监测记录。常在长江口水面上方巡飞，发现小鱼时收翅俯冲入水",
     "profile": "gull",
     "activity": "any",
     "months": [
@@ -9394,10 +9408,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0120/018700"
+      "https://www.shanghai.gov.cn/nw4411/20240401/5a6905a29bbe45fa894c1fe8947f921e.html",
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.144529",
@@ -9482,7 +9497,7 @@
     "category": "bird",
     "tier": 5,
     "region": "杨浦滨江周边5公里记录（少量记录）",
-    "description": "圆头短厚嘴，头顶橙褐，羽毛泛粉褐，尾羽较长。分布于东亚，喜灌丛及矮竹林。",
+    "description": "陆家嘴滨江绿地有记录。常成群钻进灌丛，棕色头顶和短而厚的嘴在枝叶间一闪而过",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -9506,10 +9521,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0360/043000"
+      "https://birdalbum.com/zh/hotspots/lujiazui-riverside-park/"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.1582884",
@@ -9595,7 +9610,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "墨绿头颈，白羽配栗色胸带，红嘴醒目，雄鸟嘴基隆起。冬季可见于华南沿海。",
+    "description": "秋冬可在崇明东滩及长江口湿地遇见，常到泥滩浅水处觅食。白身、深色头颈和胸前栗带醒目",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -9619,10 +9634,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0010/000800"
+      "https://www.mab.cas.cn/cbkw/mabzz/202003/P020250918566022809050.pdf#page=68",
+      "https://www.shanghai.gov.cn/nw4411/20240401/5a6905a29bbe45fa894c1fe8947f921e.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.210941",
@@ -9971,7 +9987,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "夏羽炭黑带白斑，冬羽灰白，双脚橙红。春秋迁徙，常在泥滩结群涉水觅食，偶尔游泳。",
+    "description": "春秋迁徙期间可在崇明东滩一带留意。它常涉入浅水觅食，繁殖羽近黑，腿仍是醒目的红色",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -9995,11 +10011,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0100/015300",
-      "https://wetlandpark.gov.hk/en/biodiversity/beauty-of-wetlands/wildlife/tringa-erythropus"
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA",
+      "https://www.jfdaily.com/sgh/detail?id=837218"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.3888",
@@ -10726,7 +10742,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "背羽灰褐，额腹白，雄鸟有黑色颈斑；沿海盐沼和沙滩疾走，啄食昆虫、甲壳类。",
+    "description": "春季在崇明东滩可见，部分留下繁殖。它常在开阔滩面小跑几步，停下啄取小型无脊椎动物",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -10750,11 +10766,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://birdlifecyprus.org/kentish-plover/",
-      "https://www.esabii.biodic.go.jp/database/migrantbirds/17.html"
+      "https://www.shcm.gov.cn/xwzx/002003/20250404/e3d483ad-134a-4bbb-9cb5-663000a1bd12.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.1505780",
@@ -10840,7 +10855,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "体型高大，长颈额有黑楔斑，嘴基具黑瘤；繁殖于草泽湖岸，冬季浅水湿地食草根。",
+    "description": "崇明东滩秋冬可见雁群停歇觅食。长颈后侧有一条深褐色纵带，和浅色的前颈对比明显",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -10864,11 +10879,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://animaldiversity.org/accounts/Anser_cygnoides/",
-      "https://datazone.birdlife.org/species/factsheet/swan-goose-anser-cygnoid"
+      "https://www.shcm.gov.cn/xwzx/002009/20261115/3d266261-8a89-4381-bd5f-025600f3de85.html",
+      "https://www.thepaper.cn/newsDetail_forward_21215943"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.7013",
@@ -12269,7 +12284,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "成鸟背翼深灰，白身配黑尾带，黄喙末端有红斑；常在东亚海岸、港湾觅鱼和甲壳类。",
+    "description": "崇明东滩春季北迁环志有记录。飞起时，白色尾羽近末端的一道黑带是醒目标志",
     "profile": "gull",
     "activity": "any",
     "months": [
@@ -12293,11 +12308,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.audubon.org/field-guide/bird/black-tailed-gull",
-      "https://avifauna.hkbws.org.hk/species/0110/016900"
+      "https://www.dongtan.cn/warehouse/Upload/20171219132715979.pdf#page=55"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.144289",
@@ -13255,7 +13269,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "繁殖期黑腹白背分明，冬羽灰褐具白翼带；常沿潮滩和河口泥地取食贝类、蠕虫、甲壳类。",
+    "description": "崇明东滩春秋都有环志记录。退潮后常在开阔泥滩走走停停，繁殖羽从脸到腹部呈黑色",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -13279,11 +13293,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.allaboutbirds.org/guide/Black-bellied_Plover",
-      "https://www.allaboutbirds.org/guide/Black-bellied_Plover/lifehistory"
+      "https://www.dongtan.cn/warehouse/Upload/20171219132715979.pdf#page=55"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.1289390",
@@ -13825,7 +13838,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "短黄腿配上翘双色喙，繁殖羽黑褐背有白斑；栖泥滩沙岸，探食底栖小动物。",
+    "description": "崇明东滩有迁徙记录，是难得一见的过境鸟。常在潮间带浅水觅食，腿较短，嘴略向上翘",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -13849,11 +13862,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.esabii.biodic.go.jp/database/migrantbirds/50.html",
-      "https://www.nparks.gov.sg/florafaunaweb/fauna/5/5/556"
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA",
+      "https://xmwb.xinmin.cn/lab/resfile/2018-04-11/A24/A24.pdf#page=1"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.12741",
@@ -15262,7 +15275,7 @@
     "category": "bird",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "非繁殖羽纯白，黑嘴黑脚，夏羽头胸转栗褐；沿海滩追逐浪花，啄食沙中无脊椎动物。",
+    "description": "崇明东滩春秋均有环志记录。常随浪进退，在水线刚露出的湿沙上快速啄食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -15286,11 +15299,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.allaboutbirds.org/guide/Sanderling/overview",
-      "https://www.borealbirds.org/bird/sanderling"
+      "https://www.dongtan.cn/warehouse/Upload/20171219132715979.pdf#page=55"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.145063",
@@ -35839,7 +35851,7 @@
     "category": "bird",
     "tier": 8,
     "region": "中国及邻近区域记录",
-    "description": "雄鸟头部具绿橙黑白纹带，雌鸟褐斑素雅；繁殖于西伯利亚，冬至东亚湿地觅食种子。",
+    "description": "崇明东滩有成群停留记录。雄鸟脸侧的黄、绿、黑色斑块界线分明，在鸭群里格外显眼",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -35863,11 +35875,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.esabii.biodic.go.jp/database/migrantbirds/03.html",
-      "https://www.waterfowl.org.uk/wildfowl/true-ducks/baikal-teal/"
+      "https://www.shanghai.gov.cn/nw4411/20240401/5a6905a29bbe45fa894c1fe8947f921e.html",
+      "https://wiki.biodiversity.cern.ac.cn/index.php/%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%B4%87%E6%98%8E%E4%B8%9C%E6%BB%A9%E9%B8%9F%E7%B1%BB%E5%9B%BD%E5%AE%B6%E7%BA%A7%E8%87%AA%E7%84%B6%E4%BF%9D%E6%8A%A4%E5%8C%BA"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.604725",

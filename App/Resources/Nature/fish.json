@@ -196,7 +196,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "身形呈长筒状，青绿背部，鳞片较大，口无须。生活于河湖，主要取食水生植物。",
+    "description": "黄浦江上游松浦大桥有采样记录。成鱼多取食水草，也会啃食伸进水里的嫩茎和叶片",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -220,11 +220,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.org/FieldGuide/FieldGuideSummary.php?GenusName=Ctenopharyngodon&SpeciesName=idella&pda=1&sps=",
-      "https://ask.ifas.ufl.edu/publication/in1038"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.128281",
@@ -234,7 +233,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "修长而侧扁，下颌明显上翘。栖息于江河湖泊中上层，成年后主要捕食小鱼。",
+    "description": "黄浦江上游淀峰有采样记录。鱼身银白，下颌向上翘，常在中上层水域追逐小鱼",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -258,11 +257,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://wapbaike.baidu.com/item/%E7%BF%98%E5%98%B4%E9%B2%8C/681269",
-      "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Topmouth-Culter.pdf#page=4"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html",
+      "https://www.biodiversity-science.net/CN/Y2025/V33/I6/24290"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.128274",
@@ -272,7 +271,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "银白色身躯侧扁，双眼位置偏低，腹部有锐棱。生活于江河湖泊，主要滤食浮游植物。",
+    "description": "黄浦江上游松浦大桥断面有记录。银白色的鱼身常在中上层活动，靠鳃耙滤食浮游生物",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -296,11 +295,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=156&genusname=Hypophthalmichthys&speciesname=molitrix",
-      "https://nas.er.usgs.gov/queries/factsheet.aspx?speciesID=549"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html",
+      "https://www.biodiversity-science.net/CN/Y2025/V33/I6/24290"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.130886",
@@ -310,7 +309,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "宽大的头部与低位双眼醒目，全身带深色斑纹。常在缓流水体上层滤食浮游动物。",
+    "description": "上海内陆河网的夏秋调查将它列为常见种。头部宽大，体侧有暗斑，常在水中滤食浮游动物",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -334,12 +333,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fws.gov/species/bighead-carp-hypophthalmichthys-nobilis",
-      "https://nas.er.usgs.gov/queries/factsheet.aspx?speciesID=549",
-      "https://repository.library.noaa.gov/view/noaa/46684/noaa_46684_DS1.pdf#page=34"
+      "https://www.biodiversity-science.net/CN/Y2025/V33/I6/24290"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.128425",
@@ -425,7 +422,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "通身深灰，鳞片大且边缘较暗。主要在淡水底层活动，喜食螺类等软体动物。",
+    "description": "黄浦江上游淀峰和松浦大桥均有记录。体色偏深，常在近底层觅食，能用咽齿压碎螺蚌的硬壳",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -449,10 +446,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fws.gov/species/black-carp-mylopharyngodon-piceus"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.188238",
@@ -725,7 +722,7 @@
     "category": "fish",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "灰褐色小鱼，嘴向上翘，鳞缘较暗。常在浅水表层活动，取食小型水生动物。",
+    "description": "黄浦江上游淀峰和松浦大桥都采到过这种外来小鱼。常贴着岸边水面游动，会捕食蚊虫幼体",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -749,10 +746,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://invasions.si.edu/nemesis/species_summary/165878"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.128283",
@@ -3470,7 +3467,7 @@
     "category": "fish",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "身形修长，生活于亚洲河流和湖泊，也见于半咸水，成鱼捕食小鱼、昆虫及甲壳类。",
+    "description": "黄浦江上游淀峰和松浦大桥都采到过，淀峰记录较多。细长的银色鱼身下，腹鳍和臀鳍常带红色",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -3494,10 +3491,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.org/summary/Chanodichthys-erythropterus.html"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.97307",
@@ -6489,7 +6486,7 @@
     "category": "fish",
     "tier": 7,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "鲜活时体呈金黄色，栖于黄海、东海泥沙底层，捕食甲壳类、磷虾及小鱼，具有季节性洄游。",
+    "description": "春季长江口外缘多个水层都采到仔稚鱼，在较深的几个采样层属于优势种",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -6513,12 +6510,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=344&genusname=Larimichthys&speciesname=polyactis",
-      "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=156&id=416",
-      "https://fishbase.se/Ecology/Larimichthys_polyactis"
+      "https://www.schinafish.cn/article/doi/10.12131/20200198?viewType=HTML"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.132389",
@@ -6905,7 +6900,7 @@
     "category": "fish",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "体形细长、鳞片较大，吻端有数对短须；常钻入河湖淤泥，夜间觅食底栖无脊椎动物。",
+    "description": "黄浦江上游淀峰和松浦大桥均有记录。常贴近泥底活动，嘴边的细须能探查淤泥里的食物",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -6929,11 +6924,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fws.gov/sites/default/files/documents/Ecological-Risk-Screening-Summary-Largescale-Loach.pdf#page=5",
-      "https://www.seriouslyfish.com/species/paramisgurnus-dabryanus"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html",
+      "https://www.biodiversity-science.net/CN/Y2025/V33/I6/24290"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.368999",
@@ -7661,7 +7656,7 @@
     "category": "fish",
     "tier": 7,
     "region": "自然知识拓展",
-    "description": "双眼同在体右侧，褐色眼侧布有斑点；伏于近岸沙泥底，突袭小鱼、虾和甲壳动物。",
+    "description": "春季在长江口外缘采到仔稚鱼。长大后双眼移到身体同一侧，常平贴在沙泥底上",
     "profile": "flatfish",
     "activity": "any",
     "months": [
@@ -7685,11 +7680,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/summary/Paralichthys-olivaceus.html",
-      "https://www.fishbase.net.br/Ecology/FishEcologySummary.php?GenusName=Paralichthys&SpeciesName=olivaceus&StockCode=1369"
+      "https://www.schinafish.cn/article/doi/10.12131/20200198?viewType=HTML"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.132372",
@@ -9925,7 +9919,7 @@
     "category": "fish",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "头大嘴厚，橄榄褐体散布深浅斑驳，背鳍棘有毒；常伏于近岸岩礁底，伺机捕食小鱼虾。",
+    "description": "春季在长江口外缘采到仔稚鱼，在多个较深采样层属于重要种。成鱼体表斑驳，背鳍具硬棘",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -9949,11 +9943,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.pierrewildlife.com/searchspecies/fishes/scorpionfishes/rockfish/sebasticusmarmoratus/",
-      "https://orbis-pictus.jp/en/article/kasago.php"
+      "https://www.schinafish.cn/article/doi/10.12131/20200198?viewType=HTML"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.614907",
@@ -15805,7 +15798,7 @@
     "category": "fish",
     "tier": 8,
     "region": "中国及邻近区域记录",
-    "description": "体侧有黑色斑列及蓝色小点，胸鳍基部具黑斑；栖淡水河溪底层，贴近砾石活动。",
+    "description": "上海内陆河网的夏秋调查将它列为常见种。个体小，常伏在浅水底部，受惊后会迅速窜开",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -15829,11 +15822,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=398&genusname=Rhinogobius&speciesname=similis",
-      "https://www.freshwatercollective.org/species-database/rhinogobius-similis"
+      "https://www.biodiversity-science.net/CN/Y2025/V33/I6/24290"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.1439792",
@@ -17315,7 +17307,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "身形细长、背部黄褐，栖于西北太平洋河口浅滩，捕食底栖小动物。",
+    "description": "长江口河口湿地有调查记录。常贴着泥沙底活动，适应潮水带来的盐度变化",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -17339,10 +17331,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/summary/Acanthogobius-flavimanus.html"
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2009.08140"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.614275",
@@ -17352,7 +17344,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "吻部尖长，体侧银灰并具深色斑纹；栖河口湾区泥沙底，伏击小鱼、虾蟹和底栖动物。",
+    "description": "长江口潮汐水域有调查记录。身形细长，尾部渐尖，常在近底层活动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -17376,11 +17368,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/Ecology/Acanthogobius_hasta",
-      "https://www.jstage.jst.go.jp/article/fishsci1994/63/2/63_2_242/_pdf#page=1"
+      "https://swj.sh.gov.cn/cmsres/f1/f109065517804929b075187da7e2c283/9968047275187dcf7720a09448eb0411.pdf#page=82",
+      "https://swj.sh.gov.cn/cmsres/c3/c36eed80d808425088a4bdd649ab4ed7/e6702479f269e3cca4bb356aff4ff0a0.pdf#page=23"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.367430",
@@ -19894,7 +19886,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "细长体侧散布白点，口裂宽大；栖西北太平洋沿岸海底，肉食性，捕食鱼类和蟹。",
+    "description": "长江口生态调查有记录。体形像鳗，侧线有一列浅色小点，常在近岸海底活动",
     "profile": "eel",
     "activity": "any",
     "months": [
@@ -19918,11 +19910,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://fishbase.se/Ecology/Conger_myriaster",
-      "https://fish-commercial-names.ec.europa.eu/fish-names/species/conger-myriaster_en"
+      "https://www.hjgcjsxb.org.cn/article/doi/10.12153/j.issn.1674-991X.20210714"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.617631",
@@ -20540,7 +20531,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "细长银色身躯背部暗黑，尾鳍深叉，常在西北太平洋近海成群滤食浮游生物。",
+    "description": "春季在长江口外缘采到仔稚鱼，也是浅水调查层的主要鱼种之一。成鱼常在近岸水域成群游动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -20564,11 +20555,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/summary/Engraulis-japonica.html",
-      "https://www.museum.kagoshima-u.ac.jp/staff/motomura/Ioujima_low_res.pdf#page=16"
+      "https://www.schinafish.cn/article/doi/10.12131/20200198?viewType=HTML"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.621982",
@@ -21821,7 +21811,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "银白半透明长身配宽大阔口，小眼而尾鳍分叉；栖印太沿岸河口浑水，摄食小鱼虾。",
+    "description": "长江口春秋生态调查把它单列为一类。鱼身半透明、柔软细长，常在近岸混浊水域活动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -21845,11 +21835,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/Summary/SpeciesSummary.php?id=260&lang=english",
-      "https://www.fao.org/4/ad468e/ad468eEM.pdf#page=2"
+      "https://www.hjgcjsxb.org.cn/article/doi/10.12153/j.issn.1674-991X.20210714"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.187510",
@@ -21897,7 +21886,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "身侧排列黑褐圆斑，背部弧度明显，吻端有短须；栖东亚流水河段，捕食昆虫、螺类。",
+    "description": "黄浦江上游松浦大桥断面采到过。体侧有一列深色斑，常在河底附近寻找小型无脊椎动物",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -21921,11 +21910,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.seriouslyfish.com/species/hemibarbus-maculatus",
-      "https://www.fishbase.se/summary/Hemibarbus_maculatus.html"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.1359987",
@@ -22868,7 +22856,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "金黄体侧与银白腹部相映，嘴小鳞细；常在中国沿海及河口泥沙底捕食虾蟹小鱼。",
+    "description": "长江口春秋生态调查有记录。体侧泛金、腹部偏黄，属于近岸海水鱼",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -22892,11 +22880,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.org/summary/Larimichthys_crocea.html",
-      "https://fish-commercial-names.ec.europa.eu/fish-names/species/larimichthys-crocea_en"
+      "https://www.hjgcjsxb.org.cn/article/doi/10.12153/j.issn.1674-991X.20210714"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.194678",
@@ -28668,7 +28655,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "银灰长身配红色眼圈与叉形尾，常游东亚江河湖泊，迁入湖泊繁殖并摄食水草小物。",
+    "description": "黄浦江上游淀峰和松浦大桥均有记录。眼缘泛红，纺锤形的鱼身适合在流水中游动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -28692,11 +28679,10 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.nature.com/articles/s41597-024-04354-1",
-      "https://www.mdpi.com/2410-3888/9/8/327"
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.1325088",
@@ -29388,7 +29374,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "宽扁头部生有短须，浅褐身侧横列暗带，常栖东亚沿海河口底层，捕食小型无脊椎动物。",
+    "description": "长江口春秋生态调查和鳗苗网调查均有记录。下颌有短须，常贴着河口泥底活动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -29412,11 +29398,11 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://fishbase.org/summary/SpeciesSummary.php?id=23682&lang=English",
-      "https://www.gobynet.org/species/triaenopogon-barbatus"
+      "https://www.hjgcjsxb.org.cn/article/doi/10.12153/j.issn.1674-991X.20210714",
+      "https://www.sciengine.com/doi/pdf/273B81ED8AE946DC9BC3BDD013974E4E#page=4"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-19"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.188586",
@@ -37625,5 +37611,411 @@
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-19"
+  },
+  {
+    "id": "inat.613417",
+    "zh": "似鳊",
+    "en": "False Bream",
+    "scientific": "Pseudobrama simoni",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "曾是黄浦江全流段调查的主要优势种，松浦大桥也有采样记录。体形侧扁，鱼腹呈银白色",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/613417",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://www.thepaper.cn/newsDetail_forward_24557516",
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.609035",
+    "zh": "光泽黄颡鱼",
+    "en": "Shining Catfish",
+    "scientific": "Tachysurus nitidus",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "黄浦江全流段调查的主要优势种之一，松浦大桥有采样记录。常在河底活动，嘴边有触须",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/609035",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://www.thepaper.cn/newsDetail_forward_24557516",
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.97287",
+    "zh": "达氏鲌",
+    "en": "Lake Skygazer",
+    "scientific": "Chanodichthys dabryi",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "黄浦江上游淀峰和松浦大桥均有记录，近年的上海河网夏秋调查也将它列为优势种",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/97287",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://www.biodiversity-science.net/article/2008/1005-0094/1005-0094-16-2-191/T3.html",
+      "https://www.biodiversity-science.net/CN/Y2025/V33/I6/24290"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.1315740",
+    "zh": "兴凯鱊",
+    "en": "Khanka Spiny Bitterling",
+    "scientific": "Acheilognathus chankaensis",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "在上海内陆河流的夏秋采样中相对多见。鱼身侧扁，和其他鳑鲏一样借淡水蚌育卵",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/1315740",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://www.biodiversity-science.net/CN/Y2025/V33/I6/24290"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.1316696",
+    "zh": "河川沙塘鳢",
+    "en": "River Sleeper",
+    "scientific": "Odontobutis potamophilus",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "黄浦江骨干支流和上海内陆河网都有记录。头宽身短，常伏在河底，等小鱼小虾游近",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/1316696",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://ssswxb.ihb.ac.cn/article/doi/10.7541/2023.2022.0164?viewType=citedby-info",
+      "https://www.biodiversity-science.net/CN/Y2025/V33/I6/24290"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.614036",
+    "zh": "凤鲚",
+    "en": "Osbeck's Grenadier Anchovy",
+    "scientific": "Coilia mystus",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "春季亲鱼由近海移向长江口，初夏进入产卵旺季。鱼身侧扁细长，尾部收成细尖",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/614036",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://swj.sh.gov.cn/cmsres/c3/c36eed80d808425088a4bdd649ab4ed7/e6702479f269e3cca4bb356aff4ff0a0.pdf#page=23",
+      "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2548/site/attach/0/9a708f63332d4c509891c2a705c350cd.pdf#page=172"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.620302",
+    "zh": "棘头梅童鱼",
+    "en": "Spinyhead Croaker",
+    "scientific": "Collichthys lucidus",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "长江口调查有记录，常在近岸咸淡水交界的中下层活动。头大而圆，和细长的鱼身形成对比",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/620302",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://www.hjgcjsxb.org.cn/article/doi/10.12153/j.issn.1674-991X.20210714",
+      "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2548/site/attach/0/9a708f63332d4c509891c2a705c350cd.pdf#page=172"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.1561492",
+    "zh": "中国花鲈",
+    "en": "Spotted Sea Bass",
+    "scientific": "Lateolabrax spilonotus",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "黄浦江调查将它列为河口型鱼类，长江口水样也检出其遗传信号。体侧散布深色小斑",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/1561492",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://www.jsjs1982.com/upload/portal/20240709/9d2b8d1084ae5cf03ea468b211cde4f4.pdf#page=5",
+      "https://files.sciengine.com/pdfs/1000-3207/B47E2F0EC87C4AA5BCCAE0A192096F5F.pdf#page=4"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.1240129",
+    "zh": "鮻",
+    "en": "So-iuy Mullet",
+    "scientific": "Planiliza haematocheilus",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "长江口九段沙有记录，是当地的河口定居鱼。常在潮沟和浅水活动，能适应咸淡水交替",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/1240129",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://m.thepaper.cn/newsDetail_forward_32524613",
+      "https://www.fishbase.se/Summary/Liza-haematocheila.html"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.614731",
+    "zh": "拉氏狼牙虾虎鱼",
+    "en": "Lacepède's Eel Goby",
+    "scientific": "Odontamblyopus lacepedii",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "黄浦江调查和长江口鳗苗网调查都记录到它。鱼身细长似鳗，适合在泥底洞穴间活动",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/614731",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://www.jsjs1982.com/upload/portal/20240709/9d2b8d1084ae5cf03ea468b211cde4f4.pdf#page=5",
+      "https://www.sciengine.com/doi/pdf/273B81ED8AE946DC9BC3BDD013974E4E#page=4"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
+  },
+  {
+    "id": "inat.614290",
+    "zh": "六丝钝尾虾虎鱼",
+    "en": "Sixbarbel Goby",
+    "scientific": "Amblychaeturichthys hexanema",
+    "category": "fish",
+    "tier": 9,
+    "region": "黄浦江水系及长江口调查记录",
+    "description": "春季长江口外缘的仔稚鱼调查中，它在各个采样水层都占优势，是当地近岸育幼鱼群的一员",
+    "profile": "fish",
+    "activity": "any",
+    "months": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "frequency": 1.0,
+    "source": "https://www.inaturalist.org/taxa/614290",
+    "seasonSource": "neutral",
+    "localCount": 0,
+    "recentBoost": 1.0,
+    "descriptionSources": [
+      "https://www.schinafish.cn/article/doi/10.12131/20200198?viewType=HTML",
+      "https://files.sciengine.com/pdfs/1000-3207/B47E2F0EC87C4AA5BCCAE0A192096F5F.pdf#page=4"
+    ],
+    "descriptionQuality": "complete",
+    "descriptionUpdatedAt": "2026-12-22"
   }
 ]
