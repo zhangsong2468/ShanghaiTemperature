@@ -232,7 +232,7 @@
     "category": "bird",
     "tier": 1,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "灰褐羽，颈侧有黑底白点斑纹。常见于城镇和林缘，多在地面寻找植物种子。",
+    "description": "黄浦江畔的杨浦滨江四季可见，常在绿地低头啄食种子。抬头时，颈侧黑斑上密布的白点像一串细珠",
     "profile": "bird",
     "activity": "diurnal",
     "months": [
@@ -256,11 +256,12 @@
     "recentBoost": 1.224,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.allaboutbirds.org/guide/Spotted_Dove/",
-      "https://www.birdlife.org.au/bird-profiles/spotted-dove/"
+      "https://www.jfdaily.com.cn/wx/detail.do?id=836185",
+      "https://lhsr.sh.gov.cn/shhx/20210824/b55822e19640460783a0e7a9039ca2e8.html",
+      "https://www.jingan.gov.cn/rmtzx/003001/20250207/c917fd15-c7ee-4ee8-a2ab-aa41ac3982b2.html"
     ],
     "descriptionQuality": "complete",
-    "descriptionUpdatedAt": "2026-12-18"
+    "descriptionUpdatedAt": "2026-12-22"
   },
   {
     "id": "inat.472778",
