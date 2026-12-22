@@ -7,7 +7,7 @@
     "category": "fish",
     "tier": 2,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "身形侧扁，灰金色背部，银白腹部，口无须。常在湖泊和缓流河段底部杂食。",
+    "description": "黄浦江干流常见的淡水鱼，上游淀峰和松浦大桥都有记录。野生个体多呈灰褐色，常在近底层觅食",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -31,7 +31,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.mdb.fish/fish-fact-sheets/goldfish"
+      "https://www.thepaper.cn/newsDetail_forward_24557516",
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2008.07199"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -157,7 +158,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "身形侧扁，向尾部渐细，胸鳍带丝状长条。以浮游动物为食，部分种群溯河洄游。",
+    "description": "黄浦江上游监测的优势鱼种。洄游型亲鱼在春季由近海经长江口溯江，前往支流或湖泊产卵",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -181,8 +182,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.org/summary/630",
-      "https://www.nju.edu.cn/info/4421/425721.htm"
+      "https://www.thepaper.cn/newsDetail_forward_24557516",
+      "https://swj.sh.gov.cn/cmsres/e9/e9b6f754d88a404fa744da0ef8eff606/d0441236d2765be4e491ae3cfe4166a3.pdf#page=71"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -348,7 +349,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "身形如圆筒，嘴周有五对须。常栖息于泥底水域，耐低氧，可用肠道辅助呼吸。",
+    "description": "黄浦江上游淀峰断面的采样记录较多。身细而滑，常贴着泥底活动，嘴边的短须能帮它在淤泥里找食",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -372,8 +373,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://australian.museum/learn/animals/fishes/oriental-weatherloach-misgurnus-anguillicaudatus-cantor-1842/",
-      "https://www.seriouslyfish.com/species/misgurnus-anguillicaudatus"
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2008.07199",
+      "https://www.fishbase.se/summary/Misgurnus-anguillicaudatus.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -386,7 +387,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "纺锤形身躯，灰青背部，银白两侧。常活动于河口和近海，取食藻类及有机碎屑。",
+    "description": "常活动于咸淡水交汇处，黄浦江上游松浦大桥断面也采到过。头宽而扁，常在浅水底部觅食",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -410,8 +411,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.org/summary/Mugil_cephalus.html",
-      "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_flatheadgreymullet.htm"
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2008.07199",
+      "https://ssswxb.ihb.ac.cn/article/doi/10.7541/2023.2022.0164?viewType=citedby-info"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -461,7 +462,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "身形高而侧扁，平时多呈银灰色，雄鱼可呈玫红色。常在东亚缓流及静水环境活动。",
+    "description": "黄浦江上游淀峰和松浦大桥均有记录，2021年列为上游优势种。繁殖时会把卵产进淡水蚌体内",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -485,7 +486,9 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.pierrewildlife.com/searchspecies/fishes/carps/cyprinidae/rhodeusocellatus/"
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2008.07199",
+      "https://www.thepaper.cn/newsDetail_forward_24557516",
+      "https://www.fishbase.se/summary/Rhodeus-ocellatus.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -646,7 +649,7 @@
     "category": "fish",
     "tier": 5,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "身形细长似蛇，背鳍与尾鳍、臀鳍相连。分布于东亚，在淡水和咸水间洄游。",
+    "description": "黄浦江上游淀峰和松浦大桥均有记录。鳗苗春季可经长江口入江，成鱼降海到西马里亚纳海脊附近繁殖",
     "profile": "eel",
     "activity": "nocturnal",
     "months": [
@@ -670,7 +673,9 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fao.org/fishery/docs/DOCUMENT/aquaculture/CulturedSpecies/file/en/en_japaneseeel.htm"
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2008.07199",
+      "https://www.shcm.gov.cn/shcm/c66218c9-d59c-41bd-a5f3-a160ebd598fc/cc32bed3-05a3-439a-9ba5-51aabf19f263/36%EF%BC%88%E9%95%BF%E5%85%B4%E5%B2%9B%E6%B1%A1%E6%B0%B4%E5%A4%84%E7%90%86%E5%8E%82%E4%BA%8C%E6%9C%9F%E6%89%A9%E5%BB%BA%E5%B7%A5%E7%A8%8B%E5%85%A5%E6%B2%B3%E6%8E%92%E6%B1%A1%E5%8F%A3%E8%AE%BE%E7%BD%AE%E8%AE%BA%E8%AF%81%E6%8A%A5%E5%91%8A%EF%BC%89.pdf#page=178",
+      "https://www.nature.com/articles/ncomms1174"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -757,7 +762,7 @@
     "category": "fish",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "银白色身躯细长侧扁，腹缘有棱。常见于东亚河流及水库，在水体上层活动。",
+    "description": "黄浦江骨干支流常见的小型鱼，淀峰和松浦大桥也采到过。银白鱼群常在近水面游动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -781,7 +786,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.org/summary/4755"
+      "https://ssswxb.ihb.ac.cn/article/doi/10.7541/2023.2022.0164?viewType=citedby-info",
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2008.07199"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -1387,7 +1393,7 @@
     "category": "fish",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "灰背银腹，鳃盖上缘有黑斑，尾部具灰色纵带。喜东亚缓流水域，杂食昆虫及水生无脊椎动物。",
+    "description": "黄浦江上游淀峰有采样记录，2021年监测列为上游优势种。鱼身侧扁，背鳍和臀鳍较长",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -1411,9 +1417,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.seriouslyfish.com/species/acheilognathus-macropterus",
-      "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50010e.html",
-      "https://www.practicalfishkeeping.co.uk/features/giant-chinese-bitterling-acheilognathus-macropterus"
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2008.07199",
+      "https://www.thepaper.cn/newsDetail_forward_24557516"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -11130,7 +11135,7 @@
     "category": "fish",
     "tier": 8,
     "region": "中国及邻近区域记录",
-    "description": "体高侧扁呈灰黑色，唇厚齿强，鳍缘略暗；栖近岸湾区沙泥底及河口，捕食贝类与多毛类。",
+    "description": "黄浦江水系骨干支流调查采到的河口鱼类。身体侧扁，背鳍前段长着一排硬棘",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -11154,8 +11159,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/Ecology/Acanthopagrus_schlegelii",
-      "https://fishdb.sinica.edu.tw/eng/species.php?id=382635"
+      "https://ssswxb.ihb.ac.cn/article/doi/10.7541/2023.2022.0164?viewType=citedby-info",
+      "https://www.fishbase.se/summary/Acanthopagrus-schlegelii.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-19"
@@ -22233,7 +22238,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "细长银色身形配长尖吻，下颌延伸如针；活动于印度洋至西太平洋珊瑚礁、河口。",
+    "description": "黄浦江上游松浦大桥断面有多次采样记录。体形细长，下颌伸出如针，常在水面附近活动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -22257,7 +22262,7 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960754.112335,
     "descriptionSources": [
-      "https://www.fishbase.se/Ecology/Hyporhamphus_intermedius"
+      "https://www.biodiversity-science.net/CN/10.3724/SP.J.1003.2008.07199"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"

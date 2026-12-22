@@ -81,7 +81,7 @@
     "category": "bird",
     "tier": 1,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "白羽细颈，嘴和腿呈黑色，脚趾多为黄色。常在浅水中主动追逐猎物。",
+    "description": "陆家嘴滨江和外滩黄浦公园都有记录，入冬仍可见。黑腿下露出一双黄脚，常在浅水里追捕小鱼",
     "profile": "heron",
     "activity": "diurnal",
     "months": [
@@ -105,7 +105,8 @@
     "recentBoost": 1.087,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://heronconservation.org/herons-of-the-world/list/little-egret/"
+      "https://trendsprouts.com/zh/hotspots/huangpu-park/",
+      "https://birdalbum.com/zh/hotspots/lujiazui-riverside-park/"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -118,7 +119,7 @@
     "category": "bird",
     "tier": 1,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "成鸟黑色头顶及背部醒目，头后具白色长饰羽，灰白腹部。昼间隐蔽休息，黄昏及夜间在湿地捕食鱼虾、蛙类。",
+    "description": "秋冬在外滩黄浦公园有不少记录。白天常缩颈歇在树上，黄昏再飞到水边觅食",
     "profile": "heron",
     "activity": "crepuscular",
     "months": [
@@ -142,8 +143,8 @@
     "recentBoost": 1.137,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://kmweb.moa.gov.tw/theme_data.php?id=9&theme=bird_illustration",
-      "https://tucheng.kenlab.org/en/encyclopedia/nycticorax-nycticorax/"
+      "https://birdalbum.com/zh/hotspots/huangpu-park/",
+      "https://sh.people.com.cn/n2/2024/1119/c134768-41047703.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -645,7 +646,7 @@
     "category": "bird",
     "tier": 3,
     "region": "黄浦江城区周边15公里记录",
-    "description": "雄鸟绿头白颈环，胸栗褐色，雌鸟棕褐斑驳。常在浅水中滤食水草、种子及小动物。",
+    "description": "10月下旬起，上海的滩涂湿地和湖泊常迎来成群的绿头鸭。雄鸟头羽泛绿，母鸟一身褐色斑纹",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -669,7 +670,8 @@
     "recentBoost": 1.087,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://australian.museum/learn/animals/birds/mallard/"
+      "https://news.xinmin.cn/2024/02/06/32582951.html",
+      "https://lhsr.sh.gov.cn/jytabl/20220706/6e8650c126984b4185c0d5af38843aa2.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -682,7 +684,7 @@
     "category": "bird",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "褐灰羽，黑嘴黄尖，脸上有深色眼纹。常在河湖及湿地浅水中觅食。",
+    "description": "深秋起，上海河口湿地和湖泊更容易见到成群的斑嘴鸭。嘴尖有黄斑，常在浅水翻身取食",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -706,7 +708,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0020/002100"
+      "https://news.xinmin.cn/2024/02/06/32582951.html",
+      "https://lhsr.sh.gov.cn/jytabl/20220706/6e8650c126984b4185c0d5af38843aa2.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -941,7 +944,7 @@
     "category": "bird",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "背羽蓝黑，额喉栗红，尾深叉。常在农田和村落上空飞捕昆虫，具有迁徙习性。",
+    "description": "上海夏候鸟，外滩黄浦公园有记录。飞时尾巴分成两根细叉，常贴着开阔地低飞捕虫",
     "profile": "bird",
     "activity": "diurnal",
     "months": [
@@ -965,7 +968,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=130812"
+      "https://trendsprouts.com/zh/hotspots/huangpu-park/",
+      "https://www.jfdaily.com/sgh/detail?id=837218"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -1090,7 +1094,7 @@
     "category": "bird",
     "tier": 3,
     "region": "黄浦江城区周边15公里记录",
-    "description": "尾和腰呈橙红色，翅具白斑，雄鸟头顶灰白。常在开阔林地及庭园活动。",
+    "description": "陆家嘴滨江绿地有记录，秋冬可留意低枝和栏杆。雄鸟翅上有白斑，停歇时常抖动橙红色尾羽",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -1114,7 +1118,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0410/051100"
+      "https://birdalbum.com/zh/hotspots/lujiazui-central-green-land/",
+      "https://news.xinmin.cn/2024/02/06/32582951.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -1423,7 +1428,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "嘴细长且尖端下弯，繁殖羽背呈栗红色，腹具黑斑。迁徙时常在泥滩集群觅食。",
+    "description": "春迁时是长江口崇明东滩部分泥滩的优势鸟种，秋迁也会经过。换上繁殖羽后，腹部有一大块黑斑",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -1447,8 +1452,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.allaboutbirds.org/guide/Dunlin/id",
-      "https://www.allaboutbirds.org/guide/dunlin"
+      "https://dwxzz.alljournals.cn/dwxb/article/pdf/06060120#page=5",
+      "https://www.shanghai.gov.cn/nw4411/20240401/5a6905a29bbe45fa894c1fe8947f921e.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -2055,7 +2060,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "飞行时背腰白色呈尖楔状，翼色均一，尾具细横纹。迁徙期间常在沿海泥滩活动。",
+    "description": "春秋过境上海，长江口浅滩是它停歇觅食的地方。腿呈灰绿色，常迈着长腿在浅水里搜寻猎物",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -2079,7 +2084,7 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0100/015400"
+      "https://sghexport.shobserver.com/html/baijiahao/2022/08/24/834564.html"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -2536,7 +2541,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "雄鸟褐头白胸，颈侧具白纹，尾细长尖锐。具有迁徙习性，冬季常见于沿海湿地。",
+    "description": "冬季见于上海滩涂湿地。雄鸟细长的尾羽像针，常倒栽在浅水里，把头伸进水下取食",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -2560,7 +2565,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0020/002300"
+      "https://sghexport.shobserver.com/html/baijiahao/2022/08/24/834564.html",
+      "https://www.allaboutbirds.org/guide/Northern_Pintail/"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -3757,7 +3763,7 @@
     "category": "bird",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "繁殖羽脸颈橙红，嘴短粗，头圆。春季常成群经过沿海潮间带泥滩。",
+    "description": "春秋迁徙经过上海沿海湿地，长江口可见它在退潮泥滩上快步啄食。春季繁殖羽的颈胸泛红",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -3781,7 +3787,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0090/013100"
+      "https://www.jfdaily.com/sgh/detail?id=837218",
+      "https://m.thepaper.cn/baijiahao_31783116"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -3942,7 +3949,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "蓝黑背羽，腰呈橙黄色，腹部有细纵纹，尾深叉。常在农田及湿地上空觅食。",
+    "description": "夏季来上海繁殖，青浦传统民居的屋檐下可见泥巢。飞过时，深色背部与暖棕色腰羽很醒目",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -3966,7 +3973,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0300/036800"
+      "https://sghexport.shobserver.com/html/baijiahao/2022/08/24/834564.html",
+      "https://m.thepaper.cn/baijiahao_31783116"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -4349,7 +4357,7 @@
     "category": "bird",
     "tier": 5,
     "region": "杨浦滨江周边5公里记录（少量记录）",
-    "description": "雄鸟蓝黑背胸，白腹白翼带，尾较长。常在公园地面跳跃觅虫，善鸣唱。",
+    "description": "黄浦江两岸的杨浦滨江和陆家嘴滨江都有记录，冬日也能遇见。雄鸟黑白分明，停下时常翘起长尾",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -4373,7 +4381,8 @@
     "recentBoost": 1.26,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0400/047400"
+      "https://www.jfdaily.com.cn/wx/detail.do?id=836185",
+      "https://birdalbum.com/zh/hotspots/lujiazui-riverside-park/"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -9398,7 +9407,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "白额黑顶，夏季嘴黄尖黑，双翼狭长，振翅迅速。常俯冲入水觅食，冬季南迁。",
+    "description": "外滩黄浦公园有观鸟记录。繁殖羽前额洁白，常在水上短暂停飞，随后扎入水中捕小鱼",
     "profile": "gull",
     "activity": "any",
     "months": [
@@ -9422,7 +9431,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://avifauna.hkbws.org.hk/species/0120/018100"
+      "https://birdalbum.com/zh/hotspots/huangpu-park/",
+      "https://www.hkbws.org.hk/"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-18"
@@ -12485,7 +12495,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "雄鸟绿铜色头部配弯刀状肩羽；繁殖于湖塘草岸，越冬在稻田浅水觅食谷物、水草。",
+    "description": "冬季到上海湿地越冬。雄鸟灰羽带细波纹，深色长羽弯垂在背后，游动时像几把小镰刀",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -12509,8 +12519,8 @@
     "recentBoost": 1.0,
     "recentSnapshotAt": 1796960703.172557,
     "descriptionSources": [
-      "https://www.waterfowl.org.uk/wildfowl/true-ducks/falcated-duck/",
-      "https://rosamondgiffordzoo.org/visit/animals/birds/falcated-duck/"
+      "https://www.jfdaily.com/sgh/detail?id=837218",
+      "https://www.shobserver.com/wx/detail.do?id=457128"
     ],
     "descriptionQuality": "complete",
     "descriptionUpdatedAt": "2026-12-19"
