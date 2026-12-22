@@ -572,7 +572,7 @@
     "category": "bird",
     "tier": 2,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "陆家嘴中心绿地有记录。绿背小鸟成群穿梭在树冠间，眼睛外围的一圈白羽很醒目",
+    "description": "陆家嘴中心绿地的树冠间，成群的绿背小鸟来回穿梭。认它们时，看看眼周那圈细白羽",
     "profile": "songbird",
     "activity": "diurnal",
     "months": [
@@ -1020,7 +1020,7 @@
     "category": "bird",
     "tier": 3,
     "region": "黄浦江城区周边15公里记录",
-    "description": "陆家嘴滨江公园有记录。常在树枝间翻找昆虫，黑头两侧各有一块醒目的白颊",
+    "description": "在陆家嘴滨江散步时，不妨看看树梢。黑头两侧各有一块白颊，它常在枝间翻找昆虫",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -1466,7 +1466,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "春季北迁时成群停歇在崇明东滩，退潮后在泥滩觅食，补充体力后继续飞往北方繁殖地",
+    "description": "春天北飞的大滨鹬会在崇明东滩歇脚。退潮后，它们聚在泥滩上找食，为接下来的北迁补充体力",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -1839,7 +1839,7 @@
     "category": "bird",
     "tier": 4,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "陆家嘴滨江有记录，崇明开阔地也可见。常停在高枝上察看草地，黑色眼罩和长尾醒目",
+    "description": "陆家嘴滨江的高枝上，有时能看见一只戴着黑眼罩、拖着长尾的棕背伯劳，正盯着草地",
     "profile": "songbird",
     "activity": "diurnal",
     "months": [
@@ -1951,7 +1951,7 @@
     "category": "bird",
     "tier": 4,
     "region": "上海周边50公里记录",
-    "description": "横沙和崇明东滩都有冬季记录。它在浅水中左右摆动扁平的匙状嘴，探找小鱼和虾",
+    "description": "冬天的横沙和崇明东滩，白琵鹭把匙状的嘴伸进浅水，来回扫动，寻找小鱼和虾",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -2509,7 +2509,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "崇明东滩有迁徙种群监测记录。常在退潮滩面短跑急停，寻找露出泥面的蟹和小虫",
+    "description": "迁徙途中，蒙古沙鸻会在崇明东滩歇脚。退潮后，它常在滩面跑几步、停一下，找小蟹和虫",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -2807,7 +2807,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "秋迁时会在长江口停留，横沙东滩11月仍有记录。它常在开阔地步行觅食，背部带纵纹",
+    "description": "深秋的横沙东滩，偶尔还能遇见南迁途中歇脚的黄腹鹨，沿着开阔地一步步找食",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -2992,7 +2992,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "崇明东滩8月调查有记录。常用短嘴翻拨碎贝壳和漂积物，寻找藏在下面的小动物",
+    "description": "8月在崇明东滩，翻石鹬会用短嘴掀开碎贝壳和漂积物，找藏在底下的小动物",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -3103,7 +3103,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "秋末崇明东滩已有大群记录，随后在湿地越冬。雄鸟头颈栗红，常潜入水中寻找食物",
+    "description": "秋末的崇明东滩，红头潜鸭成群落在水面。栗红色头颈属雄鸟，它们会潜到水下觅食",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -3436,7 +3436,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "长江口横沙东滩11月有监测记录。冬日可留意开阔地上空，常展开宽翅盘旋察看地面",
+    "description": "11月走到横沙东滩，可以留意开阔地上空。普通鵟常展开宽翅盘旋，找寻地面上的猎物",
     "profile": "raptor",
     "activity": "any",
     "months": [
@@ -3585,7 +3585,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "崇明东滩有迁徙种群记录。春迁时可见部分个体换上砖红色胸腹羽，在退潮滩涂成群觅食",
+    "description": "春天途经崇明东滩时，部分红腹滨鹬已换上砖红色胸腹羽，常趁退潮结群觅食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -3623,7 +3623,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "崇明东滩有迁徙记录。它常在软泥浅滩行走，略扁的嘴尖微弯，头上有显眼的浅色条纹",
+    "description": "迁徙时，阔嘴鹬会在崇明东滩的软泥浅滩停歇。它的嘴尖略扁微弯，头上有浅色条纹",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -3809,7 +3809,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "秋季南迁时在崇明东滩环志记录较多。细长的脚趾便于在湿泥和浅水边行走觅食",
+    "description": "秋天南飞的长趾滨鹬常在崇明东滩歇脚。它伸开细长的脚趾，踩着湿泥和浅水觅食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -7074,7 +7074,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "崇明东滩有迁徙记录，横沙冬季也曾监测到。它用细长下弯的嘴寻找藏在泥里的猎物",
+    "description": "冬天的横沙滩涂上，白腰杓鹬会用弯弯的长嘴探进泥里。迁徙时也会在崇明东滩停留",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -7112,7 +7112,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "长江口崇明东滩有迁徙种群记录，8月调查也遇到过。下弯的长嘴能深入泥滩取食",
+    "description": "8月的崇明东滩已有大杓鹬出现。退潮后，它用一把格外长的弯嘴，探取泥滩深处的小动物",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -7187,7 +7187,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "春秋迁徙都曾在崇明东滩环志。退潮时沿泥滩走动，用向下弯的长嘴探找小蟹",
+    "description": "春秋飞经崇明东滩的中杓鹬，退潮后常沿泥滩边走边找，用下弯的长嘴探取小蟹",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -8191,7 +8191,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "春季北迁和冬季都曾在崇明东滩记录到。黑色脸部连着匙形长嘴，常在浅水左右扫动觅食",
+    "description": "春天北迁或冬天停留时，崇明东滩都可能见到黑脸琵鹭。它在浅水里左右摆动黑色匙嘴觅食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -8525,7 +8525,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "崇明东滩和外围虾蟹塘都有记录。黑白相间，常把上翘的细嘴伸入浅水左右扫动觅食",
+    "description": "崇明东滩和附近虾蟹塘里，反嘴鹬常把上翘的细嘴伸进浅水，边走边左右扫动",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -8638,7 +8638,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "春季崇明东滩有记录，部分会留下繁殖，冬季横沙也能见到。繁殖羽的黑头衬出白色眼圈",
+    "description": "春天有些黑嘴鸥会留在崇明东滩繁殖，冬天也能在横沙遇见。换上繁殖羽，黑头上有一圈白眼缘",
     "profile": "gull",
     "activity": "any",
     "months": [
@@ -9384,7 +9384,7 @@
     "category": "bird",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "崇明东滩有种群监测记录。常在长江口水面上方巡飞，发现小鱼时收翅俯冲入水",
+    "description": "在崇明东滩，普通燕鸥常从长江口水面上方掠过，看见小鱼便收翅俯冲入水",
     "profile": "gull",
     "activity": "any",
     "months": [
@@ -9497,7 +9497,7 @@
     "category": "bird",
     "tier": 5,
     "region": "杨浦滨江周边5公里记录（少量记录）",
-    "description": "陆家嘴滨江绿地有记录。常成群钻进灌丛，棕色头顶和短而厚的嘴在枝叶间一闪而过",
+    "description": "陆家嘴滨江的灌丛里，有时会钻出一小群棕头鸦雀。它们长着棕色头顶和短厚的嘴",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -12284,7 +12284,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "崇明东滩春季北迁环志有记录。飞起时，白色尾羽近末端的一道黑带是醒目标志",
+    "description": "春天经过崇明东滩的黑尾鸥，飞起来尤其好认：白色尾羽近末端有一道黑带",
     "profile": "gull",
     "activity": "any",
     "months": [
@@ -13269,7 +13269,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "崇明东滩春秋都有环志记录。退潮后常在开阔泥滩走走停停，繁殖羽从脸到腹部呈黑色",
+    "description": "春秋来到崇明东滩，退潮时可看灰斑鸻在泥滩上走走停停。繁殖羽从脸到腹部呈黑色",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -15275,7 +15275,7 @@
     "category": "bird",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "崇明东滩春秋均有环志记录。常随浪进退，在水线刚露出的湿沙上快速啄食",
+    "description": "春秋途经崇明东滩时，三趾滨鹬常跟着波浪进退，趁水刚退去，在湿沙上快步啄食",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -35851,7 +35851,7 @@
     "category": "bird",
     "tier": 8,
     "region": "中国及邻近区域记录",
-    "description": "崇明东滩有成群停留记录。雄鸟脸侧的黄、绿、黑色斑块界线分明，在鸭群里格外显眼",
+    "description": "崇明东滩的鸭群里，可以找找脸上带黄、绿、黑斑的雄花脸鸭，几块颜色像拼在一起",
     "profile": "duck",
     "activity": "any",
     "months": [

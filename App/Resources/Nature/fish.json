@@ -196,7 +196,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江上游松浦大桥有采样记录。成鱼多取食水草，也会啃食伸进水里的嫩茎和叶片",
+    "description": "松浦大桥一带的黄浦江上游有草鱼。成鱼喜欢啃食水草，也吃伸进水里的嫩茎和叶片",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -233,7 +233,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江上游淀峰有采样记录。鱼身银白，下颌向上翘，常在中上层水域追逐小鱼",
+    "description": "黄浦江上游淀峰水域可见翘嘴鲌。它下颌上翘，常用银白色的身子在中上层追逐小鱼",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -6486,7 +6486,7 @@
     "category": "fish",
     "tier": 7,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "春季长江口外缘多个水层都采到仔稚鱼，在较深的几个采样层属于优势种",
+    "description": "春季的长江口外缘，小黄鱼幼鱼在多个水层活动，其中较深的水层数量尤其多",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -6900,7 +6900,7 @@
     "category": "fish",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "黄浦江上游淀峰和松浦大桥均有记录。常贴近泥底活动，嘴边的细须能探查淤泥里的食物",
+    "description": "在淀峰和松浦大桥一带，大鳞副泥鳅常贴着泥底活动，用嘴边的细须探找食物",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -7656,7 +7656,7 @@
     "category": "fish",
     "tier": 7,
     "region": "自然知识拓展",
-    "description": "春季在长江口外缘采到仔稚鱼。长大后双眼移到身体同一侧，常平贴在沙泥底上",
+    "description": "春季的长江口外缘能找到牙鲆幼鱼。长大后双眼移到同一侧，它便侧着身子贴在沙泥底上",
     "profile": "flatfish",
     "activity": "any",
     "months": [
@@ -9919,7 +9919,7 @@
     "category": "fish",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "春季在长江口外缘采到仔稚鱼，在多个较深采样层属于重要种。成鱼体表斑驳，背鳍具硬棘",
+    "description": "春天在长江口外缘较深的水层，褐菖鲉幼鱼较多。长大后，斑驳的体色有助于它藏在海底",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -17307,7 +17307,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "长江口河口湿地有调查记录。常贴着泥沙底活动，适应潮水带来的盐度变化",
+    "description": "长江口的泥沙底是黄鳍刺虾虎活动的地方。潮水涨落时，水的咸淡变化也难不倒它",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -17344,7 +17344,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "长江口潮汐水域有调查记录。身形细长，尾部渐尖，常在近底层活动",
+    "description": "矛尾刺虾虎鱼在长江口潮水往复的水域贴底活动，细长鱼身末端收成一条尖尾",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -19886,7 +19886,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "长江口生态调查有记录。体形像鳗，侧线有一列浅色小点，常在近岸海底活动",
+    "description": "在长江口近岸海底，星康吉鳗拖着细长的鳗形身子游动，侧线上排着一列浅色小点",
     "profile": "eel",
     "activity": "any",
     "months": [
@@ -20531,7 +20531,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "春季在长江口外缘采到仔稚鱼，也是浅水调查层的主要鱼种之一。成鱼常在近岸水域成群游动",
+    "description": "春天，长江口外缘的浅水层能找到鳀的幼鱼。长成后，它们常在近岸成群游动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -21811,7 +21811,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "长江口春秋生态调查把它单列为一类。鱼身半透明、柔软细长，常在近岸混浊水域活动",
+    "description": "春秋两季的长江口水域都能见到龙头鱼。它身子细长、柔软，在混浊的近岸水域游动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -21886,7 +21886,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "黄浦江上游松浦大桥断面采到过。体侧有一列深色斑，常在河底附近寻找小型无脊椎动物",
+    "description": "松浦大桥附近的水底，花䱻会边游边找小虫。辨认时可看鱼身侧面那一列深色斑",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -22856,7 +22856,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "长江口春秋生态调查有记录。体侧泛金、腹部偏黄，属于近岸海水鱼",
+    "description": "长江口春秋两季都曾发现大黄鱼。它腹部泛黄、体侧带金色，生活在近岸海水里",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -28655,7 +28655,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "黄浦江上游淀峰和松浦大桥均有记录。眼缘泛红，纺锤形的鱼身适合在流水中游动",
+    "description": "黄浦江上游淀峰和松浦大桥都有赤眼鳟。它眼缘泛红，纺锤形的身子适合在流水里游动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -29374,7 +29374,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "长江口春秋生态调查和鳗苗网调查均有记录。下颌有短须，常贴着河口泥底活动",
+    "description": "髭缟虾虎鱼常贴着长江口的泥底活动，春秋两季都曾采到。嘴下的短须能帮它探找食物",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37620,7 +37620,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "曾是黄浦江全流段调查的主要优势种，松浦大桥也有采样记录。体形侧扁，鱼腹呈银白色",
+    "description": "似鳊在黄浦江干流曾相当多见，松浦大桥一带也有分布。它身形侧扁，鱼腹泛着银白色",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37657,7 +37657,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "黄浦江全流段调查的主要优势种之一，松浦大桥有采样记录。常在河底活动，嘴边有触须",
+    "description": "光泽黄颡鱼曾是黄浦江干流数量较多的鱼之一，松浦大桥一带也有。它常贴近河底，用触须找食",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37841,7 +37841,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "长江口调查有记录，常在近岸咸淡水交界的中下层活动。头大而圆，和细长的鱼身形成对比",
+    "description": "棘头梅童鱼常在长江口咸淡水交界的中下层活动。圆鼓鼓的头连着细长鱼身，很容易辨认",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37878,7 +37878,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "黄浦江调查将它列为河口型鱼类，长江口水样也检出其遗传信号。体侧散布深色小斑",
+    "description": "中国花鲈能在黄浦江与长江口相连的河口水域活动。它背部和体侧散着深色小斑点",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37915,7 +37915,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "长江口九段沙有记录，是当地的河口定居鱼。常在潮沟和浅水活动，能适应咸淡水交替",
+    "description": "在长江口九段沙，鮻常沿潮沟和浅水游动。涨落潮让水时咸时淡，它也能适应",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37952,7 +37952,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "黄浦江调查和长江口鳗苗网调查都记录到它。鱼身细长似鳗，适合在泥底洞穴间活动",
+    "description": "长江口泥底的洞穴间，拉氏狼牙虾虎鱼用细长似鳗的身子穿行。黄浦江水系也有它的踪迹",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37989,7 +37989,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "春季长江口外缘的仔稚鱼调查中，它在各个采样水层都占优势，是当地近岸育幼鱼群的一员",
+    "description": "春季的长江口外缘，六丝钝尾虾虎鱼幼鱼在不同深度都很活跃，是近岸水域里常见的一员",
     "profile": "fish",
     "activity": "any",
     "months": [
