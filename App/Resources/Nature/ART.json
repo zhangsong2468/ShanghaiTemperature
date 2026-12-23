@@ -3757,15 +3757,17 @@
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
   },
   "inat.4943": {
+    "kind": "species",
     "file": "Silhouettes/inat.4943.png",
     "colorFile": "ColorPhotos/inat.4943.jpg",
-    "colorChanges": "original color retained; EXIF orientation, resizing and JPEG encoding",
-    "kind": "species",
-    "attribution": "(c) Bengt Nyman, some rights reserved (CC BY)",
-    "source": "https://www.inaturalist.org/photos/205293169",
-    "license": "cc-by",
-    "changes": "background removal, four-tone recoloring, cropping and scaling",
-    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+    "source": "https://github.com/zhangsong2468/ShanghaiTemperature/blob/main/App/Resources/Nature/ColorPhotos/inat.4943.jpg",
+    "attribution": "用户自摄",
+    "license": "unknown",
+    "licenseURL": "",
+    "licenseReview": "pending",
+    "provider": "用户提供",
+    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
+    "colorChanges": "裁剪、缩放和 JPEG 编码"
   },
   "inat.49491": {
     "file": "Silhouettes/inat.49491.png",
@@ -3779,17 +3781,17 @@
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
   },
   "inat.4954": {
+    "kind": "species",
     "file": "Silhouettes/inat.4954.png",
     "colorFile": "ColorPhotos/inat.4954.jpg",
-    "colorChanges": "方向校正、等比缩放和 JPEG 编码",
-    "kind": "species",
-    "attribution": "用户自摄",
     "source": "https://github.com/zhangsong2468/ShanghaiTemperature/blob/main/App/Resources/Nature/ColorPhotos/inat.4954.jpg",
+    "attribution": "用户自摄",
     "license": "unknown",
-    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
     "licenseURL": "",
+    "licenseReview": "pending",
     "provider": "用户提供",
-    "licenseReview": "pending"
+    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
+    "colorChanges": "裁剪、缩放和 JPEG 编码"
   },
   "inat.49666": {
     "file": "Silhouettes/inat.49666.png",
@@ -13562,18 +13564,14 @@
     "kind": "species",
     "file": "Silhouettes/inat.13851.png",
     "colorFile": "ColorPhotos/inat.13851.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:A_DSC_2984_(51096794817).jpg",
-    "attribution": "Pierre-Marie Epiney | File:A DSC 2984 (51096794817).jpg | a DSC_2984",
+    "source": "https://github.com/zhangsong2468/ShanghaiTemperature/blob/main/App/Resources/Nature/ColorPhotos/inat.13851.jpg",
+    "attribution": "用户自摄",
     "license": "unknown",
-    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
-    "licenseURLRaw": "https://creativecommons.org/licenses/by-sa/2.0",
-    "licenseName": "CC BY-SA 2.0",
+    "licenseURL": "",
     "licenseReview": "pending",
-    "provider": "Wikimedia Commons",
-    "restrictions": "",
-    "selectedModel": "u2net",
-    "changes": "background removal, four-tone recoloring, cropping and scaling",
-    "colorChanges": "original color retained; EXIF orientation, resizing and JPEG encoding"
+    "provider": "用户提供",
+    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
+    "colorChanges": "裁剪、缩放和 JPEG 编码"
   },
   "inat.13858": {
     "kind": "species",
@@ -25230,17 +25228,14 @@
     "kind": "species",
     "file": "Silhouettes/inat.3885.png",
     "colorFile": "ColorPhotos/inat.3885.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Green_Sandpiper_(9541184640).jpg",
-    "attribution": "Jacob Spinks from Northamptonshire, England | File:Green Sandpiper (9541184640).jpg | Green Sandpiper",
-    "license": "cc-by",
-    "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
-    "licenseURLRaw": "https://creativecommons.org/licenses/by/2.0",
-    "licenseName": "CC BY 2.0",
+    "source": "https://github.com/zhangsong2468/ShanghaiTemperature/blob/main/App/Resources/Nature/ColorPhotos/inat.3885.jpg",
+    "attribution": "用户自摄",
+    "license": "unknown",
+    "licenseURL": "",
     "licenseReview": "pending",
-    "provider": "Wikimedia Commons",
-    "restrictions": "",
-    "changes": "background removal, four-tone recoloring, cropping and scaling",
-    "colorChanges": "original color retained; EXIF orientation, resizing and JPEG encoding"
+    "provider": "用户提供",
+    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
+    "colorChanges": "裁剪、缩放和 JPEG 编码"
   },
   "inat.3888": {
     "kind": "species",
@@ -36499,18 +36494,14 @@
     "kind": "species",
     "file": "Silhouettes/inat.72785.png",
     "colorFile": "ColorPhotos/inat.72785.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:2022-11-19_Azure-winged_Magpie,_Zhengzhou,_Henan,_China.jpg",
-    "attribution": "zinogre | File:2022-11-19 Azure-winged Magpie, Zhengzhou, Henan, China.jpg | https://www.inaturalist.org/photos/247947217",
+    "source": "https://github.com/zhangsong2468/ShanghaiTemperature/blob/main/App/Resources/Nature/ColorPhotos/inat.72785.jpg",
+    "attribution": "用户自摄",
     "license": "unknown",
-    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-    "licenseURLRaw": "https://creativecommons.org/licenses/by-sa/4.0",
-    "licenseName": "CC BY-SA 4.0",
+    "licenseURL": "",
     "licenseReview": "pending",
-    "provider": "Wikimedia Commons",
-    "restrictions": "",
-    "selectedModel": "u2net",
-    "changes": "background removal, four-tone recoloring, cropping and scaling",
-    "colorChanges": "original color retained; EXIF orientation, resizing and JPEG encoding"
+    "provider": "用户提供",
+    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
+    "colorChanges": "裁剪、缩放和 JPEG 编码"
   },
   "inat.7279": {
     "kind": "species",
@@ -41464,18 +41455,14 @@
     "kind": "species",
     "file": "Silhouettes/inat.472778.png",
     "colorFile": "ColorPhotos/inat.472778.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Chinese_Blackbird,_Shanghai,_China_2.jpg",
-    "attribution": "hesyifei | File:Chinese Blackbird, Shanghai, China 2.jpg | https://www.inaturalist.org/photos/138901758",
-    "license": "cc-by",
-    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
-    "licenseURLRaw": "https://creativecommons.org/licenses/by/4.0",
-    "licenseName": "CC BY 4.0",
+    "source": "https://github.com/zhangsong2468/ShanghaiTemperature/blob/main/App/Resources/Nature/ColorPhotos/inat.472778.jpg",
+    "attribution": "用户自摄",
+    "license": "unknown",
+    "licenseURL": "",
     "licenseReview": "pending",
-    "provider": "Wikimedia Commons",
-    "restrictions": "",
-    "selectedModel": "u2net",
-    "changes": "background removal, four-tone recoloring, cropping and scaling",
-    "colorChanges": "original color retained; EXIF orientation, resizing and JPEG encoding"
+    "provider": "用户提供",
+    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
+    "colorChanges": "裁剪、AI 修补重复鸟头和前景芦苇、缩放和 JPEG 编码"
   },
   "inat.1720339": {
     "kind": "species",
@@ -41572,18 +41559,14 @@
     "kind": "species",
     "file": "Silhouettes/inat.324718.png",
     "colorFile": "ColorPhotos/inat.324718.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Larus_vegae,_Tokyo_(6906161013).jpg",
-    "attribution": "Takashi Hososhima from Tokyo, Japan | File:Larus vegae, Tokyo (6906161013).jpg | Practicing panning",
+    "source": "https://github.com/zhangsong2468/ShanghaiTemperature/blob/main/App/Resources/Nature/ColorPhotos/inat.324718.jpg",
+    "attribution": "用户自摄",
     "license": "unknown",
-    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
-    "licenseURLRaw": "https://creativecommons.org/licenses/by-sa/2.0",
-    "licenseName": "CC BY-SA 2.0",
+    "licenseURL": "",
     "licenseReview": "pending",
-    "provider": "Wikimedia Commons",
-    "restrictions": "",
-    "selectedModel": "u2net",
-    "changes": "background removal, four-tone recoloring, cropping and scaling",
-    "colorChanges": "original color retained; EXIF orientation, resizing and JPEG encoding"
+    "provider": "用户提供",
+    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
+    "colorChanges": "裁剪、缩放和 JPEG 编码"
   },
   "inat.128426": {
     "kind": "species",
@@ -41702,5 +41685,18 @@
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "changes": "background removal, four-tone recoloring, cropping and scaling",
     "colorChanges": "original color retained; EXIF orientation, resizing and JPEG encoding"
+  },
+  "inat.204491": {
+    "kind": "species",
+    "file": "Silhouettes/inat.204491.png",
+    "colorFile": "ColorPhotos/inat.204491.jpg",
+    "source": "https://github.com/zhangsong2468/ShanghaiTemperature/blob/main/App/Resources/Nature/ColorPhotos/inat.204491.jpg",
+    "attribution": "用户自摄",
+    "license": "unknown",
+    "licenseURL": "",
+    "licenseReview": "pending",
+    "provider": "用户提供",
+    "changes": "背景移除、主体裁剪、四阶灰度转换和缩放",
+    "colorChanges": "裁剪、缩放和 JPEG 编码"
   }
 }
