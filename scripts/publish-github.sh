@@ -33,7 +33,7 @@ else
 fi
 [[ "$owner" =~ ^[A-Za-z0-9-]+$ ]]
 REPO="$owner/ShanghaiTemperature"
-VERSION=1.6.0
+VERSION=1.6.1
 cd "$ROOT"
 python3 scripts/validate_project.py
 if [[ ! -d .git ]]; then git init -b main; fi
@@ -56,7 +56,7 @@ gh auth setup-git --hostname github.com
 git add -- .github .gitignore App Shared Widgets Tests scripts Package.swift README.md ShanghaiTemperature.xcodeproj
 if ! git diff --cached --quiet; then
   git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
-    commit -m '新增十五分钟阳光强度三十级显示'
+    commit -m '更新自然图鉴灰图并发布 1.6.1'
 fi
 if [[ "$RELEASE" == true ]]; then
   tag="v$VERSION"
