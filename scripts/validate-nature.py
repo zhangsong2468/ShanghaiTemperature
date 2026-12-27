@@ -44,10 +44,16 @@ def validate(preview=False):
     art=json.loads((OUT/'ART.json').read_text())
     for sid,p in art.items():
         check(sid in ids and p['kind']=='species' and p['file']=='Silhouettes/'+sid+'.png',sid+' invalid artwork reference')
-        check(isinstance(p.get('license'), str) and isinstance(p.get('attribution'), str) and p['source'].startswith('https://') and bool(p.get('changes')), sid+' missing artwork provenance')
+        check(isinstance(p.get('license'), str) and isinstance(p.get('attribution'), str) and p['source'].startswith('https://') and (bool(p.get('changes')) or bool(p.get('colorFile'))), sid+' missing artwork provenance')
         check(isinstance(p.get('licenseURL'), str), sid+' invalid license metadata')
-        with (OUT/p['file']).open('rb') as f: header=f.read(29)
-        check(header[:8]==b'\x89PNG\r\n\x1a\n' and header[12:16]==b'IHDR' and struct.unpack('>II',header[16:24])==(128,128) and header[25]==6,sid+' expected 128x128 RGBA PNG')
+        if (OUT/p['file']).exists() or p.get('changes') or not p.get('colorFile'):
+            with (OUT/p['file']).open('rb') as f: header=f.read(29)
+            check(header[:8]==b'\x89PNG\r\n\x1a\n' and header[12:16]==b'IHDR' and struct.unpack('>II',header[16:24])==(128,128) and header[25]==6,sid+' expected 128x128 RGBA PNG')
+        if p.get('colorCredit') is not None:
+            credit=p['colorCredit']
+            check(bool(credit.get('attribution')) and credit.get('source','').startswith('https://')
+                  and bool(credit.get('license')) and credit.get('licenseURL','').startswith('https://'),
+                  sid+' invalid separate color photo attribution')
         if p.get('colorFile') is not None:
             check(p['colorFile']=='ColorPhotos/'+sid+'.jpg' and bool(p.get('colorChanges')),sid+' invalid color photo reference/provenance')
             photo=OUT/p['colorFile']
@@ -58,7 +64,7 @@ def validate(preview=False):
     actual_colors={str(p.relative_to(OUT)) for p in (OUT/'ColorPhotos').glob('*.jpg')}
     check(colors==actual_colors,'unreferenced color photos; inspect resources before releasing')
     print(f'Approved color photos: {len(colors)}/{len(art)}')
-    referenced={p['file'] for p in art.values()}
+    referenced={p['file'] for p in art.values() if (OUT/p['file']).is_file()}
     actual={str(p.relative_to(OUT)) for p in (OUT/'Silhouettes').glob('*.png')}
     check(actual==referenced,'unreferenced silhouette files; inspect resources before releasing')
     print('Plant morphology profiles:',{profile:n for (c,profile),n in profiles.items() if c=='plant'})

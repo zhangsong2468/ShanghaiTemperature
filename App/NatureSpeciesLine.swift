@@ -50,6 +50,13 @@ private struct NatureSpecies: Decodable, Identifiable {
     }
 }
 
+private struct NaturePhotoCredit: Decodable {
+    let attribution: String
+    let source: String
+    let license: String
+    let licenseURL: String
+}
+
 private struct NatureArt: Decodable {
     let file: String
     let colorFile: String?
@@ -60,6 +67,7 @@ private struct NatureArt: Decodable {
     let licenseURL: String?
     let changes: String?
     let colorChanges: String?
+    let colorCredit: NaturePhotoCredit?
 }
 
 private final class NatureCatalog {
@@ -697,7 +705,7 @@ struct NatureSpeciesLine: View {
             if let species = rotation.current, let url = URL(string: species.source), url.scheme == "https" {
                 Button("查看物种资料来源") { NSWorkspace.shared.open(url) }
             }
-            if let species = rotation.current, let art = NatureCatalog.shared.art[species.id], let url = URL(string: art.source) {
+            if let species = rotation.current, let art = NatureCatalog.shared.art[species.id], let url = URL(string: art.colorCredit?.source ?? art.source), url.scheme == "https" {
                 Button("查看图片原始来源与授权") { NSWorkspace.shared.open(url) }
             }
             Button("图片署名与授权清单") { showCredits = true }
@@ -744,7 +752,7 @@ private struct NatureCreditsView: View {
                 Spacer()
                 Button("关闭") { dismiss() }.keyboardShortcut(.cancelAction)
             }
-            Text("共 \(catalog.art.count) 种专属图片。灰色轮廓及彩色缩略图沿用原图授权。")
+            Text("共 \(catalog.art.count) 种专属图片。彩照与轮廓的来源和授权见各条记录。")
                 .font(.caption).foregroundStyle(.secondary)
             Divider()
             ScrollView {
@@ -756,13 +764,24 @@ private struct NatureCreditsView: View {
                                 Text(entry.attribution).textSelection(.enabled)
                                 HStack(spacing: 12) {
                                     if let url = URL(string: entry.source), url.scheme == "https" {
-                                        Link("原始图片", destination: url)
+                                        Link(entry.colorCredit == nil ? "原始图片" : "灰色轮廓原图", destination: url)
                                     }
                                     if let address = entry.licenseURL, let url = URL(string: address), url.scheme == "https" {
                                         Link(entry.license.uppercased(), destination: url)
                                     }
                                 }
                                 if let changes = entry.changes { Text(changes).foregroundStyle(.secondary) }
+                                if let credit = entry.colorCredit {
+                                    Text(credit.attribution).textSelection(.enabled)
+                                    HStack(spacing: 12) {
+                                        if let url = URL(string: credit.source), url.scheme == "https" {
+                                            Link("彩照原图", destination: url)
+                                        }
+                                        if let url = URL(string: credit.licenseURL), url.scheme == "https" {
+                                            Link(credit.license.uppercased(), destination: url)
+                                        }
+                                    }
+                                }
                                 if let changes = entry.colorChanges { Text(changes).foregroundStyle(.secondary) }
                             }
                             .font(.caption)
