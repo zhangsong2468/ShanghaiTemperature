@@ -68,8 +68,7 @@ struct ContentView: View {
             }
         }
         .frame(width: 276)
-        .background(Color(
-            .sRGB, red: 0.93, green: 0.94, blue: 0.95, opacity: 1))
+        .background(NaturePanelAppearance.background)
         .environment(\.colorScheme, .light)
         .background(AircraftMapWindowReader(reference: mapWindow))
         .task {
@@ -971,22 +970,37 @@ private struct AircraftPlaybackControls: View {
                     .foregroundStyle(.black.opacity(0.50))
                     .frame(maxWidth: .infinity, alignment: .center)
 
-                Button {
+                CompactExpandButton(expanded: expanded) {
                     expanded.toggle()
-                } label: {
-                    Text(expanded ? "⚙ 收起" : "⚙ 展开")
-                        .font(.system(size: 9))
-                        .foregroundStyle(.black.opacity(0.60))
-                        .padding(.vertical, 6)
-                        .padding(.horizontal, 6)
-                        .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
-                .fixedSize()
             }
             .frame(height: 25)
             .padding(.horizontal, 18)
         }
+    }
+}
+
+// Reused by the Nature photo panel; the icon-only variant never adds row width.
+struct CompactExpandButton: View {
+    let expanded: Bool
+    var iconOnly = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(iconOnly ? "⚙" : (expanded ? "⚙ 收起" : "⚙ 展开"))
+                .font(.system(size: 9))
+                .foregroundStyle(.black.opacity(expanded && iconOnly ? 0.85 : 0.60))
+                .padding(.vertical, 6)
+                .padding(.horizontal, iconOnly ? 0 : 6)
+                .frame(width: iconOnly ? 18 : nil)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .fixedSize()
+        .accessibilityLabel(iconOnly
+            ? (expanded ? "收起鸟类照片" : "展开鸟类照片")
+            : (expanded ? "收起" : "展开"))
     }
 }
 

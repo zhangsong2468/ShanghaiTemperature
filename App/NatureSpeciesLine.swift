@@ -23,6 +23,16 @@ private struct NatureSpecies: Decodable, Identifiable {
 
     var title: String { "\(zh) (\(en))" }
 
+    var editorialDescription: String? {
+        let text = description.trimmingCharacters(in: .whitespacesAndNewlines)
+        let prefixes = ["鸟类", "辐鳍鱼类", "鱼类", "植物"]
+        let separators = ["；", ";", "：", ":"]
+        let isCollectionNote = prefixes.contains { prefix in
+            separators.contains { separator in text.hasPrefix(prefix + separator) }
+        } && !region.isEmpty && text.contains(region)
+        return text.isEmpty || isCollectionNote ? nil : text
+    }
+
     func weight(at date: Date) -> Double {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = TimeZone(identifier: "Asia/Shanghai")!
@@ -654,10 +664,12 @@ final class NatureRotation: ObservableObject {
     }
 }
 
+@MainActor
 struct NatureSpeciesLine: View {
     @ObservedObject var rotation: NatureRotation
     @AppStorage("nature.showColorPhotos") private var showColorPhotos = false
     @State private var showCredits = false
+    @StateObject private var photoPanel = NaturePhotoPanelController()
     let date: Date
 
     init(rotation: NatureRotation, date: Date) {
@@ -721,20 +733,394 @@ struct NatureSpeciesLine: View {
         .task(id: Int64(floor(date.timeIntervalSince1970 / 60))) {
             await rotation.advance(at: Date())
         }
+        // ContentView.configuration has an 18 pt horizontal inset.
+        // Widen only the overlay's region into that inset, then cancel
+        // the padding so the existing Nature content keeps its exact width.
+        .padding(.horizontal, 18)
+        .overlay(alignment: .trailing) {
+            CompactExpandButton(expanded: photoPanel.isExpanded, iconOnly: true) {
+                photoPanel.toggle()
+            }
+            .background(NaturePhotoPanelAnchor(controller: photoPanel))
+        }
+        .padding(.horizontal, -18)
+        .onDisappear { photoPanel.close() }
     }
 
     private var tooltip: String {
         guard let s = rotation.current else { return "本地自然物种词典" }
-        // Imported records without editorial notes contain only category and region.
-        // Do not surface that collection metadata as a species description.
-        let description = s.description.trimmingCharacters(in: .whitespacesAndNewlines)
-        let prefixes = ["鸟类", "辐鳍鱼类", "鱼类", "植物"]
-        let separators = ["；", ";", "：", ":"]
-        let isCollectionNote = prefixes.contains { prefix in
-            separators.contains { separator in description.hasPrefix(prefix + separator) }
-        } && !s.region.isEmpty && description.contains(s.region)
-        if description.isEmpty || isCollectionNote { return s.title }
+        guard let description = s.editorialDescription else { return s.title }
         return s.title + "\n" + description
+    }
+}
+
+
+// MARK: - Independent bird photo panel
+
+enum NaturePanelAppearance {
+    static let background = Color(.sRGB, red: 0.93, green: 0.94, blue: 0.95, opacity: 1)
+    static let windowBackground = NSColor(srgbRed: 0.93, green: 0.94, blue: 0.95, alpha: 1)
+}
+
+private struct NatureGallerySpecies: Decodable {
+    let id: String
+    let name: String
+    let alternateName: String?
+    let alternateNames: [String]?
+    let catalogNote: String?
+    let allowCatalogPreview: Bool?
+    let groupEnglish: String?
+    let groupDescription: String?
+
+    func tooltip(for species: NatureSpecies?) -> String? {
+        let chinese: String
+        let english: String
+        let description: String
+        if let species {
+            chinese = catalogNote == nil ? species.zh : name
+            english = species.en + (catalogNote == nil ? "" : "（物种级）")
+            description = species.editorialDescription ?? "物种描述暂未收录"
+        } else {
+            // Gallery-only observation groups do not masquerade as species.
+            guard id.hasPrefix("gallery."), let groupEnglish, !groupEnglish.isEmpty,
+                  let groupDescription, !groupDescription.isEmpty else { return nil }
+            chinese = name
+            english = groupEnglish
+            description = groupDescription
+        }
+        let aliases = alternateNames ?? alternateName.map { [$0] } ?? []
+        let aliasText = aliases.isEmpty ? "未收录" : aliases.joined(separator: "、")
+        var lines = [
+            "中文名：\(chinese)",
+            "英文名：\(english)",
+            "俗称／别名：\(aliasText)"
+        ]
+        lines.append(description)
+        if let catalogNote { lines.append(catalogNote) }
+        return lines.joined(separator: "\n")
+    }
+}
+
+private struct NatureGalleryPhoto {
+    let color: URL
+    let gray: URL? // nil only for the built-in preview photos
+}
+
+private struct NatureGalleryGroup {
+    let id: String
+    let tooltip: String
+    var photos: [NatureGalleryPhoto]
+}
+
+private enum NatureGalleryCatalog {
+    static func groups() -> [NatureGalleryGroup] {
+        let catalog = NatureCatalog.shared
+        guard let root = catalog.root else { return [] }
+        let gallery = root.appendingPathComponent("PhotoGallery", isDirectory: true)
+        guard let data = try? Data(contentsOf: gallery.appendingPathComponent("species.json")),
+              let entries = try? JSONDecoder().decode([NatureGallerySpecies].self, from: data)
+        else { return [] }
+
+        let species = Dictionary((catalog.groups["bird"] ?? []).map { ($0.id, $0) },
+                                 uniquingKeysWith: { first, _ in first })
+        let files = FileManager.default
+        var imported: [NatureGalleryGroup] = []
+        var preview: [NatureGalleryGroup] = []
+        for entry in entries {
+            let bird = species[entry.id]
+            guard let tooltip = entry.tooltip(for: bird) else { continue }
+            let directory = gallery.appendingPathComponent("Images/\(entry.id)", isDirectory: true)
+            let contents = (try? files.contentsOfDirectory(at: directory,
+                includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])) ?? []
+            // Enumerate all numbered pairs: no arbitrary 10-photo limit.
+            let suffix = "-color.png"
+            let photos = contents.compactMap { color -> (Int, NatureGalleryPhoto)? in
+                let filename = color.lastPathComponent
+                guard filename.hasSuffix(suffix) else { return nil }
+                let stem = String(filename.dropLast(suffix.count))
+                guard let index = Int(stem), index > 0 else { return nil }
+                let gray = directory.appendingPathComponent(stem + "-gray.png")
+                guard files.fileExists(atPath: gray.path) else { return nil }
+                return (index, NatureGalleryPhoto(color: color, gray: gray))
+            }.sorted { $0.0 < $1.0 }.map { $0.1 }
+            if !photos.isEmpty {
+                imported.append(NatureGalleryGroup(id: entry.id, tooltip: tooltip, photos: photos))
+            }
+            // A first-run preview needs no new photos. Do not use a generic
+            // White Wagtail image as a confirmed black-backed subspecies photo.
+            if bird != nil, entry.allowCatalogPreview != false,
+               let art = catalog.art[entry.id], art.kind == "species",
+               let path = art.colorFile, path == "ColorPhotos/\(entry.id).jpg" {
+                let url = root.appendingPathComponent(path)
+                if files.fileExists(atPath: url.path) {
+                    preview.append(NatureGalleryGroup(id: entry.id, tooltip: tooltip,
+                        photos: [NatureGalleryPhoto(color: url, gray: nil)]))
+                }
+            }
+        }
+        // Never mix fallback pictures into an imported collection.
+        return imported.isEmpty ? preview : imported
+    }
+}
+
+@MainActor
+private final class NatureGalleryPlayback: ObservableObject {
+    @Published private(set) var color: NSImage?
+    @Published private(set) var gray: NSImage?
+    @Published private(set) var tooltip = "暂无可用鸟类照片"
+    @Published var showsGray = false
+
+    private var groups: [NatureGalleryGroup] = []
+    private var groupIndex = 0
+    private var photoIndex = 0
+    private var task: Task<Void, Never>?
+
+    func start() {
+        stop()
+        groups = NatureGalleryCatalog.groups()
+        reshuffle(after: nil)
+        showsGray = false
+        advance()
+        guard color != nil else { return }
+        task = Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(60)) }
+                catch { return }
+                guard !Task.isCancelled, let self else { return }
+                self.advance()
+            }
+        }
+    }
+
+    func stop() {
+        task?.cancel()
+        task = nil
+        groups = []
+        color = nil
+        gray = nil
+        tooltip = "暂无可用鸟类照片"
+        showsGray = false
+    }
+
+    private func reshuffle(after lastID: String?) {
+        groups.shuffle()
+        if groups.count > 1, groups.first?.id == lastID {
+            groups.swapAt(0, Int.random(in: 1..<groups.count))
+        }
+        for index in groups.indices { groups[index].photos.shuffle() }
+        groupIndex = 0
+        photoIndex = 0
+    }
+
+    private func advanceCursor() {
+        photoIndex += 1
+        if photoIndex == groups[groupIndex].photos.count {
+            photoIndex = 0
+            groupIndex += 1
+            if groupIndex == groups.count { reshuffle(after: groups.last?.id) }
+        }
+    }
+
+    private func advance() {
+        // A corrupt image must not stop the rotation or spin forever.
+        let count = groups.reduce(0) { $0 + $1.photos.count }
+        for _ in 0..<count {
+            let group = groups[groupIndex]
+            let photo = group.photos[photoIndex]
+            advanceCursor()
+            guard let image = NSImage(contentsOf: photo.color), image.isValid else { continue }
+            let grayImage = photo.gray.flatMap { NSImage(contentsOf: $0) }
+            if photo.gray != nil, grayImage?.isValid != true { continue }
+            color = image
+            gray = grayImage
+            tooltip = group.tooltip
+            return
+        }
+        color = nil
+        gray = nil
+        tooltip = "暂无可用鸟类照片"
+    }
+}
+
+@MainActor
+private struct NaturePhotoPanelImage: View {
+    @ObservedObject var playback: NatureGalleryPlayback
+
+    var body: some View {
+        Button {
+            playback.showsGray.toggle()
+        } label: {
+            Group {
+                if let color = playback.color {
+                    Image(nsImage: playback.showsGray ? (playback.gray ?? color) : color)
+                        .renderingMode(.original)
+                        .resizable()
+                        .scaledToFit()
+                        // The preview has no prepared grayscale file; its whole
+                        // image is desaturated instead of using a silhouette.
+                        .saturation(playback.showsGray ? 0 : 1)
+                        .opacity(playback.showsGray ? 0.85 : 1)
+                } else {
+                    Image(systemName: "photo")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(width: 70, height: 70)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(playback.color == nil)
+        .help(playback.tooltip)
+        .accessibilityLabel(playback.tooltip)
+        .accessibilityHint(playback.showsGray ? "切换为彩色" : "切换为灰色")
+        .background(NaturePanelAppearance.background)
+        .environment(\.colorScheme, .light)
+    }
+}
+
+// The attached non-activating panel can accept a click without stealing
+// keyboard focus from the main window.
+private final class NaturePhotoHostingView: NSHostingView<NaturePhotoPanelImage> {
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+}
+
+@MainActor
+private final class NaturePhotoPanelController: ObservableObject {
+    @Published private(set) var isExpanded = false
+
+    private let playback = NatureGalleryPlayback()
+    private weak var anchor: NSView?
+    private weak var parent: NSWindow?
+    private var panel: NSPanel?
+    private var subscriptions = Set<AnyCancellable>()
+
+    func attach(_ view: NSView) {
+        anchor = view
+        if isExpanded, view.window !== parent { close() }
+        if isExpanded { reposition() }
+    }
+
+    func detach(_ view: NSView) {
+        if anchor === view {
+            anchor = nil
+            close()
+        }
+    }
+
+    func toggle() {
+        if isExpanded { close(); return }
+        guard let window = anchor?.window else { return }
+        let next = NSPanel(
+            contentRect: NSRect(x: 0, y: 0, width: 70, height: 70),
+            styleMask: [.borderless, .nonactivatingPanel],
+            backing: .buffered, defer: false
+        )
+        next.isReleasedWhenClosed = false
+        next.isFloatingPanel = false
+        next.hidesOnDeactivate = false
+        next.acceptsMouseMovedEvents = true
+        next.backgroundColor = NaturePanelAppearance.windowBackground
+        next.contentView = NaturePhotoHostingView(rootView: NaturePhotoPanelImage(playback: playback))
+        next.setContentSize(NSSize(width: 70, height: 70))
+
+        parent = window
+        panel = next
+        isExpanded = true
+        playback.start()
+        observe(window)
+        reposition()
+        window.addChildWindow(next, ordered: .above)
+        next.orderFront(nil)
+    }
+
+    private func observe(_ window: NSWindow) {
+        let center = NotificationCenter.default
+        for name in [NSWindow.didMoveNotification, NSWindow.didResizeNotification,
+                     NSWindow.didChangeScreenNotification, NSWindow.didChangeBackingPropertiesNotification] {
+            center.publisher(for: name, object: window)
+                .sink { [weak self] _ in
+                    Task { @MainActor [weak self] in self?.reposition() }
+                }
+                .store(in: &subscriptions)
+        }
+        for name in [NSWindow.willCloseNotification, NSWindow.willMiniaturizeNotification] {
+            center.publisher(for: name, object: window)
+                .sink { [weak self] _ in
+                    Task { @MainActor [weak self] in self?.close() }
+                }
+                .store(in: &subscriptions)
+        }
+        center.publisher(for: NSApplication.didHideNotification)
+            .sink { [weak self] _ in
+                Task { @MainActor [weak self] in self?.close() }
+            }
+            .store(in: &subscriptions)
+    }
+
+    func reposition() {
+        guard let panel, let parent, let anchor, anchor.window === parent else { return }
+        let screen = parent.convertToScreen(anchor.convert(anchor.bounds, to: nil))
+        let origin = NSPoint(x: parent.frame.maxX + 2, y: screen.midY - 35)
+        if panel.frame.origin != origin { panel.setFrameOrigin(origin) }
+    }
+
+    func close() {
+        guard isExpanded || panel != nil else { return }
+        subscriptions.removeAll()
+        playback.stop()
+        if let panel {
+            parent?.removeChildWindow(panel)
+            panel.orderOut(nil)
+            panel.close()
+        }
+        panel = nil
+        parent = nil
+        isExpanded = false
+    }
+}
+
+@MainActor
+private struct NaturePhotoPanelAnchor: NSViewRepresentable {
+    let controller: NaturePhotoPanelController
+
+    final class Probe: NSView {
+        weak var controller: NaturePhotoPanelController?
+
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            scheduleUpdate()
+        }
+
+        override func layout() {
+            super.layout()
+            scheduleUpdate()
+        }
+
+        func scheduleUpdate() {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                if self.window == nil { self.controller?.detach(self) }
+                else { self.controller?.attach(self) }
+            }
+        }
+    }
+
+    func makeNSView(context: Context) -> Probe {
+        let view = Probe()
+        view.controller = controller
+        return view
+    }
+
+    func updateNSView(_ view: Probe, context: Context) {
+        view.controller = controller
+        view.scheduleUpdate()
+    }
+
+    static func dismantleNSView(_ view: Probe, coordinator: ()) {
+        view.controller?.detach(view)
+        view.controller = nil
     }
 }
 
