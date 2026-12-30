@@ -3,6 +3,7 @@ import CryptoKit
 import SwiftUI
 import AppKit
 import Combine
+import CoreImage
 
 private struct NatureSpecies: Decodable, Identifiable {
     let id: String
@@ -868,7 +869,18 @@ private final class NatureGalleryPlayback: ObservableObject {
     @Published private(set) var color: NSImage?
     @Published private(set) var gray: NSImage?
     @Published private(set) var tooltip = "暂无可用鸟类照片"
-    @Published var showsGray = false
+    @Published var showsGray = false {
+        didSet {
+            if oldValue != showsGray { notifyAppearanceChanged() }
+        }
+    }
+    private(set) var appearanceRevision: UInt64 = 0
+    var onAppearanceChanged: (() -> Void)?
+
+    private func notifyAppearanceChanged() {
+        appearanceRevision &+= 1
+        onAppearanceChanged?()
+    }
 
     private var groups: [NatureGalleryGroup] = []
     private var groupIndex = 0
@@ -900,6 +912,7 @@ private final class NatureGalleryPlayback: ObservableObject {
         gray = nil
         tooltip = "暂无可用鸟类照片"
         showsGray = false
+        notifyAppearanceChanged()
     }
 
     private func reshuffle(after lastID: String?) {
@@ -934,17 +947,19 @@ private final class NatureGalleryPlayback: ObservableObject {
             color = image
             gray = grayImage
             tooltip = group.tooltip
+            // Publish the completed color/gray pair, never a half-updated image.
+            notifyAppearanceChanged()
             return
         }
         color = nil
         gray = nil
         tooltip = "暂无可用鸟类照片"
+        notifyAppearanceChanged()
     }
 }
 
-// Both the gallery and the magnifier use exactly the same aspect-fit,
-// background and grayscale appearance. The magnifier samples the display
-// coordinate system (70 points), not the original file's pixel coordinates.
+// The photo and native magnifier share the aspect-fit coordinate system
+// (70 points), background and grayscale appearance.
 @MainActor
 private struct NaturePhotoArtwork: View {
     @ObservedObject var playback: NatureGalleryPlayback
@@ -1023,38 +1038,81 @@ private enum NaturePhotoMagnifierGeometry {
     }
 }
 
+// Draw the current source directly into a transparent AppKit view. Do not
+// keep a separate SwiftUI image cache in the floating magnifier window.
 @MainActor
-private struct NaturePhotoMagnifierImage: View {
-    @ObservedObject var playback: NatureGalleryPlayback
-    let sample: CGPoint
+private final class NaturePhotoMagnifierView: NSView {
+    private var source: NSImage?
+    private var displayed: NSImage?
+    private var needsDesaturation = false
+    private var showsGray = false
+    private var sample = CGPoint.zero
+    private var ciContext: CIContext?
 
-    var body: some View {
-        ZStack {
-            NaturePanelAppearance.background
-            NaturePhotoArtwork(playback: playback,
-                               side: NaturePhotoMagnifierGeometry.photoSide
-                                   * NaturePhotoMagnifierGeometry.scale)
-                .position(NaturePhotoMagnifierGeometry.artworkCenter(sample: sample))
+    override var isFlipped: Bool { true }
+    override var isOpaque: Bool { false }
+
+    func update(playback: NatureGalleryPlayback, sample: CGPoint) {
+        let next = playback.showsGray ? (playback.gray ?? playback.color) : playback.color
+        let desaturate = playback.showsGray && playback.gray == nil
+        if source !== next || needsDesaturation != desaturate {
+            source = next
+            needsDesaturation = desaturate
+            displayed = next
+            // Imported photos already have grayscale copies. Only the
+            // built-in preview needs a one-time grayscale conversion.
+            if desaturate, let next,
+               let cgImage = next.cgImage(forProposedRect: nil, context: nil, hints: nil) {
+                let context = ciContext ?? CIContext()
+                ciContext = context
+                let gray = CIImage(cgImage: cgImage).applyingFilter(
+                    "CIColorControls", parameters: [kCIInputSaturationKey: 0])
+                if let result = context.createCGImage(gray, from: gray.extent) {
+                    displayed = NSImage(cgImage: result, size: next.size)
+                }
+            }
         }
-        .frame(width: NaturePhotoMagnifierGeometry.diameter,
-               height: NaturePhotoMagnifierGeometry.diameter)
-        .clipShape(Circle())
-        .environment(\.colorScheme, .light)
-        .accessibilityHidden(true)
+        showsGray = playback.showsGray
+        self.sample = sample
+        needsDisplay = true
+        displayIfNeeded()
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        NSGraphicsContext.current?.cgContext.clear(bounds)
+        NSBezierPath(ovalIn: bounds).addClip()
+        NaturePanelAppearance.windowBackground.setFill()
+        NSRectFill(bounds)
+
+        guard let image = displayed, image.size.width > 0, image.size.height > 0 else { return }
+        let side = NaturePhotoMagnifierGeometry.photoSide
+        let fit = min(side / image.size.width, side / image.size.height)
+        let scale = fit * NaturePhotoMagnifierGeometry.scale
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        let center = NaturePhotoMagnifierGeometry.artworkCenter(sample: sample)
+        let rect = CGRect(x: center.x - size.width / 2, y: center.y - size.height / 2,
+                          width: size.width, height: size.height)
+        NSGraphicsContext.current?.imageInterpolation = .high
+        image.draw(in: rect, from: .zero, operation: .sourceOver,
+                   fraction: showsGray ? 0.85 : 1, respectFlipped: true, hints: nil)
     }
 }
 
-// A non-interactive child window allows the 42pt circle to extend outside
-// the 70pt photo. Mouse motion repositions the existing window; only a
-// settled pointer changes the sample, avoiding image work on every event.
+// Mouse movement changes only the window position immediately. A settled
+// pointer changes the sample after 500ms, while a new photo (or gray-mode
+// toggle) bypasses that delay and replaces the native view's image at once.
 @MainActor
 private final class NaturePhotoMagnifier {
     private weak var parent: NSWindow?
     private var panel: NSPanel?
-    private var hosting: NSHostingView<NaturePhotoMagnifierImage>?
+    private var rendering: NaturePhotoMagnifierView?
     private var pending: Task<Void, Never>?
     private var hoverPoint: CGPoint?
     private var sampledPoint: CGPoint?
+    private var displayedRevision: UInt64?
 
     func move(to point: CGPoint, in owner: NSWindow, playback: NatureGalleryPlayback) {
         if parent !== owner { hide() }
@@ -1067,8 +1125,7 @@ private final class NaturePhotoMagnifier {
             if panel.frame.origin != origin { panel.setFrameOrigin(origin) }
         } else {
             let side = NaturePhotoMagnifierGeometry.diameter
-            let view = NSHostingView(rootView: NaturePhotoMagnifierImage(playback: playback,
-                                                                        sample: point))
+            let view = NaturePhotoMagnifierView(frame: NSRect(x: 0, y: 0, width: side, height: side))
             let next = NSPanel(contentRect: NSRect(origin: origin,
                                                  size: NSSize(width: side, height: side)),
                                styleMask: [.borderless, .nonactivatingPanel],
@@ -1086,14 +1143,21 @@ private final class NaturePhotoMagnifier {
             next.setFrameOrigin(origin)
             parent = owner
             panel = next
-            hosting = view
+            rendering = view
             hoverPoint = point
-            sampledPoint = point
+            refresh(playback: playback)
             owner.addChildWindow(next, ordered: .above)
             next.orderFront(nil)
             return
         }
 
+        // Explicitly compare the actual current photo generation even if
+        // mouse coordinates did not change or a notification was missed.
+        if displayedRevision != playback.appearanceRevision {
+            hoverPoint = point
+            refresh(playback: playback)
+            return
+        }
         guard hoverPoint != point else { return }
         hoverPoint = point
         pending?.cancel()
@@ -1103,11 +1167,20 @@ private final class NaturePhotoMagnifier {
             do { try await Task.sleep(for: .milliseconds(500)) }
             catch { return }
             guard !Task.isCancelled, let self, let playback,
-                  self.hoverPoint == point, let hosting = self.hosting else { return }
-            hosting.rootView = NaturePhotoMagnifierImage(playback: playback, sample: point)
-            self.sampledPoint = point
-            self.pending = nil
+                  self.hoverPoint == point else { return }
+            // Read the live playback state, never a captured old image.
+            self.refresh(playback: playback)
         }
+    }
+
+    func refresh(playback: NatureGalleryPlayback) {
+        guard let rendering, let point = hoverPoint else { return }
+        pending?.cancel()
+        pending = nil
+        guard playback.color != nil else { hide(); return }
+        rendering.update(playback: playback, sample: point)
+        sampledPoint = point
+        displayedRevision = playback.appearanceRevision
     }
 
     func hide() {
@@ -1115,12 +1188,13 @@ private final class NaturePhotoMagnifier {
         pending = nil
         hoverPoint = nil
         sampledPoint = nil
+        displayedRevision = nil
         if let panel {
             parent?.removeChildWindow(panel)
             panel.orderOut(nil)
             panel.close()
         }
-        hosting = nil
+        rendering = nil
         panel = nil
         parent = nil
     }
@@ -1177,6 +1251,10 @@ private final class NaturePhotoPanelController: ObservableObject {
         parent = window
         panel = next
         isExpanded = true
+        playback.onAppearanceChanged = { [weak self] in
+            guard let self else { return }
+            self.magnifier.refresh(playback: self.playback)
+        }
         playback.start()
         observe(window)
         reposition()
@@ -1235,6 +1313,7 @@ private final class NaturePhotoPanelController: ObservableObject {
         guard isExpanded || panel != nil else { return }
         subscriptions.removeAll()
         magnifier.hide()
+        playback.onAppearanceChanged = nil
         playback.stop()
         if let panel {
             parent?.removeChildWindow(panel)
