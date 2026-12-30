@@ -793,7 +793,7 @@ private struct NatureGallerySpecies: Decodable {
         var lines = [
             "中文名：\(chinese)",
             "英文名：\(english)",
-            "俗称／别名：\(aliasText)"
+            "俗称：\(aliasText)"
         ]
         lines.append(description)
         if let catalogNote { lines.append(catalogNote) }
@@ -942,31 +942,44 @@ private final class NatureGalleryPlayback: ObservableObject {
     }
 }
 
+// Both the gallery and the magnifier use exactly the same aspect-fit,
+// background and grayscale appearance. The magnifier samples the display
+// coordinate system (70 points), not the original file's pixel coordinates.
+@MainActor
+private struct NaturePhotoArtwork: View {
+    @ObservedObject var playback: NatureGalleryPlayback
+    let side: CGFloat
+
+    var body: some View {
+        Group {
+            if let color = playback.color {
+                Image(nsImage: playback.showsGray ? (playback.gray ?? color) : color)
+                    .renderingMode(.original)
+                    .resizable()
+                    .scaledToFit()
+                    // Preview photographs may not have a prepared grayscale file.
+                    .saturation(playback.showsGray ? 0 : 1)
+                    .opacity(playback.showsGray ? 0.85 : 1)
+            } else {
+                Image(systemName: "photo")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(width: side, height: side)
+    }
+}
+
 @MainActor
 private struct NaturePhotoPanelImage: View {
     @ObservedObject var playback: NatureGalleryPlayback
+    let onHover: (HoverPhase) -> Void
 
     var body: some View {
         Button {
             playback.showsGray.toggle()
         } label: {
-            Group {
-                if let color = playback.color {
-                    Image(nsImage: playback.showsGray ? (playback.gray ?? color) : color)
-                        .renderingMode(.original)
-                        .resizable()
-                        .scaledToFit()
-                        // The preview has no prepared grayscale file; its whole
-                        // image is desaturated instead of using a silhouette.
-                        .saturation(playback.showsGray ? 0 : 1)
-                        .opacity(playback.showsGray ? 0.85 : 1)
-                } else {
-                    Image(systemName: "photo")
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .frame(width: 70, height: 70)
-            .contentShape(Rectangle())
+            NaturePhotoArtwork(playback: playback, side: 70)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(playback.color == nil)
@@ -975,6 +988,141 @@ private struct NaturePhotoPanelImage: View {
         .accessibilityHint(playback.showsGray ? "切换为彩色" : "切换为灰色")
         .background(NaturePanelAppearance.background)
         .environment(\.colorScheme, .light)
+        .onContinuousHover(coordinateSpace: .local, perform: onHover)
+    }
+}
+
+private enum NaturePhotoMagnifierGeometry {
+    static let photoSide: CGFloat = 70
+    static let sampleDiameter: CGFloat = 13
+    static let diameter: CGFloat = 42
+    static let scale = diameter / sampleDiameter
+    static let radius = diameter / 2
+
+    // The circle touches the arrow's forward (upper-left) direction with
+    // a small 2-point gap. Flip only when the screen would clip the lens.
+    static func origin(cursor: CGPoint, screen: CGRect?) -> CGPoint {
+        let offset = (radius + 2) / CGFloat(2).squareRoot()
+        var x = cursor.x - offset - radius
+        var y = cursor.y + offset - radius
+        if let screen {
+            if x < screen.minX { x = cursor.x + offset - radius }
+            if y + diameter > screen.maxY { y = cursor.y - offset - radius }
+            x = min(max(x, screen.minX), max(screen.minX, screen.maxX - diameter))
+            y = min(max(y, screen.minY), max(screen.minY, screen.maxY - diameter))
+        }
+        return CGPoint(x: x, y: y)
+    }
+
+    // Position the scaled-up 70pt artwork so that the sampled cursor point
+    // is exactly at the center of the lens. Areas outside the artwork stay
+    // on the Nature background, including near the edge of the 70pt panel.
+    static func artworkCenter(sample: CGPoint) -> CGPoint {
+        CGPoint(x: radius + (photoSide / 2 - sample.x) * scale,
+                y: radius + (photoSide / 2 - sample.y) * scale)
+    }
+}
+
+@MainActor
+private struct NaturePhotoMagnifierImage: View {
+    @ObservedObject var playback: NatureGalleryPlayback
+    let sample: CGPoint
+
+    var body: some View {
+        ZStack {
+            NaturePanelAppearance.background
+            NaturePhotoArtwork(playback: playback,
+                               side: NaturePhotoMagnifierGeometry.photoSide
+                                   * NaturePhotoMagnifierGeometry.scale)
+                .position(NaturePhotoMagnifierGeometry.artworkCenter(sample: sample))
+        }
+        .frame(width: NaturePhotoMagnifierGeometry.diameter,
+               height: NaturePhotoMagnifierGeometry.diameter)
+        .clipShape(Circle())
+        .environment(\.colorScheme, .light)
+        .accessibilityHidden(true)
+    }
+}
+
+// A non-interactive child window allows the 42pt circle to extend outside
+// the 70pt photo. Mouse motion repositions the existing window; only a
+// settled pointer changes the sample, avoiding image work on every event.
+@MainActor
+private final class NaturePhotoMagnifier {
+    private weak var parent: NSWindow?
+    private var panel: NSPanel?
+    private var hosting: NSHostingView<NaturePhotoMagnifierImage>?
+    private var pending: Task<Void, Never>?
+    private var hoverPoint: CGPoint?
+    private var sampledPoint: CGPoint?
+
+    func move(to point: CGPoint, in owner: NSWindow, playback: NatureGalleryPlayback) {
+        if parent !== owner { hide() }
+
+        let cursor = NSEvent.mouseLocation
+        let screen = NSScreen.screens.first { $0.frame.contains(cursor) } ?? owner.screen
+        let origin = NaturePhotoMagnifierGeometry.origin(cursor: cursor, screen: screen?.frame)
+
+        if let panel {
+            if panel.frame.origin != origin { panel.setFrameOrigin(origin) }
+        } else {
+            let side = NaturePhotoMagnifierGeometry.diameter
+            let view = NSHostingView(rootView: NaturePhotoMagnifierImage(playback: playback,
+                                                                        sample: point))
+            let next = NSPanel(contentRect: NSRect(origin: origin,
+                                                 size: NSSize(width: side, height: side)),
+                               styleMask: [.borderless, .nonactivatingPanel],
+                               backing: .buffered, defer: false)
+            next.isReleasedWhenClosed = false
+            next.isFloatingPanel = false
+            next.hidesOnDeactivate = false
+            next.ignoresMouseEvents = true
+            next.isOpaque = false
+            next.backgroundColor = .clear
+            next.hasShadow = false
+            next.level = owner.level
+            next.contentView = view
+            next.setContentSize(NSSize(width: side, height: side))
+            next.setFrameOrigin(origin)
+            parent = owner
+            panel = next
+            hosting = view
+            hoverPoint = point
+            sampledPoint = point
+            owner.addChildWindow(next, ordered: .above)
+            next.orderFront(nil)
+            return
+        }
+
+        guard hoverPoint != point else { return }
+        hoverPoint = point
+        pending?.cancel()
+        pending = nil
+        guard sampledPoint != point else { return }
+        pending = Task { @MainActor [weak self, weak playback] in
+            do { try await Task.sleep(for: .milliseconds(500)) }
+            catch { return }
+            guard !Task.isCancelled, let self, let playback,
+                  self.hoverPoint == point, let hosting = self.hosting else { return }
+            hosting.rootView = NaturePhotoMagnifierImage(playback: playback, sample: point)
+            self.sampledPoint = point
+            self.pending = nil
+        }
+    }
+
+    func hide() {
+        pending?.cancel()
+        pending = nil
+        hoverPoint = nil
+        sampledPoint = nil
+        if let panel {
+            parent?.removeChildWindow(panel)
+            panel.orderOut(nil)
+            panel.close()
+        }
+        hosting = nil
+        panel = nil
+        parent = nil
     }
 }
 
@@ -989,6 +1137,7 @@ private final class NaturePhotoPanelController: ObservableObject {
     @Published private(set) var isExpanded = false
 
     private let playback = NatureGalleryPlayback()
+    private let magnifier = NaturePhotoMagnifier()
     private weak var anchor: NSView?
     private weak var parent: NSWindow?
     private var panel: NSPanel?
@@ -1020,7 +1169,9 @@ private final class NaturePhotoPanelController: ObservableObject {
         next.hidesOnDeactivate = false
         next.acceptsMouseMovedEvents = true
         next.backgroundColor = NaturePanelAppearance.windowBackground
-        next.contentView = NaturePhotoHostingView(rootView: NaturePhotoPanelImage(playback: playback))
+        next.contentView = NaturePhotoHostingView(rootView: NaturePhotoPanelImage(
+            playback: playback, onHover: { [weak self] phase in self?.handleHover(phase) }
+        ))
         next.setContentSize(NSSize(width: 70, height: 70))
 
         parent = window
@@ -1031,6 +1182,19 @@ private final class NaturePhotoPanelController: ObservableObject {
         reposition()
         window.addChildWindow(next, ordered: .above)
         next.orderFront(nil)
+    }
+
+    private func handleHover(_ phase: HoverPhase) {
+        switch phase {
+        case .active(let point):
+            guard isExpanded, let panel, playback.color != nil else {
+                magnifier.hide()
+                return
+            }
+            magnifier.move(to: point, in: panel, playback: playback)
+        case .ended:
+            magnifier.hide()
+        }
     }
 
     private func observe(_ window: NSWindow) {
@@ -1061,12 +1225,16 @@ private final class NaturePhotoPanelController: ObservableObject {
         guard let panel, let parent, let anchor, anchor.window === parent else { return }
         let screen = parent.convertToScreen(anchor.convert(anchor.bounds, to: nil))
         let origin = NSPoint(x: parent.frame.maxX + 2, y: screen.midY - 35)
-        if panel.frame.origin != origin { panel.setFrameOrigin(origin) }
+        if panel.frame.origin != origin {
+            magnifier.hide()
+            panel.setFrameOrigin(origin)
+        }
     }
 
     func close() {
         guard isExpanded || panel != nil else { return }
         subscriptions.removeAll()
+        magnifier.hide()
         playback.stop()
         if let panel {
             parent?.removeChildWindow(panel)

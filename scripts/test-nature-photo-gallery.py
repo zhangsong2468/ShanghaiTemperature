@@ -29,6 +29,7 @@ class GalleryTest(unittest.TestCase):
             else:
                 self.assertTrue(rows[entry["id"]]["description"].strip())
                 self.assertEqual(rows[entry["id"]]["descriptionQuality"], "complete")
+        self.assertNotIn("具体物种未确定", next(entry for entry in entries if entry["id"] == "gallery.geese")["groupDescription"])
         self.assertEqual({entry["number"] for entry in entries}, set(range(1, 20)))
         self.assertEqual(next(entry for entry in entries if entry["id"] == "inat.13695")["name"], "白鹡鸰")
         self.assertGreater(len(next(entry for entry in entries if entry["id"] == "inat.199")["alternateNames"]), 1)
