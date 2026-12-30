@@ -671,6 +671,7 @@ struct NatureSpeciesLine: View {
     @AppStorage("nature.showColorPhotos") private var showColorPhotos = false
     @State private var showCredits = false
     @StateObject private var photoPanel = NaturePhotoPanelController()
+    @StateObject private var lineMagnifier = NatureLineMagnifierController()
     let date: Date
 
     init(rotation: NatureRotation, date: Date) {
@@ -706,6 +707,11 @@ struct NatureSpeciesLine: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(showColorPhotos ? "切换为灰色" : "切换为彩色")
                 .help(tooltip)
+                .background(NatureLineMagnifierAnchor(controller: lineMagnifier))
+                .onContinuousHover(coordinateSpace: .local) { phase in
+                    lineMagnifier.setAppearance(species: rotation.current, colored: showColorPhotos)
+                    lineMagnifier.handleHover(phase)
+                }
             } else {
                 Text("自然图鉴资料暂不可用").foregroundStyle(.secondary)
                 Spacer(minLength: 0)
@@ -745,7 +751,16 @@ struct NatureSpeciesLine: View {
             .background(NaturePhotoPanelAnchor(controller: photoPanel))
         }
         .padding(.horizontal, -18)
-        .onDisappear { photoPanel.close() }
+        .onChange(of: rotation.current?.id) { _, _ in
+            lineMagnifier.setAppearance(species: rotation.current, colored: showColorPhotos)
+        }
+        .onChange(of: showColorPhotos) { _, _ in
+            lineMagnifier.setAppearance(species: rotation.current, colored: showColorPhotos)
+        }
+        .onDisappear {
+            lineMagnifier.hide()
+            photoPanel.close()
+        }
     }
 
     private var tooltip: String {
@@ -865,7 +880,7 @@ private enum NatureGalleryCatalog {
 }
 
 @MainActor
-private final class NatureGalleryPlayback: ObservableObject {
+private final class NatureGalleryPlayback: ObservableObject, NatureMagnifierSource {
     @Published private(set) var color: NSImage?
     @Published private(set) var gray: NSImage?
     @Published private(set) var tooltip = "暂无可用鸟类照片"
@@ -876,6 +891,11 @@ private final class NatureGalleryPlayback: ObservableObject {
     }
     private(set) var appearanceRevision: UInt64 = 0
     var onAppearanceChanged: (() -> Void)?
+
+    var magnifierImage: NSImage? { showsGray ? (gray ?? color) : color }
+    var magnifierDesaturate: Bool { showsGray && gray == nil }
+    var magnifierOpacity: CGFloat { showsGray ? 0.85 : 1 }
+    var magnifierSide: CGFloat { 70 }
 
     private func notifyAppearanceChanged() {
         appearanceRevision &+= 1
@@ -1007,8 +1027,18 @@ private struct NaturePhotoPanelImage: View {
     }
 }
 
+// Both independent photo panel and main Nature line supply the exact image
+// being displayed, its frame size and a revision that changes with content.
+@MainActor
+private protocol NatureMagnifierSource: AnyObject {
+    var appearanceRevision: UInt64 { get }
+    var magnifierImage: NSImage? { get }
+    var magnifierDesaturate: Bool { get }
+    var magnifierOpacity: CGFloat { get }
+    var magnifierSide: CGFloat { get }
+}
+
 private enum NaturePhotoMagnifierGeometry {
-    static let photoSide: CGFloat = 70
     static let sampleDiameter: CGFloat = 13
     static let diameter: CGFloat = 42
     static let scale = diameter / sampleDiameter
@@ -1029,12 +1059,11 @@ private enum NaturePhotoMagnifierGeometry {
         return CGPoint(x: x, y: y)
     }
 
-    // Position the scaled-up 70pt artwork so that the sampled cursor point
-    // is exactly at the center of the lens. Areas outside the artwork stay
-    // on the Nature background, including near the edge of the 70pt panel.
-    static func artworkCenter(sample: CGPoint) -> CGPoint {
-        CGPoint(x: radius + (photoSide / 2 - sample.x) * scale,
-                y: radius + (photoSide / 2 - sample.y) * scale)
+    // The 13pt sample maps to 42pt irrespective of the source frame size.
+    // Both the 36pt Nature icon and 70pt photo use aspect-fit coordinates.
+    static func artworkCenter(sample: CGPoint, side: CGFloat) -> CGPoint {
+        CGPoint(x: radius + (side / 2 - sample.x) * scale,
+                y: radius + (side / 2 - sample.y) * scale)
     }
 }
 
@@ -1045,16 +1074,17 @@ private final class NaturePhotoMagnifierView: NSView {
     private var source: NSImage?
     private var displayed: NSImage?
     private var needsDesaturation = false
-    private var showsGray = false
+    private var opacity: CGFloat = 1
+    private var sourceSide: CGFloat = 70
     private var sample = CGPoint.zero
     private var ciContext: CIContext?
 
     override var isFlipped: Bool { true }
     override var isOpaque: Bool { false }
 
-    func update(playback: NatureGalleryPlayback, sample: CGPoint) {
-        let next = playback.showsGray ? (playback.gray ?? playback.color) : playback.color
-        let desaturate = playback.showsGray && playback.gray == nil
+    func update(content: NatureMagnifierSource, sample: CGPoint) {
+        let next = content.magnifierImage
+        let desaturate = content.magnifierDesaturate
         if source !== next || needsDesaturation != desaturate {
             source = next
             needsDesaturation = desaturate
@@ -1072,7 +1102,8 @@ private final class NaturePhotoMagnifierView: NSView {
                 }
             }
         }
-        showsGray = playback.showsGray
+        opacity = content.magnifierOpacity
+        sourceSide = content.magnifierSide
         self.sample = sample
         needsDisplay = true
         displayIfNeeded()
@@ -1088,16 +1119,16 @@ private final class NaturePhotoMagnifierView: NSView {
         NSRectFill(bounds)
 
         guard let image = displayed, image.size.width > 0, image.size.height > 0 else { return }
-        let side = NaturePhotoMagnifierGeometry.photoSide
+        let side = sourceSide
         let fit = min(side / image.size.width, side / image.size.height)
         let scale = fit * NaturePhotoMagnifierGeometry.scale
         let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-        let center = NaturePhotoMagnifierGeometry.artworkCenter(sample: sample)
+        let center = NaturePhotoMagnifierGeometry.artworkCenter(sample: sample, side: side)
         let rect = CGRect(x: center.x - size.width / 2, y: center.y - size.height / 2,
                           width: size.width, height: size.height)
         NSGraphicsContext.current?.imageInterpolation = .high
         image.draw(in: rect, from: .zero, operation: .sourceOver,
-                   fraction: showsGray ? 0.85 : 1, respectFlipped: true, hints: nil)
+                   fraction: opacity, respectFlipped: true, hints: nil)
     }
 }
 
@@ -1114,7 +1145,7 @@ private final class NaturePhotoMagnifier {
     private var sampledPoint: CGPoint?
     private var displayedRevision: UInt64?
 
-    func move(to point: CGPoint, in owner: NSWindow, playback: NatureGalleryPlayback) {
+    func move(to point: CGPoint, in owner: NSWindow, content: NatureMagnifierSource) {
         if parent !== owner { hide() }
 
         let cursor = NSEvent.mouseLocation
@@ -1145,7 +1176,7 @@ private final class NaturePhotoMagnifier {
             panel = next
             rendering = view
             hoverPoint = point
-            refresh(playback: playback)
+            refresh(content: content)
             owner.addChildWindow(next, ordered: .above)
             next.orderFront(nil)
             return
@@ -1153,9 +1184,9 @@ private final class NaturePhotoMagnifier {
 
         // Explicitly compare the actual current photo generation even if
         // mouse coordinates did not change or a notification was missed.
-        if displayedRevision != playback.appearanceRevision {
+        if displayedRevision != content.appearanceRevision {
             hoverPoint = point
-            refresh(playback: playback)
+            refresh(content: content)
             return
         }
         guard hoverPoint != point else { return }
@@ -1163,24 +1194,24 @@ private final class NaturePhotoMagnifier {
         pending?.cancel()
         pending = nil
         guard sampledPoint != point else { return }
-        pending = Task { @MainActor [weak self, weak playback] in
+        pending = Task { @MainActor [weak self, weak content] in
             do { try await Task.sleep(for: .milliseconds(500)) }
             catch { return }
-            guard !Task.isCancelled, let self, let playback,
+            guard !Task.isCancelled, let self, let content,
                   self.hoverPoint == point else { return }
-            // Read the live playback state, never a captured old image.
-            self.refresh(playback: playback)
+            // Read the live source state, never a captured old image.
+            self.refresh(content: content)
         }
     }
 
-    func refresh(playback: NatureGalleryPlayback) {
+    func refresh(content: NatureMagnifierSource) {
         guard let rendering, let point = hoverPoint else { return }
         pending?.cancel()
         pending = nil
-        guard playback.color != nil else { hide(); return }
-        rendering.update(playback: playback, sample: point)
+        guard content.magnifierImage != nil else { hide(); return }
+        rendering.update(content: content, sample: point)
         sampledPoint = point
-        displayedRevision = playback.appearanceRevision
+        displayedRevision = content.appearanceRevision
     }
 
     func hide() {
@@ -1197,6 +1228,139 @@ private final class NaturePhotoMagnifier {
         rendering = nil
         panel = nil
         parent = nil
+    }
+}
+
+// Original Nature line: its 36pt artwork can be a photograph, prepared
+// grayscale image or a generic vector glyph. Keep the exact presentation,
+// with full original opacity rather than the gallery's 85% gray opacity.
+@MainActor
+private final class NatureLineMagnifierController: ObservableObject, NatureMagnifierSource {
+    private let magnifier = NaturePhotoMagnifier()
+    private weak var anchor: NSView?
+    private weak var owner: NSWindow?
+    private var subscriptions = Set<AnyCancellable>()
+    private var species: NatureSpecies?
+    private var colored = false
+    private var cachedImage: NSImage?
+    private(set) var appearanceRevision: UInt64 = 0
+
+    var magnifierSide: CGFloat { 36 }
+    var magnifierOpacity: CGFloat { 1 }
+    var magnifierDesaturate: Bool { false }
+
+    var magnifierImage: NSImage? {
+        if let cachedImage { return cachedImage }
+        guard let species else { return nil }
+        let catalog = NatureCatalog.shared
+        if let image = colored ? catalog.colorArtwork(for: species) : catalog.artwork(for: species)?.0 {
+            cachedImage = image
+        } else {
+            // Rasterize the same fallback glyph only when actually hovered.
+            // 4x resolution preserves its detail under the 42/13 lens.
+            let renderer = ImageRenderer(content:
+                NatureFallbackGlyph(profile: species.profile, colored: colored, category: species.category)
+                    .frame(width: magnifierSide, height: magnifierSide))
+            renderer.scale = 4
+            cachedImage = renderer.nsImage
+        }
+        return cachedImage
+    }
+
+    func setAppearance(species: NatureSpecies?, colored: Bool) {
+        guard self.species?.id != species?.id || self.colored != colored else { return }
+        self.species = species
+        self.colored = colored
+        cachedImage = nil
+        appearanceRevision &+= 1
+        if species == nil { hide() }
+        else { magnifier.refresh(content: self) }
+    }
+
+    func attach(_ view: NSView) {
+        guard let window = view.window else { detach(view); return }
+        anchor = view
+        guard owner !== window else { return }
+        hide()
+        subscriptions.removeAll()
+        owner = window
+        // Continuous hover must receive mouse-moved events even on the
+        // app's desktop-style window.
+        window.acceptsMouseMovedEvents = true
+        let center = NotificationCenter.default
+        for name in [NSWindow.didMoveNotification, NSWindow.didResizeNotification,
+                     NSWindow.didChangeScreenNotification, NSWindow.didChangeBackingPropertiesNotification,
+                     NSWindow.willCloseNotification, NSWindow.willMiniaturizeNotification] {
+            center.publisher(for: name, object: window)
+                .sink { [weak self] _ in
+                    Task { @MainActor [weak self] in self?.hide() }
+                }
+                .store(in: &subscriptions)
+        }
+        center.publisher(for: NSApplication.didHideNotification)
+            .sink { [weak self] _ in
+                Task { @MainActor [weak self] in self?.hide() }
+            }
+            .store(in: &subscriptions)
+    }
+
+    func detach(_ view: NSView) {
+        guard anchor === view else { return }
+        hide()
+        subscriptions.removeAll()
+        anchor = nil
+        owner = nil
+    }
+
+    func handleHover(_ phase: HoverPhase) {
+        switch phase {
+        case .active(let point):
+            guard let owner, owner.isVisible, species != nil,
+                  magnifierImage != nil else { hide(); return }
+            magnifier.move(to: point, in: owner, content: self)
+        case .ended:
+            hide()
+        }
+    }
+
+    func hide() { magnifier.hide() }
+}
+
+// Probe only the 36pt image button's window, not the whole Nature row.
+// This invisible background never intercepts a click or tooltip.
+@MainActor
+private struct NatureLineMagnifierAnchor: NSViewRepresentable {
+    let controller: NatureLineMagnifierController
+
+    final class Probe: NSView {
+        weak var controller: NatureLineMagnifierController?
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            scheduleUpdate()
+        }
+        func scheduleUpdate() {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.controller?.attach(self)
+            }
+        }
+    }
+
+    func makeNSView(context: Context) -> Probe {
+        let view = Probe()
+        view.controller = controller
+        return view
+    }
+
+    func updateNSView(_ view: Probe, context: Context) {
+        view.controller = controller
+        view.scheduleUpdate()
+    }
+
+    static func dismantleNSView(_ view: Probe, coordinator: ()) {
+        view.controller?.detach(view)
+        view.controller = nil
     }
 }
 
@@ -1253,7 +1417,7 @@ private final class NaturePhotoPanelController: ObservableObject {
         isExpanded = true
         playback.onAppearanceChanged = { [weak self] in
             guard let self else { return }
-            self.magnifier.refresh(playback: self.playback)
+            self.magnifier.refresh(content: self.playback)
         }
         playback.start()
         observe(window)
@@ -1269,7 +1433,7 @@ private final class NaturePhotoPanelController: ObservableObject {
                 magnifier.hide()
                 return
             }
-            magnifier.move(to: point, in: panel, playback: playback)
+            magnifier.move(to: point, in: panel, content: playback)
         case .ended:
             magnifier.hide()
         }
