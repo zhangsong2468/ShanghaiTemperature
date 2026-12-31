@@ -7,7 +7,7 @@
     "category": "fish",
     "tier": 2,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江干流常见的淡水鱼，上游淀峰和松浦大桥都有记录。野生个体多呈灰褐色，常在近底层觅食",
+    "description": "黄浦江干流常见的淡水鱼，淀峰和松浦大桥一带均是其活动水域。野生个体多呈灰褐色，常在近底层觅食",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -158,7 +158,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江上游监测的优势鱼种。洄游型亲鱼在春季由近海经长江口溯江，前往支流或湖泊产卵",
+    "description": "黄浦江上游部分水域数量较多的鱼类。洄游型亲鱼在春季由近海经长江口溯江，前往支流或湖泊产卵",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -271,7 +271,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江上游松浦大桥断面有记录。银白色的鱼身常在中上层活动，靠鳃耙滤食浮游生物",
+    "description": "活动于黄浦江上游松浦大桥一带。银白色的鱼身常在中上层活动，靠鳃耙滤食浮游生物",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -309,7 +309,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "上海内陆河网的夏秋调查将它列为常见种。头部宽大，体侧有暗斑，常在水中滤食浮游动物",
+    "description": "夏秋季在上海内陆河网较常见。头部宽大，体侧有暗斑，常在水中滤食浮游动物",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -346,7 +346,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江上游淀峰断面的采样记录较多。身细而滑，常贴着泥底活动，嘴边的短须能帮它在淤泥里找食",
+    "description": "黄浦江上游淀峰水域较多见。身细而滑，常贴着泥底活动，嘴边的短须能帮它在淤泥里找食",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -384,7 +384,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "常活动于咸淡水交汇处，黄浦江上游松浦大桥断面也采到过。头宽而扁，常在浅水底部觅食",
+    "description": "常活动于咸淡水交汇处，也进入黄浦江上游松浦大桥一带的水域。头宽而扁，常在浅水底部觅食",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -422,7 +422,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江上游淀峰和松浦大桥均有记录。体色偏深，常在近底层觅食，能用咽齿压碎螺蚌的硬壳",
+    "description": "活动于黄浦江上游淀峰和松浦大桥一带。体色偏深，常在近底层觅食，能用咽齿压碎螺蚌的硬壳",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -459,7 +459,7 @@
     "category": "fish",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江上游淀峰和松浦大桥均有记录，2021年列为上游优势种。繁殖时会把卵产进淡水蚌体内",
+    "description": "黄浦江上游较常见的小型淡水鱼，活动于淀峰和松浦大桥一带。繁殖时会把卵产进淡水蚌体内",
     "profile": "cyprinid",
     "activity": "any",
     "months": [
@@ -646,7 +646,7 @@
     "category": "fish",
     "tier": 5,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "黄浦江上游淀峰和松浦大桥均有记录。鳗苗春季可经长江口入江，成鱼降海到西马里亚纳海脊附近繁殖",
+    "description": "活动于黄浦江上游淀峰和松浦大桥一带。鳗苗春季可经长江口入江，成鱼降海到西马里亚纳海脊附近繁殖",
     "profile": "eel",
     "activity": "nocturnal",
     "months": [
@@ -722,7 +722,7 @@
     "category": "fish",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "黄浦江上游淀峰和松浦大桥都采到过这种外来小鱼。常贴着岸边水面游动，会捕食蚊虫幼体",
+    "description": "活动于黄浦江上游淀峰和松浦大桥一带的外来小鱼。常贴着岸边水面游动，会捕食蚊虫幼体",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -759,7 +759,7 @@
     "category": "fish",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "黄浦江骨干支流常见的小型鱼，淀峰和松浦大桥也采到过。银白鱼群常在近水面游动",
+    "description": "黄浦江及其支流常见的小型鱼，淀峰和松浦大桥一带也有鱼群活动。银白鱼群常在近水面游动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -1390,7 +1390,7 @@
     "category": "fish",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "黄浦江上游淀峰有采样记录，2021年监测列为上游优势种。鱼身侧扁，背鳍和臀鳍较长",
+    "description": "黄浦江上游淀峰水域较多见。鱼身侧扁，背鳍和臀鳍较长",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -3467,7 +3467,7 @@
     "category": "fish",
     "tier": 7,
     "region": "长江及周边区域记录",
-    "description": "黄浦江上游淀峰和松浦大桥都采到过，淀峰记录较多。细长的银色鱼身下，腹鳍和臀鳍常带红色",
+    "description": "黄浦江上游淀峰一带较多见，也在松浦大桥附近活动。细长的银色鱼身下，腹鳍和臀鳍常带红色",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -11128,7 +11128,7 @@
     "category": "fish",
     "tier": 8,
     "region": "中国及邻近区域记录",
-    "description": "黄浦江水系骨干支流调查采到的河口鱼类。身体侧扁，背鳍前段长着一排硬棘",
+    "description": "常活动于河口水域，也进入黄浦江水系部分支流。身体侧扁，背鳍前段长着一排硬棘",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -15798,7 +15798,7 @@
     "category": "fish",
     "tier": 8,
     "region": "中国及邻近区域记录",
-    "description": "上海内陆河网的夏秋调查将它列为常见种。个体小，常伏在浅水底部，受惊后会迅速窜开",
+    "description": "夏秋季在上海内陆河网较常见。个体小，常伏在浅水底部，受惊后会迅速窜开",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -22226,7 +22226,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "黄浦江上游松浦大桥断面有多次采样记录。体形细长，下颌伸出如针，常在水面附近活动",
+    "description": "活动于黄浦江上游松浦大桥一带。体形细长，下颌伸出如针，常在水面附近活动",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -29374,7 +29374,7 @@
     "category": "fish",
     "tier": 9,
     "region": "中国及邻近区域记录（少量记录）",
-    "description": "髭缟虾虎鱼常贴着长江口的泥底活动，春秋两季都曾采到。嘴下的短须能帮它探找食物",
+    "description": "春秋两季常贴着长江口的泥底活动，嘴下的短须能帮它探找食物",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37694,7 +37694,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "黄浦江上游淀峰和松浦大桥均有记录，近年的上海河网夏秋调查也将它列为优势种",
+    "description": "夏秋季在上海内陆河网较多见，活动于黄浦江上游淀峰和松浦大桥一带",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37731,7 +37731,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "在上海内陆河流的夏秋采样中相对多见。鱼身侧扁，和其他鳑鲏一样借淡水蚌育卵",
+    "description": "夏秋季在上海内陆河流较多见。鱼身侧扁，和其他鳑鲏一样借淡水蚌育卵",
     "profile": "fish",
     "activity": "any",
     "months": [
@@ -37767,7 +37767,7 @@
     "category": "fish",
     "tier": 9,
     "region": "黄浦江水系及长江口调查记录",
-    "description": "黄浦江骨干支流和上海内陆河网都有记录。头宽身短，常伏在河底，等小鱼小虾游近",
+    "description": "活动于黄浦江支流及上海内陆河网。头宽身短，常伏在河底，等小鱼小虾游近",
     "profile": "fish",
     "activity": "any",
     "months": [

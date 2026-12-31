@@ -120,7 +120,7 @@
     "category": "bird",
     "tier": 1,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "秋冬在外滩黄浦公园有不少记录。白天常缩颈歇在树上，黄昏再飞到水边觅食",
+    "description": "秋冬在外滩黄浦公园一带较多见，白天常缩颈歇在树上，黄昏再飞到水边觅食",
     "profile": "heron",
     "activity": "crepuscular",
     "months": [
@@ -944,7 +944,7 @@
     "category": "bird",
     "tier": 3,
     "region": "滨江候选物种（编辑推荐）",
-    "description": "上海夏候鸟，外滩黄浦公园有记录。飞时尾巴分成两根细叉，常贴着开阔地低飞捕虫",
+    "description": "上海夏候鸟，活动于外滩黄浦公园一带。飞时尾巴分成两根细叉，常贴着开阔地低飞捕虫",
     "profile": "bird",
     "activity": "diurnal",
     "months": [
@@ -1094,7 +1094,7 @@
     "category": "bird",
     "tier": 3,
     "region": "黄浦江城区周边15公里记录",
-    "description": "陆家嘴滨江绿地有记录，秋冬可留意低枝和栏杆。雄鸟翅上有白斑，停歇时常抖动橙红色尾羽",
+    "description": "秋冬活动于陆家嘴滨江绿地的低枝和栏杆附近。雄鸟翅上有白斑，停歇时常抖动橙红色尾羽",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -2286,7 +2286,7 @@
     "category": "bird",
     "tier": 5,
     "region": "黄浦江城区周边15公里记录（少量记录）",
-    "description": "上海春季观鸟清单有记录。常沿滩缘或河岸跑跑停停，停下时尾部上下摆动，起飞后贴水而过",
+    "description": "春季常沿上海河岸和滩涂觅食，沿滩缘跑跑停停，停下时尾部上下摆动，起飞后贴水而过",
     "profile": "bird",
     "activity": "any",
     "months": [
@@ -4365,7 +4365,7 @@
     "category": "bird",
     "tier": 5,
     "region": "杨浦滨江周边5公里记录（少量记录）",
-    "description": "黄浦江两岸的杨浦滨江和陆家嘴滨江都有记录，冬日也能遇见。雄鸟黑白分明，停下时常翘起长尾",
+    "description": "活动于黄浦江两岸的杨浦滨江和陆家嘴滨江，冬季也在当地活动。雄鸟黑白分明，停下时常翘起长尾",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -7893,7 +7893,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "陆家嘴滨江有记录，春秋迁徙季可留意树冠。常在叶间跳动觅虫，眼上有一条浅黄色眉纹",
+    "description": "春秋迁徙季活动于陆家嘴滨江绿地的树冠间。常在叶间跳动觅虫，眼上有一条浅黄色眉纹",
     "profile": "songbird",
     "activity": "any",
     "months": [
@@ -9123,7 +9123,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "冬季横沙东滩南滩的潮间带和河道有记录。宽扁的嘴像铲子，能从浅水中滤取小生物",
+    "description": "冬季活动于横沙东滩南部的潮间带和河道。宽扁的嘴像铲子，能从浅水中滤取小生物",
     "profile": "duck",
     "activity": "any",
     "months": [
@@ -9422,7 +9422,7 @@
     "category": "bird",
     "tier": 5,
     "region": "上海周边50公里记录（少量记录）",
-    "description": "外滩黄浦公园有观鸟记录。繁殖羽前额洁白，常在水上短暂停飞，随后扎入水中捕小鱼",
+    "description": "活动于黄浦江外滩黄浦公园附近水域。繁殖羽前额洁白，常在水上短暂停飞，随后扎入水中捕小鱼",
     "profile": "gull",
     "activity": "any",
     "months": [
@@ -13839,7 +13839,7 @@
     "category": "bird",
     "tier": 6,
     "region": "华东区域记录",
-    "description": "崇明东滩有迁徙记录，是难得一见的过境鸟。常在潮间带浅水觅食，腿较短，嘴略向上翘",
+    "description": "迁徙途中会在崇明东滩停歇，是难得一见的过境鸟。常在潮间带浅水觅食，腿较短，嘴略向上翘",
     "profile": "bird",
     "activity": "any",
     "months": [

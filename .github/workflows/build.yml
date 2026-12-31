@@ -50,7 +50,7 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
         run: |
-          version=1.8.4
+          version=1.8.6
           if [[ "$REF_TYPE" == tag ]]; then version="${REF_NAME#v}"; fi
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "value=$version" >> "$GITHUB_OUTPUT"
@@ -95,6 +95,8 @@ jobs:
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           cat > release-notes.md <<'EOF'
+          1.8.6：优化Nature图鉴31条描述，移除观鸟清单、采样记录和科研调查式措辞，改为自然的活动区域与习性介绍。
+
           1.8.4：Nature附属照片按内容指纹全局去重，物种内和跨物种均不重复，完整一轮后才重新随机，收起或重启继续未播照片。
 
           1.8.2：Nature放大镜首次显示当前图片，鼠标静止时保持原采样，轮播和彩灰切换不主动刷新；实际移动后采集当前图片，停留0.5秒再更新。
