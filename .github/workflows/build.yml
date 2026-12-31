@@ -50,7 +50,7 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
         run: |
-          version=1.8.2
+          version=1.8.4
           if [[ "$REF_TYPE" == tag ]]; then version="${REF_NAME#v}"; fi
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "value=$version" >> "$GITHUB_OUTPUT"
@@ -95,6 +95,8 @@ jobs:
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           cat > release-notes.md <<'EOF'
+          1.8.4：Nature附属照片按内容指纹全局去重，物种内和跨物种均不重复，完整一轮后才重新随机，收起或重启继续未播照片。
+
           1.8.2：Nature放大镜首次显示当前图片，鼠标静止时保持原采样，轮播和彩灰切换不主动刷新；实际移动后采集当前图片，停留0.5秒再更新。
 
           1.8.0：Nature主栏36pt物种图片新增圆形放大镜，与70pt照片窗口共用13pt采样及42pt显示，支持彩灰切换和通用图标；修复圆形放大镜背景填充的 Swift 编译兼容问题。

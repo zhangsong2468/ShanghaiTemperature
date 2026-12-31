@@ -820,6 +820,16 @@ private struct NatureGallerySpecies: Decodable {
 private struct NatureGalleryPhoto {
     let color: URL
     let gray: URL? // nil only for the built-in preview photos
+    let fingerprint: String
+
+    init?(color: URL, gray: URL?) {
+        guard let data = try? Data(contentsOf: color, options: .mappedIfSafe),
+              !data.isEmpty else { return nil }
+        self.color = color
+        self.gray = gray
+        fingerprint = SHA256.hash(data: data)
+            .map { String(format: "%02x", $0) }.joined()
+    }
 }
 
 private struct NatureGalleryGroup {
@@ -856,8 +866,9 @@ private enum NatureGalleryCatalog {
                 let stem = String(filename.dropLast(suffix.count))
                 guard let index = Int(stem), index > 0 else { return nil }
                 let gray = directory.appendingPathComponent(stem + "-gray.png")
-                guard files.fileExists(atPath: gray.path) else { return nil }
-                return (index, NatureGalleryPhoto(color: color, gray: gray))
+                guard files.fileExists(atPath: gray.path),
+                      let photo = NatureGalleryPhoto(color: color, gray: gray) else { return nil }
+                return (index, photo)
             }.sorted { $0.0 < $1.0 }.map { $0.1 }
             if !photos.isEmpty {
                 imported.append(NatureGalleryGroup(id: entry.id, tooltip: tooltip, photos: photos))
@@ -868,9 +879,10 @@ private enum NatureGalleryCatalog {
                let art = catalog.art[entry.id], art.kind == "species",
                let path = art.colorFile, path == "ColorPhotos/\(entry.id).jpg" {
                 let url = root.appendingPathComponent(path)
-                if files.fileExists(atPath: url.path) {
+                if files.fileExists(atPath: url.path),
+                   let photo = NatureGalleryPhoto(color: url, gray: nil) {
                     preview.append(NatureGalleryGroup(id: entry.id, tooltip: tooltip,
-                        photos: [NatureGalleryPhoto(color: url, gray: nil)]))
+                        photos: [photo]))
                 }
             }
         }
@@ -900,15 +912,29 @@ private final class NatureGalleryPlayback: ObservableObject, NatureMagnifierSour
         appearanceRevision &+= 1
     }
 
-    private var groups: [NatureGalleryGroup] = []
-    private var groupIndex = 0
-    private var photoIndex = 0
+    private struct Item {
+        let photo: NatureGalleryPhoto
+        let tooltip: String
+    }
+
+    // Hash bundled files just once per process, on first gallery use.
+    private static let items: [NatureGalleryRound.Entry: Item] = {
+        var result: [NatureGalleryRound.Entry: Item] = [:]
+        for group in NatureGalleryCatalog.groups() {
+            for photo in group.photos {
+                let key = NatureGalleryRound.Entry(groupID: group.id, photoID: photo.fingerprint)
+                if result[key] == nil {
+                    result[key] = Item(photo: photo, tooltip: group.tooltip)
+                }
+            }
+        }
+        return result
+    }()
+    private static let historyKey = "nature.photoGallery.round.v1"
     private var task: Task<Void, Never>?
 
     func start() {
         stop()
-        groups = NatureGalleryCatalog.groups()
-        reshuffle(after: nil)
         showsGray = false
         advance()
         guard color != nil else { return }
@@ -925,7 +951,7 @@ private final class NatureGalleryPlayback: ObservableObject, NatureMagnifierSour
     func stop() {
         task?.cancel()
         task = nil
-        groups = []
+        // Do not delete persisted round state when the panel closes.
         color = nil
         gray = nil
         tooltip = "暂无可用鸟类照片"
@@ -933,41 +959,36 @@ private final class NatureGalleryPlayback: ObservableObject, NatureMagnifierSour
         notifyAppearanceChanged()
     }
 
-    private func reshuffle(after lastID: String?) {
-        groups.shuffle()
-        if groups.count > 1, groups.first?.id == lastID {
-            groups.swapAt(0, Int.random(in: 1..<groups.count))
-        }
-        for index in groups.indices { groups[index].photos.shuffle() }
-        groupIndex = 0
-        photoIndex = 0
-    }
-
-    private func advanceCursor() {
-        photoIndex += 1
-        if photoIndex == groups[groupIndex].photos.count {
-            photoIndex = 0
-            groupIndex += 1
-            if groupIndex == groups.count { reshuffle(after: groups.last?.id) }
-        }
-    }
-
     private func advance() {
-        // A corrupt image must not stop the rotation or spin forever.
-        let count = groups.reduce(0) { $0 + $1.photos.count }
+        let items = Self.items
+        let entries = Array(items.keys)
+        let count = NatureGalleryRound.uniqueEntries(entries).count
+        guard count > 0 else { return }
+        let defaults = UserDefaults.standard
+        var round = defaults.data(forKey: Self.historyKey)
+            .flatMap { try? JSONDecoder().decode(NatureGalleryRound.self, from: $0) }
+            ?? NatureGalleryRound()
+
+        // Preserve the full shuffled round across close/reopen and app
+        // relaunch. A color/gray pair has one content identity. A corrupt
+        // resource is consumed/skipped rather than making rotation spin.
         for _ in 0..<count {
-            let group = groups[groupIndex]
-            let photo = group.photos[photoIndex]
-            advanceCursor()
+            guard let entry = round.next(from: entries), let item = items[entry] else { break }
+            let photo = item.photo
             guard let image = NSImage(contentsOf: photo.color), image.isValid else { continue }
             let grayImage = photo.gray.flatMap { NSImage(contentsOf: $0) }
             if photo.gray != nil, grayImage?.isValid != true { continue }
+            // Persist progress before publishing the selected image.
+            guard let state = try? JSONEncoder().encode(round) else { break }
+            defaults.set(state, forKey: Self.historyKey)
             color = image
             gray = grayImage
-            tooltip = group.tooltip
-            // Publish the completed color/gray pair, never a half-updated image.
+            tooltip = item.tooltip
             notifyAppearanceChanged()
             return
+        }
+        if let state = try? JSONEncoder().encode(round) {
+            defaults.set(state, forKey: Self.historyKey)
         }
         color = nil
         gray = nil

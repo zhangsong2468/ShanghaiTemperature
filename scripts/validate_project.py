@@ -25,6 +25,7 @@ w=source_paths(targets['ShanghaiTemperatureWidgets'])
 assert 'Widgets/ShanghaiTemperatureWidgets.swift' in w and not any(p.startswith('App/') for p in w)
 assert 'App/ShanghaiTemperatureApp.swift' in a and not any(p.startswith('Widgets/') for p in a)
 assert 'Shared/YangpuTide.swift' in a and 'Shared/YangpuTide.swift' not in w
+assert 'Shared/NatureGalleryRound.swift' in a and 'Shared/NatureGalleryRound.swift' not in w
 assert a&w=={'Shared/CoastalCurrent.swift','Shared/WeatherModel.swift','Shared/TemperatureChartView.swift','Shared/WeatherService.swift','Shared/CommuteRainForecast.swift', 'Shared/AircraftService.swift', 'Shared/AircraftHistory.swift', 'Shared/AircraftMetadata.swift', 'Shared/AircraftTracking.swift', 'Shared/AircraftSelection.swift', 'Shared/AircraftMapLayer.swift','Shared/HistoricalWeatherArchive.swift','Shared/ThermalComparison.swift','Shared/ThermalSourceSettings.swift','Shared/NetworkApparentTemperature.swift','Shared/DynamicThermalBands.swift','Shared/ThermalMapGeometry.swift','Shared/ThermalMapView.swift','Shared/SolarTermCalendar.swift','Shared/ThermalSurface.swift','Shared/RegionalThermalStore.swift','Shared/RegionalCurrentWeather.swift','Shared/ThermalTimingAnalysis.swift','Shared/SunlightLevel.swift'}
 app=targets['ShanghaiTemperature']
 assert len(app['dependencies'])==1
@@ -125,8 +126,8 @@ print('PASS: Natural Earth geometry is bundled in the app only.')
 for target in targets.values():
     config_list = objects[target['buildConfigurationList']]
     for config_id in config_list['buildConfigurations']:
-        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '1.8.2'
-print('PASS: app and widget marketing version is 1.8.2.')
+        assert objects[config_id]['buildSettings']['MARKETING_VERSION'] == '1.8.4'
+print('PASS: app and widget marketing version is 1.8.4.')
 
 
 # Nature v1: App only; prevent accidental preview publication.
