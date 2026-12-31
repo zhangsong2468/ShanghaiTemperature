@@ -890,7 +890,6 @@ private final class NatureGalleryPlayback: ObservableObject, NatureMagnifierSour
         }
     }
     private(set) var appearanceRevision: UInt64 = 0
-    var onAppearanceChanged: (() -> Void)?
 
     var magnifierImage: NSImage? { showsGray ? (gray ?? color) : color }
     var magnifierDesaturate: Bool { showsGray && gray == nil }
@@ -899,7 +898,6 @@ private final class NatureGalleryPlayback: ObservableObject, NatureMagnifierSour
 
     private func notifyAppearanceChanged() {
         appearanceRevision &+= 1
-        onAppearanceChanged?()
     }
 
     private var groups: [NatureGalleryGroup] = []
@@ -1027,8 +1025,8 @@ private struct NaturePhotoPanelImage: View {
     }
 }
 
-// Both independent photo panel and main Nature line supply the exact image
-// being displayed, its frame size and a revision that changes with content.
+// Both image regions supply the exact image being displayed, its frame
+// size and a revision. The lens snapshots these values only on mouse input.
 @MainActor
 private protocol NatureMagnifierSource: AnyObject {
     var appearanceRevision: UInt64 { get }
@@ -1036,6 +1034,26 @@ private protocol NatureMagnifierSource: AnyObject {
     var magnifierDesaturate: Bool { get }
     var magnifierOpacity: CGFloat { get }
     var magnifierSide: CGFloat { get }
+}
+
+// Value snapshot: subsequent rotation or color-mode changes cannot replace
+// the selected NSImage while the pointer is stationary or the debounce waits.
+private struct NatureMagnifierSnapshot {
+    let image: NSImage
+    let desaturate: Bool
+    let opacity: CGFloat
+    let side: CGFloat
+    let revision: UInt64
+
+    @MainActor
+    init?(content: NatureMagnifierSource) {
+        guard let image = content.magnifierImage else { return nil }
+        self.image = image
+        desaturate = content.magnifierDesaturate
+        opacity = content.magnifierOpacity
+        side = content.magnifierSide
+        revision = content.appearanceRevision
+    }
 }
 
 private enum NaturePhotoMagnifierGeometry {
@@ -1082,16 +1100,16 @@ private final class NaturePhotoMagnifierView: NSView {
     override var isFlipped: Bool { true }
     override var isOpaque: Bool { false }
 
-    func update(content: NatureMagnifierSource, sample: CGPoint) {
-        let next = content.magnifierImage
-        let desaturate = content.magnifierDesaturate
+    func update(snapshot: NatureMagnifierSnapshot, sample: CGPoint) {
+        let next = snapshot.image
+        let desaturate = snapshot.desaturate
         if source !== next || needsDesaturation != desaturate {
             source = next
             needsDesaturation = desaturate
             displayed = next
             // Imported photos already have grayscale copies. Only the
             // built-in preview needs a one-time grayscale conversion.
-            if desaturate, let next,
+            if desaturate,
                let cgImage = next.cgImage(forProposedRect: nil, context: nil, hints: nil) {
                 let context = ciContext ?? CIContext()
                 ciContext = context
@@ -1102,8 +1120,8 @@ private final class NaturePhotoMagnifierView: NSView {
                 }
             }
         }
-        opacity = content.magnifierOpacity
-        sourceSide = content.magnifierSide
+        opacity = snapshot.opacity
+        sourceSide = snapshot.side
         self.sample = sample
         needsDisplay = true
         displayIfNeeded()
@@ -1134,9 +1152,9 @@ private final class NaturePhotoMagnifierView: NSView {
     }
 }
 
-// Mouse movement changes only the window position immediately. A settled
-// pointer changes the sample after 500ms, while a new photo (or gray-mode
-// toggle) bypasses that delay and replaces the native view's image at once.
+// The lens is frozen when the pointer is stationary. Rotation and gray
+// toggles change the source only; the next real mouse movement captures a
+// new snapshot and displays it after the 500ms debounce.
 @MainActor
 private final class NaturePhotoMagnifier {
     private weak var parent: NSWindow?
@@ -1144,6 +1162,7 @@ private final class NaturePhotoMagnifier {
     private var rendering: NaturePhotoMagnifierView?
     private var pending: Task<Void, Never>?
     private var hoverPoint: CGPoint?
+    private var lastCursor: CGPoint?
     private var sampledPoint: CGPoint?
     private var displayedRevision: UInt64?
 
@@ -1178,48 +1197,50 @@ private final class NaturePhotoMagnifier {
             panel = next
             rendering = view
             hoverPoint = point
-            refresh(content: content)
+            lastCursor = cursor
+            guard let snapshot = NatureMagnifierSnapshot(content: content) else {
+                hide()
+                return
+            }
+            refresh(snapshot: snapshot, point: point)
             owner.addChildWindow(next, ordered: .above)
             next.orderFront(nil)
             return
         }
 
-        // Explicitly compare the actual current photo generation even if
-        // mouse coordinates did not change or a notification was missed.
-        if displayedRevision != content.appearanceRevision {
-            hoverPoint = point
-            refresh(content: content)
-            return
-        }
-        guard hoverPoint != point else { return }
+        // SwiftUI can send another hover callback when the source redraws.
+        // Only actual screen-coordinate mouse movement may replace the lens.
+        guard lastCursor != cursor else { return }
+        lastCursor = cursor
         hoverPoint = point
         pending?.cancel()
         pending = nil
-        guard sampledPoint != point else { return }
-        pending = Task { @MainActor [weak self, weak content] in
+        guard sampledPoint != point || displayedRevision != content.appearanceRevision else { return }
+        guard let snapshot = NatureMagnifierSnapshot(content: content) else { hide(); return }
+        pending = Task { @MainActor [weak self] in
             do { try await Task.sleep(for: .milliseconds(500)) }
             catch { return }
-            guard !Task.isCancelled, let self, let content,
-                  self.hoverPoint == point else { return }
-            // Read the live source state, never a captured old image.
-            self.refresh(content: content)
+            guard !Task.isCancelled, let self,
+                  self.lastCursor == cursor, self.hoverPoint == point else { return }
+            // Render the exact image selected by that mouse movement, not a
+            // newer image that happened to arrive during the 500ms delay.
+            self.refresh(snapshot: snapshot, point: point)
         }
     }
 
-    func refresh(content: NatureMagnifierSource) {
-        guard let rendering, let point = hoverPoint else { return }
-        pending?.cancel()
+    private func refresh(snapshot: NatureMagnifierSnapshot, point: CGPoint) {
+        guard let rendering else { return }
         pending = nil
-        guard content.magnifierImage != nil else { hide(); return }
-        rendering.update(content: content, sample: point)
+        rendering.update(snapshot: snapshot, sample: point)
         sampledPoint = point
-        displayedRevision = content.appearanceRevision
+        displayedRevision = snapshot.revision
     }
 
     func hide() {
         pending?.cancel()
         pending = nil
         hoverPoint = nil
+        lastCursor = nil
         sampledPoint = nil
         displayedRevision = nil
         if let panel {
@@ -1276,7 +1297,6 @@ private final class NatureLineMagnifierController: ObservableObject, NatureMagni
         cachedImage = nil
         appearanceRevision &+= 1
         if species == nil { hide() }
-        else { magnifier.refresh(content: self) }
     }
 
     func attach(_ view: NSView) {
@@ -1417,10 +1437,6 @@ private final class NaturePhotoPanelController: ObservableObject {
         parent = window
         panel = next
         isExpanded = true
-        playback.onAppearanceChanged = { [weak self] in
-            guard let self else { return }
-            self.magnifier.refresh(content: self.playback)
-        }
         playback.start()
         observe(window)
         reposition()
@@ -1479,7 +1495,6 @@ private final class NaturePhotoPanelController: ObservableObject {
         guard isExpanded || panel != nil else { return }
         subscriptions.removeAll()
         magnifier.hide()
-        playback.onAppearanceChanged = nil
         playback.stop()
         if let panel {
             parent?.removeChildWindow(panel)
