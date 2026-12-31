@@ -1113,10 +1113,12 @@ private final class NaturePhotoMagnifierView: NSView {
         super.draw(dirtyRect)
         NSGraphicsContext.saveGraphicsState()
         defer { NSGraphicsContext.restoreGraphicsState() }
-        NSGraphicsContext.current?.cgContext.clear(bounds)
-        NSBezierPath(ovalIn: bounds).addClip()
-        NaturePanelAppearance.windowBackground.setFill()
-        NSRectFill(bounds)
+        guard let context = NSGraphicsContext.current?.cgContext else { return }
+        context.clear(bounds)
+        context.addEllipse(in: bounds)
+        context.clip()
+        context.setFillColor(NaturePanelAppearance.windowBackground.cgColor)
+        context.fill(bounds)
 
         guard let image = displayed, image.size.width > 0, image.size.height > 0 else { return }
         let side = sourceSide
